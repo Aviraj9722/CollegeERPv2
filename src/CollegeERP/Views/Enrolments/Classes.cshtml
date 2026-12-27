@@ -1,0 +1,32 @@
+@model ClassesPage
+@inject IInstitutionSettings Settings
+@{
+    ViewData["Title"] = Localizer["Classes"].Value;
+    var words = await Settings.GetWordsAsync();
+}
+<h1 class="h3 mb-3">@Localizer["Classes"]</h1>
+<partial name="_YearSwitcher" model="Model.Years" />
+@if (Model.Years.Viewed is not { } year || Model.Classes.Count == 0)
+{
+    <div class="alert alert-info">@Localizer["There are no classes yet. An administrator can add years, programmes and levels under Setup."]</div>
+}
+else
+{
+    <div class="table-responsive card mb-3">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>@words[Word.Level]</th><th>@words[Word.Section]</th><th class="text-end">@Localizer["Students"]</th><th class="text-end">@Localizer["Capacity"]</th></tr></thead>
+            <tbody>
+                @foreach (var item in Model.Classes)
+                {
+                    <tr>
+                        <td><a href="~/students/classes/@year.Id/@item.Place">@item.Programme – @item.Level<span class="visually-hidden"> @item.Section</span></a></td>
+                        <td>@(item.Section ?? "–")</td>
+                        <td class="text-end">@item.Students @if (item.IsFull) {<span class="badge bg-warning text-dark">@Localizer["Full"]</span>}</td>
+                        <td class="text-end">@(item.Capacity?.ToString() ?? "–")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+<a class="btn btn-link" href="~/students">@Localizer["Back"]</a>

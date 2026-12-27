@@ -7,7 +7,7 @@
     var levels = new ViewDataDictionary<Guid?>(ViewData, search.Level) { ["programmes"] = Model.Programmes };
     string PageUrl(int page) => Url.Action("Index", new
     {
-        q = search.Q, year = search.Year, programme = search.Programme, level = search.Level, category = search.Category,
+        q = search.Q, year = search.Year, programme = search.Programme, level = search.Level, section = search.Section, category = search.Category,
         gender = search.Gender, status = search.Status, page
     })!;
 }
@@ -15,12 +15,15 @@
     <h1 class="h3 mb-0">@Localizer["Students"]</h1>
     @if (Model.CanOpen)
     {
-        <a class="btn btn-primary" href="~/students/create">@Localizer["New admission"]</a>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-outline-primary" href="~/students/classes">@Localizer["Classes"]</a>
+            <a class="btn btn-primary" href="~/students/create">@Localizer["New admission"]</a>
+        </div>
     }
 </div>
 <form method="get" action="~/students" class="card card-body mb-3">
     <div class="row g-2">
-        <div class="col-12 col-md-6"><label class="form-label" for="q">@Localizer["Name or mobile number"]</label><input class="form-control" type="search" id="q" name="q" value="@search.Q" autocomplete="off" /></div>
+        <div class="col-12 col-md-6"><label class="form-label" for="q">@Localizer["Name, mobile number or {0}", words[Word.EnrolmentNumber]]</label><input class="form-control" type="search" id="q" name="q" value="@search.Q" autocomplete="off" /></div>
         <div class="col-6 col-md-3">
             <label class="form-label" for="year">@Localizer["Academic year"]</label>
             <select class="form-select" id="year" name="year">
@@ -58,6 +61,19 @@
                 <partial name="_LevelSelect" view-data="levels" model="search.Level" />
             </select>
         </div>
+        @if (Model.Sections.Count > 0)
+        {
+            <div class="col-6 col-md-3">
+                <label class="form-label" for="section">@words[Word.Section]</label>
+                <select class="form-select" id="section" name="section">
+                    <option value="">@Localizer["All"]</option>
+                    @foreach (var part in Model.Sections)
+                    {
+                        <option value="@part.Id" selected="@(part.Id == search.Section)">@part.Level!.Name – @part.Name</option>
+                    }
+                </select>
+            </div>
+        }
         <div class="col-6 col-md-3">
             <label class="form-label" for="gender">@Localizer["Gender"]</label>
             <select class="form-select" id="gender" name="gender">
@@ -92,7 +108,7 @@
 {
     <div class="table-responsive card mb-3">
         <table class="table align-middle mb-0">
-            <thead><tr><th>@Localizer["Name"]</th><th>@Localizer["Date of birth"]</th><th>@Localizer["Mobile number"]</th><th>@words[Word.Level]</th><th>@Localizer["Academic year"]</th><th>@Localizer["Status"]</th></tr></thead>
+            <thead><tr><th>@Localizer["Name"]</th><th>@words[Word.EnrolmentNumber]</th><th>@Localizer["Date of birth"]</th><th>@Localizer["Mobile number"]</th><th>@words[Word.Level]</th><th>@Localizer["Academic year"]</th><th>@Localizer["Status"]</th></tr></thead>
             <tbody>
                 @foreach (var student in Model.Students)
                 {
@@ -101,9 +117,10 @@
                             @if (Model.CanOpen) {<a href="~/students/@student.Id">@student.FullName</a>} else {@student.FullName}
                             @if (student.RegionalName is not null) {<div class="text-muted small">@student.RegionalName</div>}
                         </td>
+                        <td class="text-nowrap">@student.EnrolmentNumber</td>
                         <td class="text-nowrap">@student.DateOfBirth?.ToString("dd MMM yyyy")</td>
                         <td>@student.Mobile</td>
-                        <td>@student.Programme @student.Level</td>
+                        <td>@student.Programme @student.Level @student.Section</td>
                         <td>@student.Year</td>
                         <td><partial name="_Status" model="student.Status" /></td>
                     </tr>

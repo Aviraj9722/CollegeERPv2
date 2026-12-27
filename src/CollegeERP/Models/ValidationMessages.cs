@@ -17,5 +17,7 @@ public static class ValidationMessages
     public const string AlreadyExists = "{0} already exists.";
     public const string InUse = "{0} is in use, so it cannot be deleted. Make it inactive instead.";
     public const string ChooseModules = "Choose modules from the list.";
+    public const string SectionFull = "{0} is full: it has {1} students and a capacity of {2}.";
+    public const string RollNumberTaken = "The roll number {0} is already used in this class.";
     public const string YearClosed = "The academic year {0} is closed. Reopen it before making changes.";
 }

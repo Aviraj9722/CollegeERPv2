@@ -4,7 +4,7 @@ Always follow this guide. If a request conflicts with it, say so and ask before 
 
 ## Project overview
 
-College ERP v2 is an office system for schools and colleges. Many institutions share one application, and each sees only its own data. Built so far: sign-in, institutions, user management, academic setup and student admission, in English, Hindi and Marathi. See `README.md` for setup, roles and what is not built yet.
+College ERP v2 is an office system for schools and colleges. Many institutions share one application, and each sees only its own data. Built so far: sign-in, institutions, user management, academic setup, student admission and enrolment, in English, Hindi and Marathi. See `README.md` for setup, roles and what is not built yet.
 
 ## Required workflow: OpenSpec first
 
@@ -76,6 +76,7 @@ The institution is the tenant.
 - Answer "not found" for another institution's record, exactly as for a missing one.
 - Do not allow data from one institution to appear in another institution's views, reports, exports, or APIs.
 - Design new tables and indexes with institution boundaries in mind. Prefer composite indexes such as `(InstitutionId, LoginName)` where appropriate.
+- Give numbers such as the enrolment number only through `INumberSeriesService.SaveWithNumberAsync`, which saves the record and its number together, so that no number is given twice. Add a new kind of number to `NumberPurpose`.
 - `InstitutionType` is a label only. No feature may behave differently because of it.
 
 ## Database and migrations

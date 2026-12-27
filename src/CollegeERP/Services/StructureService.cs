@@ -152,7 +152,8 @@ public sealed class StructureService(AppDbContext db) : IStructureService
             return ServiceResult<Level>.NotFound();
         }
 
-        return await db.Sections.AnyAsync(s => s.LevelId == id) || await db.Students.AnyAsync(s => s.LevelId == id)
+        return await db.Sections.AnyAsync(s => s.LevelId == id) || await db.Students.AnyAsync(s => s.LevelId == id) ||
+            await db.Enrolments.AnyAsync(e => e.LevelId == id) || await db.SubjectGroups.AnyAsync(g => g.LevelId == id)
             ? ServiceResult<Level>.Fail(InUse, level.Name)
             : await DeleteAsync(level);
     }
@@ -188,8 +189,13 @@ public sealed class StructureService(AppDbContext db) : IStructureService
             return ServiceResult<Section>.NotFound();
         }
 
-        return section.AcademicYear!.IsClosed
-            ? ServiceResult<Section>.Fail(AcademicYearService.ClosedMessage, section.AcademicYear.Name)
+        if (section.AcademicYear!.IsClosed)
+        {
+            return ServiceResult<Section>.Fail(AcademicYearService.ClosedMessage, section.AcademicYear.Name);
+        }
+
+        return await db.Enrolments.AnyAsync(e => e.SectionId == id)
+            ? ServiceResult<Section>.Fail("{0} is in use, so it cannot be deleted.", section.Name)
             : await DeleteAsync(section);
     }
 

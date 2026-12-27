@@ -17,6 +17,7 @@ public sealed class StudentRecordTests : IAsyncLifetime
     private readonly CustomField _field = new() { Label = "Route" };
     private readonly AcademicYear _year = new() { Name = "2026-27" };
     private readonly TermPattern _pattern = new() { Name = "Semester", TermCount = 2 };
+    private readonly Subject _subject = new() { Name = "English", Code = "ENG" };
     private Programme _programme = null!;
     private Level _level = null!;
     private readonly IdentityNumberProtector _numbers = new(Convert.ToBase64String(new byte[32]));
@@ -34,7 +35,7 @@ public sealed class StudentRecordTests : IAsyncLifetime
         await using var own = Open(_a);
         _programme = new Programme { Name = "BA", Code = "BA", TermPatternId = _pattern.Id };
         _level = new Level { Name = "First", ProgrammeId = _programme.Id };
-        own.AddRange(_file, _field, _year, _pattern, _programme, _level);
+        own.AddRange(_file, _field, _year, _pattern, _programme, _level, _subject);
         await own.SaveChangesAsync();
     }
 
@@ -115,6 +116,77 @@ public sealed class StudentRecordTests : IAsyncLifetime
     public Task Module_ticks_are_limited_to_their_institution() =>
         VerifyAsync(() => new UserModule { UserId = "user", Module = Module.Students }, m => m.Module = Module.Library);
 
+    [Fact]
+    public Task Number_formats_are_limited_to_their_institution() =>
+        VerifyAsync(() => new NumberSeries { Pattern = "{year}{number}" }, s => s.StartNumber = 5);
+
+    [Fact]
+    public Task Number_counters_are_limited_to_their_institution() =>
+        VerifyAsync(() => new NumberCounter { Period = "A2026" }, c => c.LastNumber = 5);
+
+    [Fact]
+    public Task Subjects_are_limited_to_their_institution() =>
+        VerifyAsync(() => new Subject { Name = "Hindi", Code = "HIN" }, s => s.IsActive = false, _subject);
+
+    [Fact]
+    public Task Subject_groups_are_limited_to_their_institution() =>
+        VerifyAsync(NewGroup, g => g.ChooseMax = 1);
+
+    [Fact]
+    public async Task Subjects_of_a_group_are_limited_to_their_institution()
+    {
+        var group = NewGroup();
+        await using (var db = Open(_a))
+        {
+            db.Add(group);
+            await db.SaveChangesAsync();
+        }
+
+        await VerifyAsync(() => new SubjectGroupItem { SubjectGroupId = group.Id, SubjectId = _subject.Id }, i => i.IsCompulsory = true);
+    }
+
+    [Fact]
+    public Task Enrolments_are_limited_to_their_institution() => VerifyPartAsync(NewEnrolment, e => e.RollNumber = 5);
+
+    [Fact]
+    public async Task Subjects_of_a_student_are_limited_to_their_institution()
+    {
+        var enrolment = NewEnrolment((await AddStudentAsync()).Id);
+        await using (var db = Open(_a))
+        {
+            db.Add(enrolment);
+            await db.SaveChangesAsync();
+        }
+
+        await VerifyAsync(() => new EnrolmentSubject { StudentId = enrolment.StudentId, EnrolmentId = enrolment.Id, SubjectId = _subject.Id }, s => s.IsOptional = true);
+    }
+
+    [Fact]
+    public async Task Database_refuses_a_second_enrolment_and_a_double_roll_number()
+    {
+        var (first, second) = (await AddStudentAsync(), await AddStudentAsync());
+        var section = new Section { Name = "A", AcademicYearId = _year.Id, LevelId = _level.Id };
+        await using (var db = Open(_a))
+        {
+            db.Add(section);
+            await db.SaveChangesAsync();
+        }
+
+        async Task SaveAsync(Guid student, int roll)
+        {
+            await using var db = Open(_a);
+            var enrolment = NewEnrolment(student);
+            (enrolment.SectionId, enrolment.RollNumber) = (section.Id, roll);
+            db.Add(enrolment);
+            await db.SaveChangesAsync();
+        }
+
+        await SaveAsync(first.Id, 1);
+        await Assert.ThrowsAsync<DbUpdateException>(() => SaveAsync(first.Id, 2));
+        await Assert.ThrowsAsync<DbUpdateException>(() => SaveAsync(second.Id, 1));
+        await SaveAsync(second.Id, 2);
+    }
+
     // Its only fields are set once, so the institution stands in for an edit.
     [Fact]
     public Task Required_documents_are_limited_to_their_institution() =>
@@ -127,9 +199,10 @@ public sealed class StudentRecordTests : IAsyncLifetime
         var owned = db.Model.GetEntityTypes().Select(t => t.ClrType).Where(typeof(IInstitutionOwned).IsAssignableFrom).Select(t => t.Name).Order();
         Assert.Equal(
         [
-            "AcademicYear", "AdmissionFieldSetting", "CustomField", "InstitutionLabel", "Level", "LookupValue", "PastEducation", "Programme",
-            "RequiredDocument", "Section", "StoredFile", "Student", "StudentAddress", "StudentCustomValue", "StudentDocument", "StudentGuardian",
-            "StudentReservation", "Term", "TermPattern", "UserModule"
+            "AcademicYear", "AdmissionFieldSetting", "CustomField", "Enrolment", "EnrolmentSubject", "InstitutionLabel", "Level", "LookupValue",
+            "NumberCounter", "NumberSeries", "PastEducation", "Programme", "RequiredDocument", "Section", "StoredFile", "Student", "StudentAddress",
+            "StudentCustomValue", "StudentDocument", "StudentGuardian", "StudentReservation", "Subject", "SubjectGroup", "SubjectGroupItem",
+            "Term", "TermPattern", "UserModule"
         ], owned);
     }
 
@@ -280,6 +353,10 @@ public sealed class StudentRecordTests : IAsyncLifetime
 
         await InstitutionIsolation.VerifyAsync(Open, _a, _b, create, change);
     }
+
+    private SubjectGroup NewGroup() => new() { Name = "Science", AcademicYearId = _year.Id, LevelId = _level.Id };
+
+    private Enrolment NewEnrolment(Guid student) => new() { StudentId = student, AcademicYearId = _year.Id, ProgrammeId = _programme.Id, LevelId = _level.Id };
 
     private static StoredFile NewFile() => new() { FileName = "a.pdf", ContentType = "application/pdf" };
 

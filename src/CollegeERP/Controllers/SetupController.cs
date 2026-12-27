@@ -10,7 +10,7 @@ namespace CollegeERP.Controllers;
 [Authorize(Roles = RoleNames.Administrator)]
 [Route("/setup")]
 public sealed class SetupController(
-    IInstitutionSettings settings, IStructureService structure, IStringLocalizer<SharedResource> localizer) : Controller
+    IInstitutionSettings settings, IStructureService structure, INumberSeriesService numbers, IStringLocalizer<SharedResource> localizer) : Controller
 {
     [HttpGet("")]
     public IActionResult Index() => View();
@@ -117,6 +117,47 @@ public sealed class SetupController(
     {
         var result = await settings.DeleteRequiredDocumentAsync(id);
         return this.Done(localizer, result, "/setup/required-documents", localizer["{0} was deleted.", result.Value?.DocumentType ?? ""]);
+    }
+
+    [HttpGet("number-formats")]
+    public async Task<IActionResult> NumberFormats()
+    {
+        var series = await numbers.GetAsync(NumberPurpose.EnrolmentNumber);
+        return await ShowNumberFormatAsync(new NumberFormatInput
+        {
+            Pattern = series.Pattern, Digits = series.Digits, StartNumber = series.StartNumber, ResetRule = series.ResetRule
+        });
+    }
+
+    // save: false only shows a sample.
+    [HttpPost("number-formats"), ValidateAntiForgeryToken]
+    public async Task<IActionResult> NumberFormats([Bind(Prefix = "Input")] NumberFormatInput input, bool save)
+    {
+        if (!ModelState.IsValid || !save)
+        {
+            return await ShowNumberFormatAsync(input);
+        }
+
+        var result = await numbers.SetAsync(NumberPurpose.EnrolmentNumber, input);
+        return result.Succeeded
+            ? this.Done(localizer, result, "/setup/number-formats", localizer["The number format was saved."])
+            : await ShowNumberFormatAsync(input);
+    }
+
+    private async Task<IActionResult> ShowNumberFormatAsync(NumberFormatInput input)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View("NumberFormat", new NumberFormatPage(input, null));
+        }
+
+        var sample = await numbers.GetSampleAsync(NumberPurpose.EnrolmentNumber, input);
+        if (!sample.Succeeded)
+        {
+            ModelState.AddModelError("Input.Pattern", localizer[sample.Error!, sample.ErrorValues]);
+        }
+
+        return View("NumberFormat", new NumberFormatPage(input, sample.Value));
     }
 
     private IActionResult ListDone(ServiceResult<LookupValue> result) =>

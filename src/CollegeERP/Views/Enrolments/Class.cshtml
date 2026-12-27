@@ -1,0 +1,95 @@
+@model ClassPage
+@inject IInstitutionSettings Settings
+@{
+    ViewData["Title"] = Model.Class.Name;
+    var words = await Settings.GetWordsAsync();
+    var url = $"~/students/classes/{Model.Year.Id}/{Model.Class.Place}";
+    var canChange = !Model.Year.IsClosed && Model.Enrolments.Count > 0;
+    var groups = Model.Groups.ToDictionary(g => g.Id);
+    bool IsIncomplete(Enrolment e) => e.SubjectGroupId is { } id && groups.TryGetValue(id, out var group) && e.Subjects.Count(s => s.IsOptional) < group.ChooseMin;
+}
+<h1 class="h3 mb-1">@Model.Class.Name</h1>
+<p class="text-muted">@Localizer["Academic year"]: @Model.Year.Name. @Localizer["Students"]: @Model.Class.Students@(Model.Class.Capacity is null ? "" : $" / {Model.Class.Capacity}")</p>
+@if (Model.Year.IsClosed)
+{
+    <p>@Localizer["This year is closed, so its records cannot be changed."]</p>
+}
+@if (Model.Enrolments.Count == 0)
+{
+    <div class="alert alert-info">@Localizer["Nobody is enrolled in this class yet. Open a student and choose “Enrol”."]</div>
+}
+else
+{
+    <form action="@Url.Content(url + "/roll-numbers")" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+        <div class="table-responsive card mb-3">
+            <table class="table align-middle mb-0">
+                <thead><tr><th>@words[Word.RollNumber]</th><th>@Localizer["Name"]</th><th>@words[Word.EnrolmentNumber]</th><th>@Localizer["Subjects"]</th></tr></thead>
+                <tbody>
+                    @foreach (var e in Model.Enrolments)
+                    {
+                        <tr>
+                            <td>
+                                @if (canChange) {<input class="form-control form-control-sm roll-number" name="rolls[@e.Id]" value="@Model.RollNumbers[e.Id]" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="@Localizer["{0} of {1}", words[Word.RollNumber], e.Student!.FullName]" />}
+                                else {@e.RollNumber}
+                            </td>
+                            <td><a href="~/students/@e.StudentId">@e.Student!.FullName</a></td>
+                            <td class="text-nowrap">@e.Student!.EnrolmentNumber</td>
+                            <td>
+                                @string.Join(", ", e.Subjects.OrderBy(s => s.IsOptional).ThenBy(s => s.Subject!.Name).Select(s => s.Subject!.Name))
+                                @if (canChange && (Model.Groups.Count > 0 || e.Subjects.Count > 0))
+                                {
+                                    if (IsIncomplete(e)) {<span class="badge bg-warning text-dark">@Localizer["Optional subjects missing"]</span>}
+                                    <a class="small text-nowrap" href="~/students/enrolments/@e.Id#subjects" aria-label="@Localizer["Choose subjects for {0}", e.Student.FullName]">@Localizer["Choose subjects"]</a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (canChange)
+        {
+            <button class="btn btn-primary mb-4" type="submit">@Localizer["Save roll numbers"]</button>
+        }
+    </form>
+}
+@if (canChange)
+{
+    <div class="row g-3 mb-3">
+        <div class="col-md-6">
+            <form action="@Url.Content(url + "/assign-roll-numbers")" method="post" class="card card-body h-100">
+                @Html.AntiForgeryToken()
+                <h2 class="h5">@Localizer["Number the whole class"]</h2>
+                <p>@Localizer["Gives numbers from 1 to everyone and replaces the ones above."]</p>
+                <label class="form-label" for="order">@Localizer["Order"]</label>
+                <select class="form-select mb-2" id="order" name="order" asp-items="Html.GetEnumSelectList<RollOrder>()"></select>
+                <div><button class="btn btn-outline-primary" type="submit">@Localizer["Assign numbers"]</button></div>
+            </form>
+        </div>
+        <div class="col-md-6">
+            <form action="@Url.Content(url + "/subjects")" method="post" class="card card-body h-100">
+                @Html.AntiForgeryToken()
+                <h2 class="h5">@Localizer["Subjects for the whole class"]</h2>
+                @if (Model.Groups.Count == 0)
+                {
+                    <p class="mb-0">@Localizer["There is no subject group for this level and year. An administrator can add one under Setup."]</p>
+                }
+                else
+                {
+                    <p>@Localizer["Gives everyone the compulsory subjects of this group. Subjects that are not in the group are removed."]</p>
+                    <label class="form-label" for="group">@Localizer["Subject group"]</label>
+                    <select class="form-select mb-2" id="group" name="groupId">
+                        @foreach (var group in Model.Groups)
+                        {
+                            <option value="@group.Id">@group.Name</option>
+                        }
+                    </select>
+                    <div><button class="btn btn-outline-primary" type="submit">@Localizer["Give to everyone"]</button></div>
+                }
+            </form>
+        </div>
+    </div>
+}
+<a class="btn btn-link" href="~/students/classes">@Localizer["Back"]</a>

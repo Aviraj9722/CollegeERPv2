@@ -1,0 +1,39 @@
+@model SubjectGroupsPage
+@{ ViewData["Title"] = Localizer["Subject groups"].Value; }
+<div class="form-page">
+    <h1 class="h3">@Localizer["Subject groups"]</h1>
+    <p>@Localizer["A group lists the subjects that students of one level take in one year, and how many optional ones they choose."]</p>
+    <partial name="_YearSwitcher" model="Model.Years" />
+    @if (Model.Years.Viewed is not { } year)
+    {
+        <div class="alert alert-info">@Localizer["First add an academic year."] <a href="~/setup/years">@Localizer["Academic years"]</a></div>
+    }
+    else
+    {
+        @if (Model.Groups.Count > 0)
+        {
+            <div class="list-group mb-3">
+                @foreach (var group in Model.Groups)
+                {
+                    <a class="list-group-item list-group-item-action" href="~/setup/subject-groups/@group.Id">
+                        <strong>@group.Level!.Programme!.Name – @group.Level.Name – @group.Name</strong>
+                        <div class="small">@Localizer["Compulsory"]: @string.Join(", ", group.Items.Where(i => i.IsCompulsory).Select(i => i.Subject!.Name).Order())</div>
+                        @if (group.Items.Any(i => !i.IsCompulsory))
+                        {
+                            <div class="small">@(group.ChooseMin == group.ChooseMax ? Localizer["Optional, choose {0}:", group.ChooseMin] : Localizer["Optional, choose {0} to {1}:", group.ChooseMin, group.ChooseMax]) @string.Join(", ", group.Items.Where(i => !i.IsCompulsory).Select(i => i.Subject!.Name).Order())</div>
+                        }
+                    </a>
+                }
+            </div>
+        }
+        @if (year.IsClosed)
+        {
+            <p>@Localizer["This year is closed, so its records cannot be changed."]</p>
+        }
+        else
+        {
+            <a class="btn btn-primary" href="~/setup/years/@year.Id/subject-groups/create">@Localizer["Add subject group"]</a>
+        }
+    }
+    <a class="btn btn-link" href="~/setup">@Localizer["Back"]</a>
+</div>

@@ -11,8 +11,8 @@
 ## 2. Finding students
 
 - [x] 2.1 Build the duplicate warning, and verify that it never reveals another institution's students
-- [ ] 2.2 Build copy from an earlier student, and verify that the source record is unchanged
-- [ ] 2.3 Build search, filters and paging, and verify that a list of 10,000 students responds within 2 seconds
+- [x] 2.2 Build copy from an earlier student, and verify that the source record is unchanged
+- [x] 2.3 Build search, filters and paging, and verify that a list of 10,000 students responds within 2 seconds
 - [x] 2.4 Build cancel with a reason, and verify that no delete route exists for submitted students
 
 ## 3. Documents

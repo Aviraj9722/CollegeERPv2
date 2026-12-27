@@ -111,4 +111,4 @@ GitHub looks for passwords and keys in every push and pull request, and marks it
 
 ## Not built yet
 
-Enrolment numbers and placing students in sections, subjects, copying a setup to a new year, holidays, starting setups, institution logos, and staff profiles and documents. Attendance, fees and the other modules are planned in `openspec/changes/`.
+Moving a class to the next year, leaving and completing, student reports, copying a setup to a new year, holidays, starting setups, institution logos, and staff profiles and documents. Attendance, fees and the other modules are planned in `openspec/changes/`.

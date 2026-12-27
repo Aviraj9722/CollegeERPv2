@@ -2,10 +2,10 @@
 
 ## 1. Enrolment
 
-- [ ] 1.1 Create the enrolment and subject allocation tables, and verify that duplicates in one programme and year are refused
+- [x] 1.1 Create the enrolment and subject allocation tables, and verify that duplicates in one programme and year are refused
 - [ ] 1.2 Build enrol with a permanent enrolment number, and verify that the number stays the same after promotion
-- [ ] 1.3 Build roll number assignment by three orders, and verify uniqueness by test
-- [ ] 1.4 Build subject allocation for one student and for a section, and verify optional limits by test
+- [x] 1.3 Build roll number assignment by three orders, and verify uniqueness by test
+- [x] 1.4 Build subject allocation for one student and for a section, and verify optional limits by test
 
 ## 2. Moving students
 

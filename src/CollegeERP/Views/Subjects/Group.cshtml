@@ -1,0 +1,69 @@
+@model SubjectGroupPage
+@inject IInstitutionSettings Settings
+@{
+    ViewData["Title"] = Model.Group?.Name ?? Localizer["Add subject group"].Value;
+    var words = await Settings.GetWordsAsync();
+    var levels = new ViewDataDictionary<Guid?>(ViewData, Model.Input.LevelId) { ["programmes"] = Model.Programmes };
+    var action = Model.Group is null ? $"~/setup/years/{Model.Year.Id}/subject-groups/create" : $"~/setup/subject-groups/{Model.Group.Id}";
+}
+<div class="form-page">
+    <h1 class="h3 mb-1">@ViewData["Title"]</h1>
+    <p class="text-muted">@Localizer["Academic year"]: @Model.Year.Name</p>
+    @if (Model.Subjects.Count == 0)
+    {
+        <div class="alert alert-info">@Localizer["First add the subjects."] <a href="~/setup/subjects">@Localizer["Subjects"]</a></div>
+    }
+    <form action="@Url.Content(action)" method="post" class="card card-body mb-3">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+        @if (Model.Group is null)
+        {
+            <div class="mb-3">
+                <label asp-for="Input.LevelId" class="form-label">@words[Word.Level]</label>
+                <select id="Input_LevelId" name="Input.LevelId" class="form-select">
+                    <option value="">@Localizer["Choose"]</option>
+                    <partial name="_LevelSelect" view-data="levels" model="Model.Input.LevelId" />
+                </select>
+                <span asp-validation-for="Input.LevelId"></span>
+            </div>
+        }
+        else
+        {
+            <p>@words[Word.Level]: <strong>@Model.Group.Level!.Programme!.Name – @Model.Group.Level.Name</strong></p>
+        }
+        @Html.EditorFor(m => m.Input.Name, "Field", new { help = Localizer["For example Science or Commerce"].Value })
+        <fieldset class="mb-3">
+            <legend class="fs-6">@Localizer["Subjects"]</legend>
+            @foreach (var subject in Model.Subjects)
+            {
+                <div class="row mb-2 align-items-center">
+                    <label class="col-6 col-form-label" for="subject-@subject.Id">@subject.Name (@subject.Code)</label>
+                    <div class="col-6">
+                        <select class="form-select form-select-sm" id="subject-@subject.Id" name="Input.Subjects[@subject.Id]">
+                            @foreach (var use in Enum.GetValues<SubjectUse>())
+                            {
+                                <option value="@use" selected="@(use == Model.Input.Subjects.GetValueOrDefault(subject.Id))">@Localizer.NameOf(use)</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+            }
+        </fieldset>
+        <div class="row">
+            <div class="col-6">@Html.EditorFor(m => m.Input.ChooseMin, "Field")</div>
+            <div class="col-6">@Html.EditorFor(m => m.Input.ChooseMax, "Field")</div>
+        </div>
+        <div>
+            <button class="btn btn-primary" type="submit">@Localizer["Save"]</button>
+            <a class="btn btn-link" href="~/setup/subject-groups">@Localizer["Back"]</a>
+        </div>
+    </form>
+    @if (Model.Group is not null)
+    {
+        <p class="form-text">@Localizer["A change here does not change students who already have their subjects. Apply the group to the class again for that."]</p>
+        <form action="~/setup/subject-groups/@Model.Group.Id/delete" method="post">
+            @Html.AntiForgeryToken()
+            <button class="btn btn-outline-danger" type="submit">@Localizer["Delete"]</button>
+        </form>
+    }
+</div>

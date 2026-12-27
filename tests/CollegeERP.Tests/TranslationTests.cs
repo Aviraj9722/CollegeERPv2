@@ -107,6 +107,8 @@ public sealed class TranslationTests
         var owner = await app.PlatformAdminAsync();
         var clerk = await app.UserIdAsync("AAA", "clerk");
         var institution = await app.WithDbAsync(db => db.Institutions.Select(i => i.Id).SingleAsync());
+        var student = await app.AdmitAsync(admin, "AAA", "Asha");
+        var (year, level) = await app.InInstitutionAsync("AAA", async db => (await db.AcademicYears.Select(y => y.Id).SingleAsync(), await db.Levels.Select(l => l.Id).SingleAsync()));
         (Browser Browser, string Page, string Hindi, string Marathi)[] pages =
         [
             (app.NewBrowser(), "/login", "साइन इन करें", "साइन इन करा"),
@@ -126,6 +128,13 @@ public sealed class TranslationTests
             (admin, "/setup/lists/Category", "नए मान, हर पंक्ति में एक", "नवीन मूल्ये, प्रत्येक ओळीत एक"),
             (admin, "/setup/admission-form", "अतिरिक्त जानकारियाँ", "अतिरिक्त माहितीचे रकाने"),
             (admin, "/setup/required-documents", "आवश्यक दस्तावेज़", "आवश्यक कागदपत्रे"),
+            (admin, "/setup/number-formats", "संख्या के प्रारूप", "क्रमांकांचे नमुने"),
+            (admin, "/setup/subjects", "विषय", "विषय"),
+            (admin, "/setup/subject-groups", "विषय समूह", "विषय गट"),
+            (admin, $"/setup/years/{year}/subject-groups/create", "विषय समूह जोड़ें", "विषय गट जोडा"),
+            (admin, "/students/classes", "कक्षाएँ", "वर्ग"),
+            (admin, $"/students/classes/{year}/{level}", "इस कक्षा में अभी किसी का नामांकन नहीं है।", "या वर्गात अजून कोणाचीही नोंदणी नाही."),
+            (admin, $"/students/{student}/enrol", "Asha का नामांकन करें", "Asha यांची नोंदणी करा"),
             (admin, "/students", "नया प्रवेश", "नवीन प्रवेश"),
             (admin, "/students/create", "व्यक्तिगत जानकारी", "वैयक्तिक माहिती"),
             (owner, "/admin/institutions", "संस्था जोड़ें", "संस्था जोडा"),

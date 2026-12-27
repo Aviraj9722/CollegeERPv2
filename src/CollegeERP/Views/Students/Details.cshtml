@@ -34,16 +34,41 @@
     <div>
         <h1 class="h3 mb-1">@student.FullName</h1>
         <partial name="_Status" model="student.Status" />
+        @if (student.EnrolmentNumber is not null) {<span class="ms-1">@words[Word.EnrolmentNumber]: <strong>@student.EnrolmentNumber</strong></span>}
         @if (student.CancelReason is not null) {<p class="mt-2 mb-0">@Localizer["Reason for cancelling"]: @student.CancelReason</p>}
     </div>
     <div class="d-flex flex-wrap gap-2">
         @if (isOpen) {<a class="btn btn-primary" href="@Url.Content(url + "/edit")">@Localizer["Edit"]</a>}
+        @if (student.Status == StudentStatus.Submitted) {<a class="btn btn-outline-primary" href="@Url.Content(url + "/enrol")">@Localizer["Enrol"]</a>}
         <a class="btn btn-outline-secondary" href="~/students/create?copyFrom=@student.Id">@Localizer["Copy to a new admission"]</a>
         @if (User.IsInRole(RoleNames.Administrator)) {<a class="btn btn-outline-secondary" href="@Url.Content(url + "/history")">@Localizer["History"]</a>}
     </div>
 </div>
 <div class="row g-3">
     <div class="col-lg-7">
+        @if (Model.Enrolments.Count > 0)
+        {
+            <section class="card card-body mb-3" id="enrolments" aria-labelledby="enrolments-title">
+                <h2 class="h5" id="enrolments-title">@Localizer["Enrolments"]</h2>
+                @foreach (var e in Model.Enrolments)
+                {
+                    <div class="border-top py-2">
+                        <div class="d-flex flex-wrap justify-content-between gap-2">
+                            <span><strong>@e.AcademicYear!.Name</strong>: @e.Level!.Programme!.Name – @e.Level.Name@(e.Section is null ? "" : " – " + e.Section.Name)</span>
+                            @if (student.Status == StudentStatus.Submitted && !e.AcademicYear.IsClosed) {<a href="~/students/enrolments/@e.Id" aria-label="@Localizer["Change the enrolment of {0}", e.AcademicYear.Name]">@Localizer["Change"]</a>}
+                        </div>
+                        <div class="small text-muted">@string.Join(", ", new[]
+                        {
+                            e.RollNumber is null ? null : $"{words[Word.RollNumber]}: {e.RollNumber}",
+                            $"{Localizer["Admission date"]}: {e.AdmissionDate:dd MMM yyyy}",
+                            e.FormNumber is null ? null : $"{Localizer["Form number"]}: {e.FormNumber}",
+                            e.UniversityNumber is null ? null : $"{Localizer["University or board number"]}: {e.UniversityNumber}"
+                        }.Where(t => t is not null))</div>
+                        @if (e.Subjects.Count > 0) {<div class="small">@Localizer["Subjects"]: @string.Join(", ", e.Subjects.OrderBy(s => s.IsOptional).ThenBy(s => s.Subject!.Name).Select(s => s.Subject!.Name))</div>}
+                    </div>
+                }
+            </section>
+        }
         <section class="card card-body mb-3" aria-labelledby="personal">
             <h2 class="h5" id="personal">@Localizer["Personal details"]</h2>
             @if (student.PhotoFileId is not null) {<img class="student-photo mb-3" src="@Url.Content(url + "/photo")" alt="@Localizer["Photo of {0}", student.FullName]" />}

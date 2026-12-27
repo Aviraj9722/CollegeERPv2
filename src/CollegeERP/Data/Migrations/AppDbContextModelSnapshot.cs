@@ -261,6 +261,100 @@ namespace CollegeERP.Data.Migrations
                     b.ToTable("CustomFields");
                 });
 
+            modelBuilder.Entity("CollegeERP.Models.Enrolment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AcademicYearId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateOnly>("AdmissionDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("FormNumber")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<Guid>("InstitutionId")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("LevelId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ProgrammeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("RollNumber")
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("SectionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("SubjectGroupId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("UniversityNumber")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InstitutionId", "LevelId");
+
+                    b.HasIndex("InstitutionId", "ProgrammeId");
+
+                    b.HasIndex("InstitutionId", "SectionId");
+
+                    b.HasIndex("InstitutionId", "SubjectGroupId");
+
+                    b.HasIndex("InstitutionId", "StudentId", "AcademicYearId", "ProgrammeId")
+                        .IsUnique();
+
+                    b.HasIndex("InstitutionId", "AcademicYearId", "LevelId", "SectionId", "RollNumber")
+                        .IsUnique()
+                        .HasFilter("[RollNumber] IS NOT NULL");
+
+                    b.ToTable("Enrolments");
+                });
+
+            modelBuilder.Entity("CollegeERP.Models.EnrolmentSubject", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("EnrolmentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("InstitutionId")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsOptional")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("SubjectId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InstitutionId", "StudentId");
+
+                    b.HasIndex("InstitutionId", "SubjectId");
+
+                    b.HasIndex("InstitutionId", "EnrolmentId", "SubjectId")
+                        .IsUnique();
+
+                    b.ToTable("EnrolmentSubjects");
+                });
+
             modelBuilder.Entity("CollegeERP.Models.Institution", b =>
                 {
                     b.Property<Guid>("Id")
@@ -436,6 +530,75 @@ namespace CollegeERP.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("LookupValues");
+                });
+
+            modelBuilder.Entity("CollegeERP.Models.NumberCounter", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("InstitutionId")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("LastNumber")
+                        .IsConcurrencyToken()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Period")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("Purpose")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InstitutionId", "Purpose", "Period")
+                        .IsUnique();
+
+                    b.ToTable("NumberCounters");
+                });
+
+            modelBuilder.Entity("CollegeERP.Models.NumberSeries", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Digits")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("InstitutionId")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Pattern")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Purpose")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("ResetRule")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<int>("StartNumber")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InstitutionId", "Purpose")
+                        .IsUnique();
+
+                    b.ToTable("NumberSeries");
                 });
 
             modelBuilder.Entity("CollegeERP.Models.PastEducation", b =>
@@ -659,6 +822,10 @@ namespace CollegeERP.Data.Migrations
                         .HasMaxLength(300)
                         .HasColumnType("nvarchar(300)");
 
+                    b.Property<string>("EnrolmentNumber")
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
                     b.Property<string>("FirstName")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -719,6 +886,10 @@ namespace CollegeERP.Data.Migrations
                     b.HasIndex("InstitutionId", "AdmissionYearId");
 
                     b.HasIndex("InstitutionId", "DateOfBirth");
+
+                    b.HasIndex("InstitutionId", "EnrolmentNumber")
+                        .IsUnique()
+                        .HasFilter("[EnrolmentNumber] IS NOT NULL");
 
                     b.HasIndex("InstitutionId", "IdentityNumberHash");
 
@@ -919,6 +1090,105 @@ namespace CollegeERP.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("StudentReservations");
+                });
+
+            modelBuilder.Entity("CollegeERP.Models.Subject", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<Guid>("InstitutionId")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InstitutionId", "Code")
+                        .IsUnique();
+
+                    b.ToTable("Subjects");
+                });
+
+            modelBuilder.Entity("CollegeERP.Models.SubjectGroup", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AcademicYearId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("ChooseMax")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ChooseMin")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("InstitutionId")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("LevelId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InstitutionId", "LevelId");
+
+                    b.HasIndex("InstitutionId", "AcademicYearId", "LevelId", "Name")
+                        .IsUnique();
+
+                    b.ToTable("SubjectGroups");
+                });
+
+            modelBuilder.Entity("CollegeERP.Models.SubjectGroupItem", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("InstitutionId")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsCompulsory")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("SubjectGroupId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("SubjectId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InstitutionId", "SubjectId");
+
+                    b.HasIndex("InstitutionId", "SubjectGroupId", "SubjectId")
+                        .IsUnique();
+
+                    b.ToTable("SubjectGroupItems");
                 });
 
             modelBuilder.Entity("CollegeERP.Models.Term", b =>
@@ -1214,6 +1484,97 @@ namespace CollegeERP.Data.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("CollegeERP.Models.Enrolment", b =>
+                {
+                    b.HasOne("CollegeERP.Models.Institution", null)
+                        .WithMany()
+                        .HasForeignKey("InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CollegeERP.Models.AcademicYear", "AcademicYear")
+                        .WithMany()
+                        .HasForeignKey("InstitutionId", "AcademicYearId")
+                        .HasPrincipalKey("InstitutionId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CollegeERP.Models.Level", "Level")
+                        .WithMany()
+                        .HasForeignKey("InstitutionId", "LevelId")
+                        .HasPrincipalKey("InstitutionId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CollegeERP.Models.Programme", null)
+                        .WithMany()
+                        .HasForeignKey("InstitutionId", "ProgrammeId")
+                        .HasPrincipalKey("InstitutionId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CollegeERP.Models.Section", "Section")
+                        .WithMany()
+                        .HasForeignKey("InstitutionId", "SectionId")
+                        .HasPrincipalKey("InstitutionId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("CollegeERP.Models.Student", "Student")
+                        .WithMany("Enrolments")
+                        .HasForeignKey("InstitutionId", "StudentId")
+                        .HasPrincipalKey("InstitutionId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CollegeERP.Models.SubjectGroup", "SubjectGroup")
+                        .WithMany()
+                        .HasForeignKey("InstitutionId", "SubjectGroupId")
+                        .HasPrincipalKey("InstitutionId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("AcademicYear");
+
+                    b.Navigation("Level");
+
+                    b.Navigation("Section");
+
+                    b.Navigation("Student");
+
+                    b.Navigation("SubjectGroup");
+                });
+
+            modelBuilder.Entity("CollegeERP.Models.EnrolmentSubject", b =>
+                {
+                    b.HasOne("CollegeERP.Models.Institution", null)
+                        .WithMany()
+                        .HasForeignKey("InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CollegeERP.Models.Enrolment", null)
+                        .WithMany("Subjects")
+                        .HasForeignKey("InstitutionId", "EnrolmentId")
+                        .HasPrincipalKey("InstitutionId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CollegeERP.Models.Student", null)
+                        .WithMany()
+                        .HasForeignKey("InstitutionId", "StudentId")
+                        .HasPrincipalKey("InstitutionId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CollegeERP.Models.Subject", "Subject")
+                        .WithMany()
+                        .HasForeignKey("InstitutionId", "SubjectId")
+                        .HasPrincipalKey("InstitutionId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Subject");
+                });
+
             modelBuilder.Entity("CollegeERP.Models.InstitutionLabel", b =>
                 {
                     b.HasOne("CollegeERP.Models.Institution", null)
@@ -1251,6 +1612,24 @@ namespace CollegeERP.Data.Migrations
                 });
 
             modelBuilder.Entity("CollegeERP.Models.LookupValue", b =>
+                {
+                    b.HasOne("CollegeERP.Models.Institution", null)
+                        .WithMany()
+                        .HasForeignKey("InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("CollegeERP.Models.NumberCounter", b =>
+                {
+                    b.HasOne("CollegeERP.Models.Institution", null)
+                        .WithMany()
+                        .HasForeignKey("InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("CollegeERP.Models.NumberSeries", b =>
                 {
                     b.HasOne("CollegeERP.Models.Institution", null)
                         .WithMany()
@@ -1481,6 +1860,67 @@ namespace CollegeERP.Data.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("CollegeERP.Models.Subject", b =>
+                {
+                    b.HasOne("CollegeERP.Models.Institution", null)
+                        .WithMany()
+                        .HasForeignKey("InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("CollegeERP.Models.SubjectGroup", b =>
+                {
+                    b.HasOne("CollegeERP.Models.Institution", null)
+                        .WithMany()
+                        .HasForeignKey("InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CollegeERP.Models.AcademicYear", "AcademicYear")
+                        .WithMany()
+                        .HasForeignKey("InstitutionId", "AcademicYearId")
+                        .HasPrincipalKey("InstitutionId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CollegeERP.Models.Level", "Level")
+                        .WithMany()
+                        .HasForeignKey("InstitutionId", "LevelId")
+                        .HasPrincipalKey("InstitutionId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AcademicYear");
+
+                    b.Navigation("Level");
+                });
+
+            modelBuilder.Entity("CollegeERP.Models.SubjectGroupItem", b =>
+                {
+                    b.HasOne("CollegeERP.Models.Institution", null)
+                        .WithMany()
+                        .HasForeignKey("InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CollegeERP.Models.SubjectGroup", null)
+                        .WithMany("Items")
+                        .HasForeignKey("InstitutionId", "SubjectGroupId")
+                        .HasPrincipalKey("InstitutionId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CollegeERP.Models.Subject", "Subject")
+                        .WithMany()
+                        .HasForeignKey("InstitutionId", "SubjectId")
+                        .HasPrincipalKey("InstitutionId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Subject");
+                });
+
             modelBuilder.Entity("CollegeERP.Models.Term", b =>
                 {
                     b.HasOne("CollegeERP.Models.Institution", null)
@@ -1583,6 +2023,11 @@ namespace CollegeERP.Data.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("CollegeERP.Models.Enrolment", b =>
+                {
+                    b.Navigation("Subjects");
+                });
+
             modelBuilder.Entity("CollegeERP.Models.Programme", b =>
                 {
                     b.Navigation("Levels");
@@ -1596,11 +2041,18 @@ namespace CollegeERP.Data.Migrations
 
                     b.Navigation("Documents");
 
+                    b.Navigation("Enrolments");
+
                     b.Navigation("Guardians");
 
                     b.Navigation("PastEducation");
 
                     b.Navigation("Reservations");
+                });
+
+            modelBuilder.Entity("CollegeERP.Models.SubjectGroup", b =>
+                {
+                    b.Navigation("Items");
                 });
 #pragma warning restore 612, 618
         }

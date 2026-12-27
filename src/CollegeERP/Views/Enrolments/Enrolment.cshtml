@@ -1,0 +1,110 @@
+@model EnrolmentPage
+@inject IInstitutionSettings Settings
+@{
+    var isNew = Model.Enrolment is null;
+    ViewData["Title"] = (isNew ? Localizer["Enrol {0}", Model.Student.FullName] : Localizer["Enrolment of {0}", Model.Student.FullName]).Value;
+    var words = await Settings.GetWordsAsync();
+    var action = isNew ? $"~/students/{Model.Student.Id}/enrol?year={Model.Year.Id}" : $"~/students/enrolments/{Model.Enrolment!.Id}";
+    // Says so when a level has sections and this is the choice without one.
+    string NameOf(ClassItem c) => c.Section is null && Model.Classes.Any(o => o.Place.LevelId == c.Place.LevelId && o.Section is not null)
+        ? Localizer["{0} (no {1})", c.Name, words[Word.Section]] : c.Name;
+}
+<div class="form-page">
+    <h1 class="h3 mb-3">@ViewData["Title"]</h1>
+    @if (isNew && Model.Years.Count > 1)
+    {
+        <form method="get" action="~/students/@Model.Student.Id/enrol" class="d-flex flex-wrap align-items-center gap-2 mb-3">
+            <label for="year">@Localizer["Academic year"]</label>
+            <select id="year" name="year" class="form-select form-select-sm w-auto">
+                @foreach (var year in Model.Years)
+                {
+                    <option value="@year.Id" selected="@(year.Id == Model.Year.Id)">@year.Name</option>
+                }
+            </select>
+            <button class="btn btn-sm btn-outline-secondary" type="submit">@Localizer["Show"]</button>
+        </form>
+    }
+    else
+    {
+        <p class="text-muted">@Localizer["Academic year"]: @Model.Year.Name</p>
+    }
+    <form action="@Url.Content(action)" method="post" class="card card-body mb-4" novalidate>
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+        <div class="mb-3">
+            <label asp-for="Input.Place" class="form-label">@words[Word.Level] / @words[Word.Section]<span class="text-danger" aria-hidden="true"> *</span></label>
+            <select id="Input_Place" name="Input.Place" class="form-select">
+                <option value="">@Localizer["Choose"]</option>
+                @foreach (var item in Model.Classes)
+                {
+                    <option value="@item.Place" selected="@(item.Place.ToString() == Model.Input.Place)">@NameOf(item)@(item.IsFull ? " (" + Localizer["Full"] + ")" : "")</option>
+                }
+            </select>
+            <span asp-validation-for="Input.Place"></span>
+            @if (!isNew) {<div class="form-text">@Localizer["In another class the roll number starts empty. In another level the subjects are removed too."]</div>}
+        </div>
+        @if (Model.AskFull)
+        {
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="full" name="Input.ConfirmFull" value="true" />
+                <label class="form-check-label" for="full">@Localizer["Place the student here anyway."]</label>
+            </div>
+        }
+        <div class="row">
+            <div class="col-sm-6">@Html.EditorFor(m => m.Input.AdmissionDate, "Field", new { required = true })</div>
+            <div class="col-sm-6">@Html.EditorFor(m => m.Input.RollNumber, "Field", new { label = words[Word.RollNumber] })</div>
+            <div class="col-sm-6">@Html.EditorFor(m => m.Input.FormNumber, "Field")</div>
+            <div class="col-sm-6">@Html.EditorFor(m => m.Input.UniversityNumber, "Field")</div>
+        </div>
+        @if (isNew && Model.Student.EnrolmentNumber is null)
+        {
+            <p class="form-text mt-0">@Localizer["The student gets a permanent number when you save."] (@words[Word.EnrolmentNumber])</p>
+        }
+        <div>
+            <button class="btn btn-primary" type="submit">@(isNew ? Localizer["Enrol"] : Localizer["Save"])</button>
+            <a class="btn btn-link" href="~/students/@Model.Student.Id">@Localizer["Back"]</a>
+        </div>
+    </form>
+    @if (Model.Enrolment is { } enrolment)
+    {
+        <section id="subjects" aria-labelledby="subjects-title">
+            <h2 class="h5" id="subjects-title">@Localizer["Subjects"]</h2>
+            @if (Model.Groups.Count == 0)
+            {
+                <p>@Localizer["There is no subject group for this level and year. An administrator can add one under Setup."]</p>
+            }
+            else
+            {
+                <form action="~/students/enrolments/@enrolment.Id/subjects" method="post" class="card card-body">
+                    @Html.AntiForgeryToken()
+                    @foreach (var group in Model.Groups)
+                    {
+                        <fieldset class="mb-3">
+                            <legend class="fs-6">
+                                <span class="form-check">
+                                    <input class="form-check-input" type="radio" id="group-@group.Id" name="groupId" value="@group.Id" checked="@(group.Id == enrolment.SubjectGroupId || Model.Groups.Count == 1)" required />
+                                    <label class="form-check-label fw-bold" for="group-@group.Id">@group.Name</label>
+                                </span>
+                            </legend>
+                            <div class="ms-4">
+                                <div>@Localizer["Compulsory"]: @string.Join(", ", group.Items.Where(i => i.IsCompulsory).Select(i => i.Subject!.Name).Order())</div>
+                                @if (group.Items.Any(i => !i.IsCompulsory))
+                                {
+                                    <div>@(group.ChooseMin == group.ChooseMax ? Localizer["Optional, choose {0}:", group.ChooseMin] : Localizer["Optional, choose {0} to {1}:", group.ChooseMin, group.ChooseMax])</div>
+                                    @foreach (var item in group.Items.Where(i => !i.IsCompulsory).OrderBy(i => i.Subject!.Name))
+                                    {
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="optional-@item.Id" name="optional[@group.Id]" value="@item.SubjectId" checked="@(group.Id == enrolment.SubjectGroupId && enrolment.Subjects.Any(s => s.SubjectId == item.SubjectId))" />
+                                            <label class="form-check-label" for="optional-@item.Id">@item.Subject!.Name</label>
+                                        </div>
+                                    }
+                                }
+                            </div>
+                        </fieldset>
+                    }
+                    <div><button class="btn btn-primary" type="submit">@Localizer["Save subjects"]</button></div>
+                </form>
+            }
+        </section>
+    }
+</div>

@@ -26,7 +26,8 @@ public static class AuditTrail
         nameof(AppUser.PhoneNumberConfirmed), nameof(AppUser.TwoFactorEnabled), nameof(AppUser.SecurityStamp),
         nameof(AppUser.ConcurrencyStamp), nameof(AppUser.LockoutEnabled), nameof(AppUser.LockoutEnd),
         nameof(AppUser.AccessFailedCount), nameof(Student.IdentityNumberHash), nameof(IStudentOwned.StudentId),
-        nameof(StoredFile.CreatedBy)
+        nameof(StoredFile.CreatedBy),
+        nameof(EnrolmentSubject.EnrolmentId), nameof(NumberCounter.Period), nameof(NumberCounter.LastNumber)
     ];
 
     // The name shown for each recorded field. Every one needs a translation.
@@ -119,6 +120,23 @@ public static class AuditTrail
         [nameof(CustomField.Options)] = "Choices",
         [nameof(AdmissionFieldSetting.Field)] = "Field",
         [nameof(AdmissionFieldSetting.Rule)] = "Rule",
+        [nameof(Student.EnrolmentNumber)] = "Enrolment number",
+        [nameof(Enrolment.SectionId)] = "Section",
+        [nameof(Enrolment.RollNumber)] = "Roll number",
+        [nameof(Enrolment.FormNumber)] = "Form number",
+        [nameof(Enrolment.UniversityNumber)] = "University or board number",
+        [nameof(Enrolment.AdmissionDate)] = "Admission date",
+        [nameof(Enrolment.SubjectGroupId)] = "Subject group",
+        [nameof(EnrolmentSubject.SubjectId)] = "Subject",
+        [nameof(EnrolmentSubject.IsOptional)] = "Optional",
+        [nameof(SubjectGroup.ChooseMin)] = "Fewest optional subjects",
+        [nameof(SubjectGroup.ChooseMax)] = "Most optional subjects",
+        [nameof(SubjectGroupItem.IsCompulsory)] = "Compulsory",
+        [nameof(NumberSeries.Purpose)] = "Kind",
+        [nameof(NumberSeries.Pattern)] = "Format",
+        [nameof(NumberSeries.Digits)] = "Digits of the running number",
+        [nameof(NumberSeries.StartNumber)] = "First number",
+        [nameof(NumberSeries.ResetRule)] = "Start again from the first number",
         [nameof(UserModule.UserId)] = "User",
         [nameof(UserModule.Module)] = "Module"
     };
@@ -131,7 +149,9 @@ public static class AuditTrail
         [nameof(StudentReservation)] = "Social reservation",
         [nameof(PastEducation)] = "Past education",
         [nameof(StudentCustomValue)] = "Extra field",
-        [nameof(StudentDocument)] = "Document"
+        [nameof(StudentDocument)] = "Document",
+        [nameof(Enrolment)] = "Enrolment",
+        [nameof(EnrolmentSubject)] = "Subject"
     };
 
     private static readonly JsonSerializerOptions Json = new() { Encoder = JavaScriptEncoder.Create(UnicodeRanges.All) };
@@ -162,6 +182,8 @@ public static class AuditTrail
             var (institutionId, id) = entry.Entity switch
             {
                 UserModule => (null, null),
+                // Changes with every number. The number itself is in the history of its record.
+                NumberCounter => (null, null),
                 Institution i => (i.Id, i.Id.ToString()),
                 AppUser u => (u.InstitutionId, u.Id),
                 IInstitutionOwned o => ((Guid?)o.InstitutionId, o.Id.ToString()),

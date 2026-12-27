@@ -23,12 +23,21 @@ public sealed class StudentService(
             students = students.Where(s =>
                 EF.Functions.Like(s.FirstName, pattern, "\\") || EF.Functions.Like(s.MiddleName!, pattern, "\\") ||
                 EF.Functions.Like(s.LastName!, pattern, "\\") || EF.Functions.Like(s.RegionalName!, pattern, "\\") ||
-                EF.Functions.Like(s.Mobile!, pattern, "\\"));
+                EF.Functions.Like(s.Mobile!, pattern, "\\") || EF.Functions.Like(s.EnrolmentNumber!, pattern, "\\"));
         }
 
-        if (yearId is not null) students = students.Where(s => s.AdmissionYearId == yearId);
-        if (search.Programme is not null) students = students.Where(s => s.Level!.ProgrammeId == search.Programme);
-        if (search.Level is not null) students = students.Where(s => s.LevelId == search.Level);
+        // The class of a student is the enrolment of that year. Until there is one, it is the year and level of the admission.
+        if (yearId is not null || search.Programme is not null || search.Level is not null || search.Section is not null)
+        {
+            students = students.Where(s =>
+                s.Enrolments.Any(e =>
+                    (yearId == null || e.AcademicYearId == yearId) && (search.Programme == null || e.ProgrammeId == search.Programme) &&
+                    (search.Level == null || e.LevelId == search.Level) && (search.Section == null || e.SectionId == search.Section)) ||
+                (search.Section == null && !s.Enrolments.Any(e => yearId == null || e.AcademicYearId == yearId) &&
+                    (yearId == null || s.AdmissionYearId == yearId) && (search.Programme == null || s.Level!.ProgrammeId == search.Programme) &&
+                    (search.Level == null || s.LevelId == search.Level)));
+        }
+
         if (search.Gender is not null) students = students.Where(s => s.Gender == search.Gender);
         if (search.Status is not null) students = students.Where(s => s.Status == search.Status);
         // The filter would tell an accountant the category of a student.
@@ -37,9 +46,10 @@ public sealed class StudentService(
         var total = await students.CountAsync();
         search.Page = Math.Clamp(search.Page, 1, Math.Max(1, (int)Math.Ceiling(total / (double)StudentSearch.PageSize)));
         var page = await List(students.OrderBy(s => s.FirstName).ThenBy(s => s.LastName).ThenBy(s => s.Id)
-            .Skip((search.Page - 1) * StudentSearch.PageSize).Take(StudentSearch.PageSize)).ToListAsync();
+            .Skip((search.Page - 1) * StudentSearch.PageSize).Take(StudentSearch.PageSize), yearId).ToListAsync();
         var categories = canOpen ? (await settings.GetValuesAsync(LookupList.Category)).Select(v => v.Value).ToList() : [];
-        return new StudentListPage(page, total, search, switcher, yearId, await structure.GetProgrammesAsync(), categories, canOpen);
+        return new StudentListPage(page, total, search, switcher, yearId, await structure.GetProgrammesAsync(),
+            yearId is null ? [] : await structure.GetSectionsAsync(yearId.Value), categories, canOpen);
     }
 
     public Task<Student?> GetAsync(Guid id) =>
@@ -167,6 +177,12 @@ public sealed class StudentService(
             return ServiceResult<Student>.Fail(ValidationMessages.YearClosed, closed.Name);
         }
 
+        // Others in the class may use the roll number now.
+        foreach (var enrolment in await db.Enrolments.Where(e => e.StudentId == id && !e.AcademicYear!.IsClosed).ToListAsync())
+        {
+            enrolment.RollNumber = null;
+        }
+
         (student.Status, student.CancelReason) = (StudentStatus.Cancelled, reason.Trim());
         await db.SaveChangesAsync();
         return ServiceResult<Student>.Ok(student);
@@ -184,9 +200,19 @@ public sealed class StudentService(
         return ServiceResult<IdentityNumberPage>.Ok(new IdentityNumberPage(id, student.FullName, number));
     }
 
-    private static IQueryable<StudentListItem> List(IQueryable<Student> students) => students.Select(s => new StudentListItem(
-        s.Id, s.FirstName, s.MiddleName, s.LastName, s.RegionalName, s.DateOfBirth, s.Mobile,
-        s.AdmissionYear!.Name, s.Level!.Programme!.Name, s.Level!.Name, s.Status));
+    // Shows the class in the given year, or else the latest one.
+    private static IQueryable<StudentListItem> List(IQueryable<Student> students, Guid? yearId = null) => students
+        .Select(s => new
+        {
+            Student = s,
+            Class = s.Enrolments.Where(e => yearId == null || e.AcademicYearId == yearId).OrderByDescending(e => e.AcademicYear!.StartDate)
+                .Select(e => new { Year = e.AcademicYear!.Name, Programme = e.Level!.Programme!.Name, Level = e.Level!.Name, Section = e.Section!.Name }).FirstOrDefault()
+        })
+        .Select(x => new StudentListItem(
+            x.Student.Id, x.Student.FirstName, x.Student.MiddleName, x.Student.LastName, x.Student.RegionalName, x.Student.DateOfBirth, x.Student.Mobile,
+            x.Student.EnrolmentNumber, x.Class == null ? x.Student.AdmissionYear!.Name : x.Class.Year,
+            x.Class == null ? x.Student.Level!.Programme!.Name : x.Class.Programme, x.Class == null ? x.Student.Level!.Name : x.Class.Level,
+            x.Class == null ? null : x.Class.Section, x.Student.Status));
 
     private async Task<StudentFormPage> FormAsync(Student? student, StudentInput input, IReadOnlyList<StudentListItem> matches)
     {

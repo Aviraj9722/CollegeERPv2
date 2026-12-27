@@ -1,0 +1,40 @@
+@model SubjectsPage
+@{ ViewData["Title"] = Localizer["Subjects"].Value; }
+<div class="form-page">
+    <h1 class="h3 mb-3">@Localizer["Subjects"]</h1>
+    @if (Model.Subjects.Count > 0)
+    {
+        <ul class="list-group mb-4">
+            @foreach (var subject in Model.Subjects)
+            {
+                <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span><strong>@subject.Name</strong> (@subject.Code) <span class="text-muted">@Localizer.NameOf(subject.Kind)</span> @if (!subject.IsActive) {<span class="badge bg-secondary">@Localizer["Inactive"]</span>}</span>
+                    <span class="d-flex gap-1">
+                        <form action="~/setup/subjects/@subject.Id/status" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="active" value="@(subject.IsActive ? "false" : "true")" />
+                            <button class="btn btn-sm btn-outline-secondary" type="submit" aria-label="@(subject.IsActive ? Localizer["Make {0} inactive", subject.Name] : Localizer["Make {0} active", subject.Name])">@(subject.IsActive ? Localizer["Make inactive"] : Localizer["Make active"])</button>
+                        </form>
+                        <form action="~/setup/subjects/@subject.Id/delete" method="post">
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn-sm btn-outline-danger" type="submit" aria-label="@Localizer["Delete {0}", subject.Name]">@Localizer["Delete"]</button>
+                        </form>
+                    </span>
+                </li>
+            }
+        </ul>
+    }
+    <form action="~/setup/subjects" method="post" class="card card-body">
+        @Html.AntiForgeryToken()
+        @Html.EditorFor(m => m.New.Name, "Field")
+        @Html.EditorFor(m => m.New.Code, "Field")
+        <div class="mb-3">
+            <label asp-for="New.Kind" class="form-label"></label>
+            <select asp-for="New.Kind" asp-items="Html.GetEnumSelectList<SubjectKind>()" class="form-select"></select>
+        </div>
+        <div>
+            <button class="btn btn-primary" type="submit">@Localizer["Add"]</button>
+            <a class="btn btn-link" href="~/setup">@Localizer["Back"]</a>
+        </div>
+    </form>
+</div>

@@ -1179,9 +1179,6 @@
   <data name="The history of the student records that you looked at this number." xml:space="preserve">
     <value>The history of the student records that you looked at this number.</value>
   </data>
-  <data name="Name or mobile number" xml:space="preserve">
-    <value>Name or mobile number</value>
-  </data>
   <data name="All years" xml:space="preserve">
     <value>All years</value>
   </data>
@@ -1232,5 +1229,287 @@
   </data>
   <data name="These dates overlap {0}, from {1} to {2}." xml:space="preserve">
     <value>These dates overlap {0}, from {1} to {2}.</value>
+  </data>
+  <data name="{0} is full: it has {1} students and a capacity of {2}." xml:space="preserve">
+    <value>{0} is full: it has {1} students and a capacity of {2}.</value>
+  </data>
+  <data name="The roll number {0} is already used in this class." xml:space="preserve">
+    <value>The roll number {0} is already used in this class.</value>
+  </data>
+  <data name="{0} is not a possible roll number. Use 1 to 99999." xml:space="preserve">
+    <value>{0} is not a possible roll number. Use 1 to 99999.</value>
+  </data>
+  <data name="The roll numbers were saved." xml:space="preserve">
+    <value>The roll numbers were saved.</value>
+  </data>
+  <data name="Everyone in this class now has the subjects of {0}." xml:space="preserve">
+    <value>Everyone in this class now has the subjects of {0}.</value>
+  </data>
+  <data name="There is no open academic year. An administrator can add one under Setup." xml:space="preserve">
+    <value>There is no open academic year. An administrator can add one under Setup.</value>
+  </data>
+  <data name="{0} was enrolled with the number {1}." xml:space="preserve">
+    <value>{0} was enrolled with the number {1}.</value>
+  </data>
+  <data name="The enrolment was saved." xml:space="preserve">
+    <value>The enrolment was saved.</value>
+  </data>
+  <data name="The subjects were saved." xml:space="preserve">
+    <value>The subjects were saved.</value>
+  </data>
+  <data name="The number format was saved." xml:space="preserve">
+    <value>The number format was saved.</value>
+  </data>
+  <data name="Form number" xml:space="preserve">
+    <value>Form number</value>
+  </data>
+  <data name="University or board number" xml:space="preserve">
+    <value>University or board number</value>
+  </data>
+  <data name="Admission date" xml:space="preserve">
+    <value>Admission date</value>
+  </data>
+  <data name="Subject group" xml:space="preserve">
+    <value>Subject group</value>
+  </data>
+  <data name="Subject" xml:space="preserve">
+    <value>Subject</value>
+  </data>
+  <data name="Fewest optional subjects" xml:space="preserve">
+    <value>Fewest optional subjects</value>
+  </data>
+  <data name="Most optional subjects" xml:space="preserve">
+    <value>Most optional subjects</value>
+  </data>
+  <data name="Compulsory" xml:space="preserve">
+    <value>Compulsory</value>
+  </data>
+  <data name="Format" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Digits of the running number" xml:space="preserve">
+    <value>Digits of the running number</value>
+  </data>
+  <data name="First number" xml:space="preserve">
+    <value>First number</value>
+  </data>
+  <data name="Start again from the first number" xml:space="preserve">
+    <value>Start again from the first number</value>
+  </data>
+  <data name="Enrolment" xml:space="preserve">
+    <value>Enrolment</value>
+  </data>
+  <data name="By name" xml:space="preserve">
+    <value>By name</value>
+  </data>
+  <data name="By admission date" xml:space="preserve">
+    <value>By admission date</value>
+  </data>
+  <data name="By enrolment number" xml:space="preserve">
+    <value>By enrolment number</value>
+  </data>
+  <data name="Not in this group" xml:space="preserve">
+    <value>Not in this group</value>
+  </data>
+  <data name="Each academic year" xml:space="preserve">
+    <value>Each academic year</value>
+  </data>
+  <data name="Each financial year, from April" xml:space="preserve">
+    <value>Each financial year, from April</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Never</value>
+  </data>
+  <data name="Theory" xml:space="preserve">
+    <value>Theory</value>
+  </data>
+  <data name="Practical" xml:space="preserve">
+    <value>Practical</value>
+  </data>
+  <data name="Theory and practical" xml:space="preserve">
+    <value>Theory and practical</value>
+  </data>
+  <data name="Submit the admission first. A draft cannot be enrolled." xml:space="preserve">
+    <value>Submit the admission first. A draft cannot be enrolled.</value>
+  </data>
+  <data name="{0}: choose exactly {1} optional subjects. You chose {2}." xml:space="preserve">
+    <value>{0}: choose exactly {1} optional subjects. You chose {2}.</value>
+  </data>
+  <data name="{0}: choose {1} to {2} optional subjects. You chose {3}." xml:space="preserve">
+    <value>{0}: choose {1} to {2} optional subjects. You chose {3}.</value>
+  </data>
+  <data name="This student is already enrolled in {0} for {1}." xml:space="preserve">
+    <value>This student is already enrolled in {0} for {1}.</value>
+  </data>
+  <data name="{0} is not one of the parts you can use." xml:space="preserve">
+    <value>{0} is not one of the parts you can use.</value>
+  </data>
+  <data name="Every part must start with an opening brace and end with a closing brace." xml:space="preserve">
+    <value>Every part must start with an opening brace and end with a closing brace.</value>
+  </data>
+  <data name="Use each part only once." xml:space="preserve">
+    <value>Use each part only once.</value>
+  </data>
+  <data name="The format must contain the running number." xml:space="preserve">
+    <value>The format must contain the running number.</value>
+  </data>
+  <data name="A number that starts again every year must contain the year." xml:space="preserve">
+    <value>A number that starts again every year must contain the year.</value>
+  </data>
+  <data name="Choose at least one subject." xml:space="preserve">
+    <value>Choose at least one subject.</value>
+  </data>
+  <data name="Check the limits: the minimum cannot be more than the maximum, and the maximum cannot be more than the {0} optional subjects." xml:space="preserve">
+    <value>Check the limits: the minimum cannot be more than the maximum, and the maximum cannot be more than the {0} optional subjects.</value>
+  </data>
+  <data name="Nobody is enrolled in this class yet. Open a student and choose “Enrol”." xml:space="preserve">
+    <value>Nobody is enrolled in this class yet. Open a student and choose “Enrol”.</value>
+  </data>
+  <data name="Subjects" xml:space="preserve">
+    <value>Subjects</value>
+  </data>
+  <data name="{0} of {1}" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="Optional subjects missing" xml:space="preserve">
+    <value>Optional subjects missing</value>
+  </data>
+  <data name="Choose subjects for {0}" xml:space="preserve">
+    <value>Choose subjects for {0}</value>
+  </data>
+  <data name="Choose subjects" xml:space="preserve">
+    <value>Choose subjects</value>
+  </data>
+  <data name="Save roll numbers" xml:space="preserve">
+    <value>Save roll numbers</value>
+  </data>
+  <data name="Number the whole class" xml:space="preserve">
+    <value>Number the whole class</value>
+  </data>
+  <data name="Gives numbers from 1 to everyone and replaces the ones above." xml:space="preserve">
+    <value>Gives numbers from 1 to everyone and replaces the ones above.</value>
+  </data>
+  <data name="Assign numbers" xml:space="preserve">
+    <value>Assign numbers</value>
+  </data>
+  <data name="Subjects for the whole class" xml:space="preserve">
+    <value>Subjects for the whole class</value>
+  </data>
+  <data name="There is no subject group for this level and year. An administrator can add one under Setup." xml:space="preserve">
+    <value>There is no subject group for this level and year. An administrator can add one under Setup.</value>
+  </data>
+  <data name="Gives everyone the compulsory subjects of this group. Subjects that are not in the group are removed." xml:space="preserve">
+    <value>Gives everyone the compulsory subjects of this group. Subjects that are not in the group are removed.</value>
+  </data>
+  <data name="Give to everyone" xml:space="preserve">
+    <value>Give to everyone</value>
+  </data>
+  <data name="Classes" xml:space="preserve">
+    <value>Classes</value>
+  </data>
+  <data name="There are no classes yet. An administrator can add years, programmes and levels under Setup." xml:space="preserve">
+    <value>There are no classes yet. An administrator can add years, programmes and levels under Setup.</value>
+  </data>
+  <data name="Full" xml:space="preserve">
+    <value>Full</value>
+  </data>
+  <data name="Enrol {0}" xml:space="preserve">
+    <value>Enrol {0}</value>
+  </data>
+  <data name="Enrolment of {0}" xml:space="preserve">
+    <value>Enrolment of {0}</value>
+  </data>
+  <data name="{0} (no {1})" xml:space="preserve">
+    <value>{0} (no {1})</value>
+  </data>
+  <data name="In another class the roll number starts empty. In another level the subjects are removed too." xml:space="preserve">
+    <value>In another class the roll number starts empty. In another level the subjects are removed too.</value>
+  </data>
+  <data name="Place the student here anyway." xml:space="preserve">
+    <value>Place the student here anyway.</value>
+  </data>
+  <data name="The student gets a permanent number when you save." xml:space="preserve">
+    <value>The student gets a permanent number when you save.</value>
+  </data>
+  <data name="Enrol" xml:space="preserve">
+    <value>Enrol</value>
+  </data>
+  <data name="Optional, choose {0} to {1}:" xml:space="preserve">
+    <value>Optional, choose {0} to {1}:</value>
+  </data>
+  <data name="Save subjects" xml:space="preserve">
+    <value>Save subjects</value>
+  </data>
+  <data name="Subject groups" xml:space="preserve">
+    <value>Subject groups</value>
+  </data>
+  <data name="Number formats" xml:space="preserve">
+    <value>Number formats</value>
+  </data>
+  <data name="The year with 4 digits, such as 2026" xml:space="preserve">
+    <value>The year with 4 digits, such as 2026</value>
+  </data>
+  <data name="The year with 2 digits, such as 26" xml:space="preserve">
+    <value>The year with 2 digits, such as 26</value>
+  </data>
+  <data name="The code of the {0}" xml:space="preserve">
+    <value>The code of the {0}</value>
+  </data>
+  <data name="The code of the {0}, or its order when it has no code" xml:space="preserve">
+    <value>The code of the {0}, or its order when it has no code</value>
+  </data>
+  <data name="The running number" xml:space="preserve">
+    <value>The running number</value>
+  </data>
+  <data name="Every student gets this number with the first enrolment. It never changes. A new format is used only for new numbers." xml:space="preserve">
+    <value>Every student gets this number with the first enrolment. It never changes. A new format is used only for new numbers.</value>
+  </data>
+  <data name="The next number would be:" xml:space="preserve">
+    <value>The next number would be:</value>
+  </data>
+  <data name="Write text, and put these parts where you want them:" xml:space="preserve">
+    <value>Write text, and put these parts where you want them:</value>
+  </data>
+  <data name="With 4 digits, the first number is 0001." xml:space="preserve">
+    <value>With 4 digits, the first number is 0001.</value>
+  </data>
+  <data name="If you already gave numbers outside this system, write the next free one." xml:space="preserve">
+    <value>If you already gave numbers outside this system, write the next free one.</value>
+  </data>
+  <data name="Show a sample" xml:space="preserve">
+    <value>Show a sample</value>
+  </data>
+  <data name="Enrolments" xml:space="preserve">
+    <value>Enrolments</value>
+  </data>
+  <data name="Change the enrolment of {0}" xml:space="preserve">
+    <value>Change the enrolment of {0}</value>
+  </data>
+  <data name="Name, mobile number or {0}" xml:space="preserve">
+    <value>Name, mobile number or {0}</value>
+  </data>
+  <data name="Add subject group" xml:space="preserve">
+    <value>Add subject group</value>
+  </data>
+  <data name="First add the subjects." xml:space="preserve">
+    <value>First add the subjects.</value>
+  </data>
+  <data name="For example Science or Commerce" xml:space="preserve">
+    <value>For example Science or Commerce</value>
+  </data>
+  <data name="A change here does not change students who already have their subjects. Apply the group to the class again for that." xml:space="preserve">
+    <value>A change here does not change students who already have their subjects. Apply the group to the class again for that.</value>
+  </data>
+  <data name="A group lists the subjects that students of one level take in one year, and how many optional ones they choose." xml:space="preserve">
+    <value>A group lists the subjects that students of one level take in one year, and how many optional ones they choose.</value>
+  </data>
+  <data name="Make {0} inactive" xml:space="preserve">
+    <value>Make {0} inactive</value>
+  </data>
+  <data name="Make {0} active" xml:space="preserve">
+    <value>Make {0} active</value>
+  </data>
+  <data name="Optional, choose {0}:" xml:space="preserve">
+    <value>Optional, choose {0}:</value>
   </data>
 </root>

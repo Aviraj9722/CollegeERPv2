@@ -1,4 +1,4 @@
-# How to admit a student
+# How to admit and enrol a student
 
 This guide is for office staff. Words in **bold** are the ones you see on the screen. Your institution may use its own words for some of them, such as "Class" or "Standard" instead of **Level**.
 
@@ -31,6 +31,28 @@ The student's page opens, with the status **Submitted**.
 
 The earlier record does not change.
 
+## Enrol a student in a class
+
+An admission says that the student has joined. The enrolment places the student in a class for one academic year.
+
+1. Open the student and choose **Enrol**.
+2. Choose the class, with its section if it has one, and check the **Admission date**. You can leave **Roll number** empty and number the whole class later.
+3. Choose **Enrol**.
+
+With the first enrolment the student gets an **Enrolment number**. It stays the same in later years and cannot be changed.
+
+**"… is full"** The section has reached its capacity. Choose another section, or tick **Place the student here anyway.** and choose **Enrol** again.
+
+**Wrong class or section?** Open the student, choose **Change** next to the enrolment, choose the right class, and choose **Save**. The roll number starts empty in the new class. In another level the subjects are removed too.
+
+## Roll numbers and subjects
+
+Choose **Students**, then **Classes**, then the class.
+
+- **Roll numbers**: choose the order under **Number the whole class** and choose **Assign numbers**. To change single numbers, type them in the list and choose **Save roll numbers**.
+- **Subjects for everyone**: choose the **Subject group** and choose **Give to everyone**. All students get the compulsory subjects.
+- **Optional subjects**: students who still have to choose are marked **Optional subjects missing**. Choose **Choose subjects** next to the name, tick the subjects, and choose **Save subjects**.
+
 ## Add documents
 
 1. Open the student. **Required documents** shows what is missing. You can admit a student while documents are missing.
@@ -41,7 +63,7 @@ To change a file, choose **Replace** below it. The new file must be verified aga
 
 ## Find a student
 
-Choose **Students** and type a part of the name or mobile number, then choose **Search**. The list shows one academic year at a time. Choose **All years** to look everywhere.
+Choose **Students** and type a part of the name, mobile number or enrolment number, then choose **Search**. The list shows one academic year at a time. Choose **All years** to look everywhere. To see one class, choose it under **Section**, or use **Classes**.
 
 ## Correct or cancel an admission
 
@@ -64,5 +86,10 @@ Do this once, under **Setup**:
 4. **Admission form**: choose which fields are needed, optional or hidden, and add your own fields.
 5. **Required documents**: choose which documents a student must bring.
 6. **Own words**: change words such as Level or Programme to the ones you use.
+7. **Section**: add the sections of each level, such as A and B, with their capacity.
+8. **Subjects**, then **Subject groups**: add your subjects. Then make a group for each level, and choose which subjects are compulsory, which are optional, and how many optional ones a student takes.
+9. **Number formats**: decide what enrolment numbers look like, and choose **Show a sample** before you save. Do this before you enrol the first student, because numbers that were given do not change.
+
+Sections and subject groups belong to one academic year. Add them again for a new year.
 
 Then open **Users**, open each person who admits students, and tick **Students**.

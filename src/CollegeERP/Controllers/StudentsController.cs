@@ -11,7 +11,7 @@ namespace CollegeERP.Controllers;
 [Route("/students")]
 public sealed class StudentsController(
     IStudentService students, IStudentDocumentService documents, IInstitutionSettings settings, IIdentityNumberProtector numbers,
-    IModuleService modules, IFileStorage files, IAuditService audit, IStringLocalizer<SharedResource> localizer) : Controller
+    IModuleService modules, IEnrolmentService enrolments, IFileStorage files, IAuditService audit, IStringLocalizer<SharedResource> localizer) : Controller
 {
     // Two pictures of 5 MB and the rest of the form.
     private const int MaxRequest = 12 * 1024 * 1024;
@@ -50,7 +50,7 @@ public sealed class StudentsController(
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> Details(Guid id) => await students.GetAsync(id) is { } student
         ? View(new StudentPage(student, numbers.Mask(student), await settings.GetAdmissionFormAsync(), await documents.GetAllAsync(id),
-            await documents.GetChecklistAsync(student), (await settings.GetChoicesAsync())[LookupList.DocumentType].ToList()))
+            await documents.GetChecklistAsync(student), (await settings.GetChoicesAsync())[LookupList.DocumentType].ToList(), await enrolments.GetHistoryAsync(id)))
         : NotFound();
 
     [HttpPost("{id:guid}/cancel"), ValidateAntiForgeryToken]

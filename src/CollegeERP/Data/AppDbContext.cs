@@ -35,6 +35,14 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, ICurrentInstit
     public DbSet<StudentCustomValue> StudentCustomValues => Set<StudentCustomValue>();
     public DbSet<StudentDocument> StudentDocuments => Set<StudentDocument>();
 
+    public DbSet<NumberSeries> NumberSeries => Set<NumberSeries>();
+    public DbSet<NumberCounter> NumberCounters => Set<NumberCounter>();
+    public DbSet<Subject> Subjects => Set<Subject>();
+    public DbSet<SubjectGroup> SubjectGroups => Set<SubjectGroup>();
+    public DbSet<SubjectGroupItem> SubjectGroupItems => Set<SubjectGroupItem>();
+    public DbSet<Enrolment> Enrolments => Set<Enrolment>();
+    public DbSet<EnrolmentSubject> EnrolmentSubjects => Set<EnrolmentSubject>();
+
     private Guid? CurrentInstitutionId => institution.IdOrNull;
 
     public override async Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
@@ -149,6 +157,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, ICurrentInstit
             student.HasIndex(s => new { s.InstitutionId, s.DateOfBirth });
             student.HasIndex(s => new { s.InstitutionId, s.Mobile });
             student.HasIndex(s => new { s.InstitutionId, s.IdentityNumberHash });
+            student.HasIndex(s => new { s.InstitutionId, s.EnrolmentNumber }).IsUnique().HasFilter("[EnrolmentNumber] IS NOT NULL");
             student.Ignore(s => s.FullName);
         });
         builder.Entity<StudentAddress>().HasIndex(a => new { a.InstitutionId, a.StudentId, a.AddressKind }).IsUnique();
@@ -167,6 +176,32 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, ICurrentInstit
         Refers<StudentCustomValue, CustomField>(builder, nameof(StudentCustomValue.CustomFieldId), nameof(StudentCustomValue.CustomField));
         Refers<StudentDocument, Student>(builder, nameof(IStudentOwned.StudentId), null, nameof(Student.Documents));
         Refers<StudentDocument, StoredFile>(builder, nameof(StudentDocument.FileId), nameof(StudentDocument.File));
+
+        builder.Entity<NumberSeries>().HasIndex(s => new { s.InstitutionId, s.Purpose }).IsUnique();
+        builder.Entity<NumberCounter>().HasIndex(c => new { c.InstitutionId, c.Purpose, c.Period }).IsUnique();
+        builder.Entity<Subject>().HasIndex(s => new { s.InstitutionId, s.Code }).IsUnique();
+        builder.Entity<SubjectGroup>().HasIndex(g => new { g.InstitutionId, g.AcademicYearId, g.LevelId, g.Name }).IsUnique();
+        builder.Entity<SubjectGroupItem>().HasIndex(i => new { i.InstitutionId, i.SubjectGroupId, i.SubjectId }).IsUnique();
+        Refers<SubjectGroup, AcademicYear>(builder, nameof(SubjectGroup.AcademicYearId), nameof(SubjectGroup.AcademicYear));
+        Refers<SubjectGroup, Level>(builder, nameof(SubjectGroup.LevelId), nameof(SubjectGroup.Level));
+        Refers<SubjectGroupItem, SubjectGroup>(builder, nameof(SubjectGroupItem.SubjectGroupId), null, nameof(SubjectGroup.Items));
+        Refers<SubjectGroupItem, Subject>(builder, nameof(SubjectGroupItem.SubjectId), nameof(SubjectGroupItem.Subject));
+
+        builder.Entity<Enrolment>(enrolment =>
+        {
+            enrolment.HasIndex(e => new { e.InstitutionId, e.StudentId, e.AcademicYearId, e.ProgrammeId }).IsUnique();
+            enrolment.HasIndex(e => new { e.InstitutionId, e.AcademicYearId, e.LevelId, e.SectionId, e.RollNumber }).IsUnique().HasFilter("[RollNumber] IS NOT NULL");
+        });
+        builder.Entity<EnrolmentSubject>().HasIndex(s => new { s.InstitutionId, s.EnrolmentId, s.SubjectId }).IsUnique();
+        Refers<Enrolment, Student>(builder, nameof(IStudentOwned.StudentId), nameof(Enrolment.Student), nameof(Student.Enrolments));
+        Refers<Enrolment, AcademicYear>(builder, nameof(Enrolment.AcademicYearId), nameof(Enrolment.AcademicYear));
+        Refers<Enrolment, Programme>(builder, nameof(Enrolment.ProgrammeId));
+        Refers<Enrolment, Level>(builder, nameof(Enrolment.LevelId), nameof(Enrolment.Level));
+        Refers<Enrolment, Section>(builder, nameof(Enrolment.SectionId), nameof(Enrolment.Section));
+        Refers<Enrolment, SubjectGroup>(builder, nameof(Enrolment.SubjectGroupId), nameof(Enrolment.SubjectGroup));
+        Refers<EnrolmentSubject, Student>(builder, nameof(IStudentOwned.StudentId));
+        Refers<EnrolmentSubject, Enrolment>(builder, nameof(EnrolmentSubject.EnrolmentId), null, nameof(Enrolment.Subjects));
+        Refers<EnrolmentSubject, Subject>(builder, nameof(EnrolmentSubject.SubjectId), nameof(EnrolmentSubject.Subject));
 
         foreach (var type in builder.Model.GetEntityTypes().Select(t => t.ClrType).Where(typeof(IInstitutionOwned).IsAssignableFrom).ToList())
         {

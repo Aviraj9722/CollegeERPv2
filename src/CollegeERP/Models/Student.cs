@@ -33,6 +33,9 @@ public sealed class Student : IInstitutionOwned
     public StudentStatus Status { get; set; }
     [MaxLength(500)] public string? CancelReason { get; set; }
 
+    // Issued with the first enrolment and never changed.
+    [MaxLength(120)] public string? EnrolmentNumber { get; set; }
+
     // The year and level the student asks to join. The class itself comes with the enrolment.
     public Guid? AdmissionYearId { get; set; }
     public AcademicYear? AdmissionYear { get; init; }
@@ -69,6 +72,7 @@ public sealed class Student : IInstitutionOwned
     public List<PastEducation> PastEducation { get; } = [];
     public List<StudentCustomValue> CustomValues { get; } = [];
     public List<StudentDocument> Documents { get; } = [];
+    public List<Enrolment> Enrolments { get; } = [];
 }
 
 public interface IStudentOwned : IInstitutionOwned

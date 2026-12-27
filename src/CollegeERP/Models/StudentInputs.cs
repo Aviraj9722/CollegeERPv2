@@ -184,6 +184,7 @@ public sealed class StudentSearch
     public string? Year { get; set; }
     public Guid? Programme { get; set; }
     public Guid? Level { get; set; }
+    public Guid? Section { get; set; }
     public string? Category { get; set; }
     public Gender? Gender { get; set; }
     public StudentStatus? Status { get; set; }
@@ -193,14 +194,14 @@ public sealed class StudentSearch
 // No caste, religion or income here: accountants see this list too.
 public sealed record StudentListItem(
     Guid Id, string FirstName, string? MiddleName, string? LastName, string? RegionalName, DateOnly? DateOfBirth, string? Mobile,
-    string? Year, string? Programme, string? Level, StudentStatus Status)
+    string? EnrolmentNumber, string? Year, string? Programme, string? Level, string? Section, StudentStatus Status)
 {
     public string FullName => string.Join(' ', new[] { FirstName, MiddleName, LastName }.Where(n => !string.IsNullOrEmpty(n)));
 }
 
 public sealed record StudentListPage(
     IReadOnlyList<StudentListItem> Students, int Total, StudentSearch Search, YearSwitcher Years, Guid? YearId,
-    IReadOnlyList<Programme> Programmes, IReadOnlyList<string> Categories, bool CanOpen)
+    IReadOnlyList<Programme> Programmes, IReadOnlyList<Section> Sections, IReadOnlyList<string> Categories, bool CanOpen)
 {
     public int Pages => Math.Max(1, (int)Math.Ceiling(Total / (double)StudentSearch.PageSize));
 }
@@ -216,7 +217,7 @@ public sealed record ChecklistItem(string DocumentType, bool IsUploaded, bool Is
 
 public sealed record StudentPage(
     Student Student, string? MaskedIdentityNumber, AdmissionForm Form, IReadOnlyList<DocumentVersion> Documents,
-    IReadOnlyList<ChecklistItem> Checklist, IReadOnlyList<string> DocumentTypes);
+    IReadOnlyList<ChecklistItem> Checklist, IReadOnlyList<string> DocumentTypes, IReadOnlyList<Enrolment> Enrolments);
 
 public sealed record IdentityNumberPage(Guid StudentId, string Name, string Number);
 

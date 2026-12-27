@@ -18,8 +18,8 @@
         (nameof(Student.Gender), _) => Words<Gender>(value),
         (nameof(StudentAddress.AddressKind), _) => Words<AddressKind>(value),
         (nameof(Student.Status), _) => Words<StudentStatus>(value),
-        (nameof(StudentGuardian.IsMainContact), _) => value == bool.TrueString ? Localizer["Yes"] : Localizer["No"],
-        (nameof(Student.DateOfBirth), _) => DateOnly.ParseExact(value, "yyyy-MM-dd").ToString("dd MMM yyyy"),
+        (nameof(StudentGuardian.IsMainContact) or nameof(EnrolmentSubject.IsOptional), _) => value == bool.TrueString ? Localizer["Yes"] : Localizer["No"],
+        (nameof(Student.DateOfBirth) or nameof(Enrolment.AdmissionDate), _) => DateOnly.ParseExact(value, "yyyy-MM-dd").ToString("dd MMM yyyy"),
         (nameof(Student.PhotoFileId) or nameof(Student.SignatureFileId) or nameof(StudentDocument.FileId), _) => Localizer["Uploaded"],
         (nameof(StudentDocument.VerifiedUtc) or nameof(StudentDocument.ReplacedUtc), _) =>
             AuditService.ToIndia(DateTime.Parse(value, CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal)).ToString("dd MMM yyyy, hh:mm tt"),

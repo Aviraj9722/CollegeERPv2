@@ -38,6 +38,10 @@ public sealed class AuditService(AppDbContext db, ICurrentInstitution institutio
 
         var records = await db.AcademicYears.Where(y => ids.Contains(y.Id)).Select(y => new { y.Id, y.Name })
             .Concat(db.Levels.Where(l => ids.Contains(l.Id)).Select(l => new { l.Id, Name = l.Programme!.Name + ", " + l.Name }))
+            .Concat(db.Programmes.Where(p => ids.Contains(p.Id)).Select(p => new { p.Id, p.Name }))
+            .Concat(db.Sections.Where(s => ids.Contains(s.Id)).Select(s => new { s.Id, s.Name }))
+            .Concat(db.Subjects.Where(s => ids.Contains(s.Id)).Select(s => new { s.Id, s.Name }))
+            .Concat(db.SubjectGroups.Where(g => ids.Contains(g.Id)).Select(g => new { g.Id, g.Name }))
             .Concat(db.CustomFields.Where(f => ids.Contains(f.Id)).Select(f => new { f.Id, Name = f.Label }))
             .ToListAsync();
         var userIds = ids.Select(i => i.ToString()).ToList();
