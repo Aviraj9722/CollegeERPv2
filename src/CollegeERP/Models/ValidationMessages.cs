@@ -18,6 +18,9 @@ public static class ValidationMessages
     public const string InUse = "{0} is in use, so it cannot be deleted. Make it inactive instead.";
     public const string ChooseModules = "Choose modules from the list.";
     public const string SectionFull = "{0} is full: it has {1} students and a capacity of {2}.";
+    public const string SectionWouldBeFull = "{0} would have {1} students, but its capacity is {2}.";
+    public const string ClassChanged = "The class has changed since you opened this page. Nothing was saved. Check the list again.";
+    public const string HasLaterRecords = "This cannot be undone any more, because later records depend on it.";
     public const string RollNumberTaken = "The roll number {0} is already used in this class.";
     public const string YearClosed = "The academic year {0} is closed. Reopen it before making changes.";
 }

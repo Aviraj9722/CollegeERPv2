@@ -6,6 +6,7 @@ using CollegeERP.Data;
 using CollegeERP.Models;
 using CollegeERP.Services;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
@@ -41,6 +42,9 @@ builder.Services.AddControllersWithViews()
     .AddDataAnnotationsLocalization(options =>
         options.DataAnnotationLocalizerProvider = (_, factory) => factory.Create(typeof(SharedResource)));
 builder.Services.AddSingleton<IConfigureOptions<MvcOptions>, LocalizedModelBindingMessages>();
+// Class pages have one field for each student. The usual limit of about 1,000 is too low for a large college.
+builder.Services.Configure<FormOptions>(options => options.ValueCountLimit = 10000);
+builder.Services.Configure<MvcOptions>(options => options.MaxModelBindingCollectionSize = 10000);
 builder.Services.Configure<RequestLocalizationOptions>(options =>
 {
     options.DefaultRequestCulture = new RequestCulture(SupportedLanguages.FormattingCulture, SupportedLanguages.Default);
@@ -121,6 +125,7 @@ builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<INumberSeriesService, NumberSeriesService>();
 builder.Services.AddScoped<ISubjectService, SubjectService>();
 builder.Services.AddScoped<IEnrolmentService, EnrolmentService>();
+builder.Services.AddScoped<IPromotionService, PromotionService>();
 builder.Services.AddScoped<IStudentService, StudentService>();
 builder.Services.AddScoped<IStudentDocumentService, StudentDocumentService>();
 builder.Services.AddScoped<IInstitutionService, InstitutionService>();

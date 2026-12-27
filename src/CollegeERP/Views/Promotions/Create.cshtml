@@ -1,0 +1,126 @@
+@model PromotionPage
+@inject IInstitutionSettings Settings
+@{
+    var plan = Model.Plan;
+    var name = $"{plan.Level.Programme!.Name} – {plan.Level.Name}{(plan.Section is null ? "" : " – " + plan.Section.Name)}";
+    ViewData["Title"] = Localizer["Move {0} to the next year", name].Value;
+    var words = await Settings.GetWordsAsync();
+    var query = $"from={plan.From.Id}&level={plan.Level.Id}{(plan.Section is null ? "" : $"&section={plan.Section.Id}")}";
+    var open = plan.Students.Where(s => !s.IsEnrolled).ToList();
+}
+<h1 class="h3">@ViewData["Title"]</h1>
+<p class="text-muted">@Localizer["Academic year"]: @plan.From.Name@(plan.To is null ? "" : " → " + plan.To.Name)</p>
+@if (plan.LaterYears.Count > 1)
+{
+    <form method="get" action="~/students/promotions/create" class="d-flex flex-wrap align-items-center gap-2 mb-3">
+        <input type="hidden" name="from" value="@plan.From.Id" /><input type="hidden" name="level" value="@plan.Level.Id" />
+        @if (plan.Section is not null) {<input type="hidden" name="section" value="@plan.Section.Id" />}
+        <label for="to">@Localizer["To year"]</label>
+        <select id="to" name="to" class="form-select form-select-sm w-auto">
+            @foreach (var year in plan.LaterYears)
+            {
+                <option value="@year.Id" selected="@(year.Id == plan.To?.Id)">@year.Name</option>
+            }
+        </select>
+        <button class="btn btn-sm btn-outline-secondary" type="submit">@Localizer["Show"]</button>
+    </form>
+}
+@if (plan.To is null)
+{
+    <div class="alert alert-info">@Localizer["There is no later academic year that is open, so nobody can move up or repeat. An administrator can add one under Setup."]</div>
+}
+else if (plan.Next is null && !plan.Level.IsFinal)
+{
+    <div class="alert alert-info">@Localizer["There is no level after {0}, so nobody can move up. An administrator can add it, or mark {0} as the final level, under Setup.", plan.Level.Name]</div>
+}
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+@if (open.Count == 0)
+{
+    <div class="alert alert-info">@Localizer["There is nobody left to move."]</div>
+}
+else
+{
+    <form action="@Url.Content("~/students/promotions/create?" + query)" method="post" novalidate>
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="Input.ToYearId" value="@plan.To?.Id" />
+        @if (Model.AskFull)
+        {
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="full" name="Input.ConfirmFull" value="true" />
+                <label class="form-check-label" for="full">@Localizer["Place the students there anyway."]</label>
+            </div>
+        }
+        @if (plan.Next is not null && plan.To is not null)
+        {
+            <section class="card card-body mb-3" aria-labelledby="sections">
+                <h2 class="h5" id="sections">@Localizer["Students who move up go to {0}", $"{plan.Next.Name}, {plan.To.Name}"]</h2>
+                @if (plan.NewSections.Count == 0)
+                {
+                    <p class="mb-0">@Localizer["It has no sections in the new year yet. The students are placed in the level, and can get a section later."]</p>
+                }
+                else
+                {
+                    <div class="row g-2">
+                        @foreach (var old in plan.OldSections)
+                        {
+                            var key = old?.Id.ToString() ?? PromotionInput.NoSection;
+                            <div class="col-sm-6 col-lg-3">
+                                <label class="form-label" for="section-@key">@(old is null ? Localizer["Students without a section"] : Localizer["From {0} to", old.Name])</label>
+                                <select class="form-select" id="section-@key" name="Input.Sections[@key]">
+                                    <option value="">@Localizer["No section"]</option>
+                                    @foreach (var part in plan.NewSections)
+                                    {
+                                        <option value="@part.Id" selected="@(Model.Input.Sections.GetValueOrDefault(key) == part.Id)">@part.Name</option>
+                                    }
+                                </select>
+                            </div>
+                        }
+                    </div>
+                }
+            </section>
+        }
+        <div class="table-responsive card mb-3">
+            <table class="table align-middle mb-0">
+                <thead><tr><th>@words[Word.RollNumber]</th><th>@Localizer["Name"]</th><th>@words[Word.EnrolmentNumber]</th><th>@words[Word.Section]</th><th>@Localizer["Outcome"]</th></tr></thead>
+                <tbody>
+                    @foreach (var (e, isEnrolled) in plan.Students)
+                    {
+                        <tr>
+                            <td>@e.RollNumber</td>
+                            <td>@e.Student!.FullName</td>
+                            <td class="text-nowrap">@e.Student.EnrolmentNumber</td>
+                            <td>@e.Section?.Name</td>
+                            <td>
+                                @if (isEnrolled)
+                                {
+                                    <span>@Localizer["Already enrolled in {0}", plan.To!.Name]</span>
+                                }
+                                else
+                                {
+                                    <select class="form-select form-select-sm outcome" name="Input.Outcomes[@e.Id]" aria-label="@Localizer["Outcome of {0}", e.Student.FullName]">
+                                        <option value="">@Localizer["Decide later"]</option>
+                                        @foreach (var outcome in plan.Choices)
+                                        {
+                                            <option value="@outcome" selected="@(Model.Input.Outcomes.GetValueOrDefault(e.Id) == outcome.ToString())">@Localizer.NameOf(outcome)</option>
+                                        }
+                                    </select>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <section class="card card-body mb-3" aria-labelledby="leaving">
+            <h2 class="h5" id="leaving">@Localizer["For students who leave or complete"]</h2>
+            <div class="row">
+                <div class="col-sm-6">@Html.EditorFor(m => m.Input.LeavingDate, "Field")</div>
+                <div class="col-sm-6">@Html.EditorFor(m => m.Input.LeavingReason, "Field")</div>
+            </div>
+        </section>
+        <p>@Localizer["Students who repeat go to the section with the same name. Roll numbers and subjects start empty in the new year. Enrolment numbers stay the same."]</p>
+        <button class="btn btn-primary" type="submit">@Localizer["Save the outcome"]</button>
+        <a class="btn btn-link" href="~/students/promotions">@Localizer["Back"]</a>
+    </form>
+}
+@if (open.Count == 0) {<a class="btn btn-link" href="~/students/promotions">@Localizer["Back"]</a>}

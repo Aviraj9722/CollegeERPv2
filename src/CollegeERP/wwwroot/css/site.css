@@ -7,3 +7,6 @@
 .student-signature { max-width: 14rem; max-height: 5rem; border: 1px solid var(--bs-border-color); }
 
 .roll-number { width: 5rem; }
+
+/* Keeps the chosen outcome readable on a phone; the table scrolls. */
+.outcome { min-width: 11rem; }

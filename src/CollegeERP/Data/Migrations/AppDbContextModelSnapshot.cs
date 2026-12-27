@@ -272,6 +272,9 @@ namespace CollegeERP.Data.Migrations
                     b.Property<DateOnly>("AdmissionDate")
                         .HasColumnType("date");
 
+                    b.Property<Guid?>("CreatedBatchId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("FormNumber")
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
@@ -281,6 +284,15 @@ namespace CollegeERP.Data.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("LevelId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Outcome")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<Guid?>("OutcomeBatchId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("ProgrammeId")
@@ -304,7 +316,11 @@ namespace CollegeERP.Data.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("InstitutionId", "CreatedBatchId");
+
                     b.HasIndex("InstitutionId", "LevelId");
+
+                    b.HasIndex("InstitutionId", "OutcomeBatchId");
 
                     b.HasIndex("InstitutionId", "ProgrammeId");
 
@@ -317,7 +333,7 @@ namespace CollegeERP.Data.Migrations
 
                     b.HasIndex("InstitutionId", "AcademicYearId", "LevelId", "SectionId", "RollNumber")
                         .IsUnique()
-                        .HasFilter("[RollNumber] IS NOT NULL");
+                        .HasFilter("[RollNumber] IS NOT NULL AND [Outcome] <> 'Left'");
 
                     b.ToTable("Enrolments");
                 });
@@ -690,6 +706,47 @@ namespace CollegeERP.Data.Migrations
                     b.ToTable("Programmes");
                 });
 
+            modelBuilder.Entity("CollegeERP.Models.PromotionBatch", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("FromYearId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("InstitutionId")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("LevelId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("MadeBy")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("MadeUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("SectionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("ToYearId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InstitutionId", "FromYearId");
+
+                    b.HasIndex("InstitutionId", "LevelId");
+
+                    b.HasIndex("InstitutionId", "SectionId");
+
+                    b.HasIndex("InstitutionId", "ToYearId");
+
+                    b.ToTable("PromotionBatches");
+                });
+
             modelBuilder.Entity("CollegeERP.Models.RequiredDocument", b =>
                 {
                     b.Property<Guid>("Id")
@@ -850,6 +907,13 @@ namespace CollegeERP.Data.Migrations
                     b.Property<string>("LastName")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateOnly?>("LeavingDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("LeavingReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<Guid?>("LevelId")
                         .HasColumnType("uniqueidentifier");
@@ -1499,12 +1563,24 @@ namespace CollegeERP.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("CollegeERP.Models.PromotionBatch", null)
+                        .WithMany()
+                        .HasForeignKey("InstitutionId", "CreatedBatchId")
+                        .HasPrincipalKey("InstitutionId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("CollegeERP.Models.Level", "Level")
                         .WithMany()
                         .HasForeignKey("InstitutionId", "LevelId")
                         .HasPrincipalKey("InstitutionId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.HasOne("CollegeERP.Models.PromotionBatch", null)
+                        .WithMany()
+                        .HasForeignKey("InstitutionId", "OutcomeBatchId")
+                        .HasPrincipalKey("InstitutionId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("CollegeERP.Models.Programme", null)
                         .WithMany()
@@ -1670,6 +1746,49 @@ namespace CollegeERP.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("TermPattern");
+                });
+
+            modelBuilder.Entity("CollegeERP.Models.PromotionBatch", b =>
+                {
+                    b.HasOne("CollegeERP.Models.Institution", null)
+                        .WithMany()
+                        .HasForeignKey("InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CollegeERP.Models.AcademicYear", "FromYear")
+                        .WithMany()
+                        .HasForeignKey("InstitutionId", "FromYearId")
+                        .HasPrincipalKey("InstitutionId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CollegeERP.Models.Level", "Level")
+                        .WithMany()
+                        .HasForeignKey("InstitutionId", "LevelId")
+                        .HasPrincipalKey("InstitutionId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CollegeERP.Models.Section", "Section")
+                        .WithMany()
+                        .HasForeignKey("InstitutionId", "SectionId")
+                        .HasPrincipalKey("InstitutionId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("CollegeERP.Models.AcademicYear", "ToYear")
+                        .WithMany()
+                        .HasForeignKey("InstitutionId", "ToYearId")
+                        .HasPrincipalKey("InstitutionId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("FromYear");
+
+                    b.Navigation("Level");
+
+                    b.Navigation("Section");
+
+                    b.Navigation("ToYear");
                 });
 
             modelBuilder.Entity("CollegeERP.Models.RequiredDocument", b =>

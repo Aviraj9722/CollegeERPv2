@@ -53,6 +53,28 @@ Choose **Students**, then **Classes**, then the class.
 - **Subjects for everyone**: choose the **Subject group** and choose **Give to everyone**. All students get the compulsory subjects.
 - **Optional subjects**: students who still have to choose are marked **Optional subjects missing**. Choose **Choose subjects** next to the name, tick the subjects, and choose **Save subjects**.
 
+## Move a class to the next year
+
+Do this when the results are known. An administrator first adds the new year, and its sections, under **Setup**.
+
+1. Choose **Students**, then **Classes**, then **Moving to the next year**, and choose the class. For one section only, open it under **Classes** and choose **Move this class to the next year**.
+2. Under **Students who move up go to**, choose the new section for each old one.
+3. Check the **Outcome** of each student. Everyone starts as **Promoted**, or as **Completed** in the final level. Change it for those who repeat or leave, and choose **Decide later** if you do not know yet.
+4. If somebody leaves or completes, check the date and write the reason for leaving.
+5. Choose **Save the outcome**.
+
+Everything is saved together, or nothing at all. Last year's class, roll numbers and subjects stay as they were, and so does the enrolment number. Give new roll numbers and subjects in the new year.
+
+**Made a mistake?** On the same page, choose **Undo** below the class, then **Undo this promotion**. This is not possible once a later record depends on it, or when the year is closed.
+
+## A student leaves or completes
+
+1. Open the student and choose **The student leaves or completes**.
+2. Choose **Left** or **Completed**, and fill in the date. A student who leaves also needs a reason.
+3. Choose **Save**.
+
+The student is no longer counted in the class, but every record stays. **Academic history** on the student's page shows each year with its class, subjects and outcome. If it was recorded by mistake, choose **Recorded by mistake?** and then **The student is still here**.
+
 ## Add documents
 
 1. Open the student. **Required documents** shows what is missing. You can admit a student while documents are missing.

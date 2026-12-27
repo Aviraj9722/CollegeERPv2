@@ -10,6 +10,8 @@ public interface IEnrolmentService
 
     // everyPlace: also "no section" of levels that have sections, for choosing a place.
     Task<IReadOnlyList<ClassItem>> GetClassesAsync(Guid yearId, bool everyPlace = false);
+
+    // Also the students who left during the year, at the end.
     Task<IReadOnlyList<Enrolment>> GetStudentsAsync(Guid yearId, ClassPlace place);
 
     // Fails with ValidationMessages.SectionFull when the section is full and the input does not confirm it.

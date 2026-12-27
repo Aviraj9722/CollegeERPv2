@@ -2,7 +2,7 @@
 
 An office system for schools and colleges. Many institutions share one application, and each sees only its own data.
 
-Built so far: sign-in, institutions, user management, academic setup and student admission. It uses .NET 8, ASP.NET Core MVC, Entity Framework Core and SQL Server.
+Built so far: sign-in, institutions, user management, academic setup, student admission, enrolment and moving to the next year. It uses .NET 8, ASP.NET Core MVC, Entity Framework Core and SQL Server.
 
 ## Run it on your computer
 
@@ -111,4 +111,4 @@ GitHub looks for passwords and keys in every push and pull request, and marks it
 
 ## Not built yet
 
-Moving a class to the next year, leaving and completing, student reports, copying a setup to a new year, holidays, starting setups, institution logos, and staff profiles and documents. Attendance, fees and the other modules are planned in `openspec/changes/`.
+Student reports, copying a setup to a new year, holidays, starting setups, institution logos, and staff profiles and documents. Attendance, fees and the other modules are planned in `openspec/changes/`.

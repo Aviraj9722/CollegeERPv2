@@ -1479,9 +1479,6 @@
   <data name="Show a sample" xml:space="preserve">
     <value>नमूना दिखाएँ</value>
   </data>
-  <data name="Enrolments" xml:space="preserve">
-    <value>नामांकन</value>
-  </data>
   <data name="Change the enrolment of {0}" xml:space="preserve">
     <value>{0} का नामांकन बदलें</value>
   </data>
@@ -1511,5 +1508,176 @@
   </data>
   <data name="Optional, choose {0}:" xml:space="preserve">
     <value>वैकल्पिक, {0} चुनें:</value>
+  </data>
+  <data name="The class has changed since you opened this page. Nothing was saved. Check the list again." xml:space="preserve">
+    <value>यह पृष्ठ खोलने के बाद कक्षा बदल गई है। कुछ भी सहेजा नहीं गया। सूची फिर से जाँचें।</value>
+  </data>
+  <data name="This cannot be undone any more, because later records depend on it." xml:space="preserve">
+    <value>इसे अब वापस नहीं लिया जा सकता, क्योंकि बाद के रिकॉर्ड इस पर निर्भर हैं।</value>
+  </data>
+  <data name="The outcome of {0} students was saved." xml:space="preserve">
+    <value>{0} विद्यार्थियों का निर्णय सहेजा गया।</value>
+  </data>
+  <data name="The promotion was undone." xml:space="preserve">
+    <value>कक्षोन्नति वापस ली गई।</value>
+  </data>
+  <data name="Outcome" xml:space="preserve">
+    <value>निर्णय</value>
+  </data>
+  <data name="Date of leaving or completing" xml:space="preserve">
+    <value>छोड़ने या पूर्ण करने की तिथि</value>
+  </data>
+  <data name="Reason for leaving" xml:space="preserve">
+    <value>छोड़ने का कारण</value>
+  </data>
+  <data name="From year" xml:space="preserve">
+    <value>इस वर्ष से</value>
+  </data>
+  <data name="To year" xml:space="preserve">
+    <value>इस वर्ष में</value>
+  </data>
+  <data name="Made by" xml:space="preserve">
+    <value>किसने किया</value>
+  </data>
+  <data name="Made on" xml:space="preserve">
+    <value>कब किया</value>
+  </data>
+  <data name="Studying" xml:space="preserve">
+    <value>पढ़ रहे हैं</value>
+  </data>
+  <data name="Promoted" xml:space="preserve">
+    <value>कक्षोन्नत</value>
+  </data>
+  <data name="Promoted with pending subjects" xml:space="preserve">
+    <value>बाकी विषयों के साथ कक्षोन्नत</value>
+  </data>
+  <data name="Repeating" xml:space="preserve">
+    <value>उसी स्तर में फिर से</value>
+  </data>
+  <data name="Completed" xml:space="preserve">
+    <value>पूर्ण किया</value>
+  </data>
+  <data name="Left" xml:space="preserve">
+    <value>छोड़ दिया</value>
+  </data>
+  <data name="{0} would have {1} students, but its capacity is {2}." xml:space="preserve">
+    <value>{0} में {1} विद्यार्थी हो जाएँगे, लेकिन इसकी क्षमता {2} है।</value>
+  </data>
+  <data name="Choose an outcome for at least one student." xml:space="preserve">
+    <value>कम से कम एक विद्यार्थी के लिए निर्णय चुनें।</value>
+  </data>
+  <data name="Write the date for students who leave or complete, and the reason for those who leave." xml:space="preserve">
+    <value>छोड़ने या पूर्ण करने वाले विद्यार्थियों के लिए तिथि लिखें, और छोड़ने वालों के लिए कारण भी।</value>
+  </data>
+  <data name="Write the reason for leaving." xml:space="preserve">
+    <value>छोड़ने का कारण लिखें।</value>
+  </data>
+  <data name="The date cannot be before the admission date, {0}." xml:space="preserve">
+    <value>तिथि प्रवेश तिथि {0} से पहले की नहीं हो सकती।</value>
+  </data>
+  <data name="End of the year" xml:space="preserve">
+    <value>वर्ष का अंत</value>
+  </data>
+  <data name="Decide who moves up, repeats, completes or leaves. You see everything before it is saved." xml:space="preserve">
+    <value>तय करें कि कौन आगे बढ़ेगा, कौन उसी स्तर में रहेगा, कौन पूर्ण करेगा और कौन छोड़ेगा। सहेजने से पहले आप सब कुछ देखते हैं।</value>
+  </data>
+  <data name="Move this class to the next year" xml:space="preserve">
+    <value>इस कक्षा को अगले वर्ष में ले जाएँ</value>
+  </data>
+  <data name="Move all of {0} to the next year" xml:space="preserve">
+    <value>{0} के सभी विद्यार्थियों को अगले वर्ष में ले जाएँ</value>
+  </data>
+  <data name="Moving to the next year" xml:space="preserve">
+    <value>अगले वर्ष में ले जाना</value>
+  </data>
+  <data name="Move {0} to the next year" xml:space="preserve">
+    <value>{0} को अगले वर्ष में ले जाएँ</value>
+  </data>
+  <data name="There is no later academic year that is open, so nobody can move up or repeat. An administrator can add one under Setup." xml:space="preserve">
+    <value>बाद का कोई खुला शैक्षणिक वर्ष नहीं है, इसलिए कोई आगे नहीं बढ़ सकता और न उसी स्तर में रह सकता है। एडमिन इसे सेटअप में जोड़ सकते हैं।</value>
+  </data>
+  <data name="There is no level after {0}, so nobody can move up. An administrator can add it, or mark {0} as the final level, under Setup." xml:space="preserve">
+    <value>{0} के बाद कोई स्तर नहीं है, इसलिए कोई आगे नहीं बढ़ सकता। एडमिन सेटअप में नया स्तर जोड़ सकते हैं या {0} को अंतिम स्तर बना सकते हैं।</value>
+  </data>
+  <data name="There is nobody left to move." xml:space="preserve">
+    <value>अब ले जाने के लिए कोई विद्यार्थी बाकी नहीं है।</value>
+  </data>
+  <data name="Place the students there anyway." xml:space="preserve">
+    <value>फिर भी विद्यार्थियों को वहीं रखें।</value>
+  </data>
+  <data name="Students who move up go to {0}" xml:space="preserve">
+    <value>आगे बढ़ने वाले विद्यार्थी यहाँ जाएँगे: {0}</value>
+  </data>
+  <data name="It has no sections in the new year yet. The students are placed in the level, and can get a section later." xml:space="preserve">
+    <value>नए वर्ष में इसका अभी कोई अनुभाग नहीं है। विद्यार्थियों को स्तर में रखा जाता है और अनुभाग बाद में दिया जा सकता है।</value>
+  </data>
+  <data name="Students without a section" xml:space="preserve">
+    <value>बिना अनुभाग के विद्यार्थी</value>
+  </data>
+  <data name="From {0} to" xml:space="preserve">
+    <value>{0} से यहाँ</value>
+  </data>
+  <data name="No section" xml:space="preserve">
+    <value>कोई अनुभाग नहीं</value>
+  </data>
+  <data name="Already enrolled in {0}" xml:space="preserve">
+    <value>{0} में नामांकन पहले से है</value>
+  </data>
+  <data name="Outcome of {0}" xml:space="preserve">
+    <value>{0} के लिए निर्णय</value>
+  </data>
+  <data name="Decide later" xml:space="preserve">
+    <value>बाद में तय करें</value>
+  </data>
+  <data name="For students who leave or complete" xml:space="preserve">
+    <value>छोड़ने या पूर्ण करने वाले विद्यार्थियों के लिए</value>
+  </data>
+  <data name="Students who repeat go to the section with the same name. Roll numbers and subjects start empty in the new year. Enrolment numbers stay the same." xml:space="preserve">
+    <value>उसी स्तर में रहने वाले विद्यार्थी उसी नाम के अनुभाग में जाते हैं। नए वर्ष में रोल नंबर और विषय खाली होते हैं। नामांकन क्रमांक वही रहता है।</value>
+  </data>
+  <data name="Save the outcome" xml:space="preserve">
+    <value>निर्णय सहेजें</value>
+  </data>
+  <data name="Students without an outcome in {0}" xml:space="preserve">
+    <value>{0} में जिन विद्यार्थियों का निर्णय बाकी है</value>
+  </data>
+  <data name="Every student of this year has an outcome." xml:space="preserve">
+    <value>इस वर्ष के हर विद्यार्थी का निर्णय हो चुका है।</value>
+  </data>
+  <data name="Choose a whole level here. For one section, open it under Classes." xml:space="preserve">
+    <value>यहाँ पूरा स्तर चुनें। एक अनुभाग के लिए उसे कक्षाएँ में खोलें।</value>
+  </data>
+  <data name="Done so far" xml:space="preserve">
+    <value>अब तक किया गया</value>
+  </data>
+  <data name="Undo {0}" xml:space="preserve">
+    <value>{0} वापस लें</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>वापस लें</value>
+  </data>
+  <data name="The new enrolments are removed, with their roll numbers and subjects. The students are in their old class again." xml:space="preserve">
+    <value>नए नामांकन उनके रोल नंबर और विषयों के साथ हटा दिए जाते हैं। विद्यार्थी फिर से अपनी पुरानी कक्षा में होते हैं।</value>
+  </data>
+  <data name="Undo this promotion" xml:space="preserve">
+    <value>यह कक्षोन्नति वापस लें</value>
+  </data>
+  <data name="Academic history" xml:space="preserve">
+    <value>शैक्षणिक इतिहास</value>
+  </data>
+  <data name="Recorded by mistake?" xml:space="preserve">
+    <value>गलती से दर्ज हुआ?</value>
+  </data>
+  <data name="The student goes back to the class. If somebody else has the roll number now, it starts empty." xml:space="preserve">
+    <value>विद्यार्थी वापस कक्षा में आ जाता है। यदि रोल नंबर अब किसी और के पास है, तो वह खाली रहता है।</value>
+  </data>
+  <data name="The student is still here" xml:space="preserve">
+    <value>विद्यार्थी अभी भी यहीं है</value>
+  </data>
+  <data name="The student leaves or completes" xml:space="preserve">
+    <value>विद्यार्थी छोड़ रहा है या पूर्ण कर रहा है</value>
+  </data>
+  <data name="The student is no longer counted in the class. All records stay." xml:space="preserve">
+    <value>विद्यार्थी अब कक्षा में नहीं गिना जाता। सभी रिकॉर्ड बने रहते हैं।</value>
   </data>
 </root>

@@ -125,7 +125,7 @@ public sealed class EnrolmentsController(
     }
 
     [HttpGet("enrolments/{id:guid}")]
-    public async Task<IActionResult> Edit(Guid id) => await enrolments.GetAsync(id) is { Student.Status: StudentStatus.Submitted, AcademicYear.IsClosed: false } e
+    public async Task<IActionResult> Edit(Guid id) => await enrolments.GetAsync(id) is { Student.Status: StudentStatus.Submitted, Outcome: EnrolmentOutcome.Studying, AcademicYear.IsClosed: false } e
         ? await ShowEnrolmentAsync(e.Student!, e, e.AcademicYear!, new EnrolmentInput
         {
             Place = new ClassPlace(e.LevelId, e.SectionId).ToString(), AdmissionDate = e.AdmissionDate, RollNumber = e.RollNumber,

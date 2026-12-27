@@ -4,9 +4,11 @@
     ViewData["Title"] = Model.Class.Name;
     var words = await Settings.GetWordsAsync();
     var url = $"~/students/classes/{Model.Year.Id}/{Model.Class.Place}";
-    var canChange = !Model.Year.IsClosed && Model.Enrolments.Count > 0;
+    var canPromote = !Model.Year.IsClosed && Model.Enrolments.Any(e => e.Outcome == EnrolmentOutcome.Studying);
+    var promote = $"~/students/promotions/create?from={Model.Year.Id}&level={Model.Class.Place.LevelId}";
+    var canChange = !Model.Year.IsClosed && Model.Enrolments.Any(e => e.Outcome != EnrolmentOutcome.Left);
     var groups = Model.Groups.ToDictionary(g => g.Id);
-    bool IsIncomplete(Enrolment e) => e.SubjectGroupId is { } id && groups.TryGetValue(id, out var group) && e.Subjects.Count(s => s.IsOptional) < group.ChooseMin;
+    bool IsIncomplete(Enrolment e) => e.Outcome == EnrolmentOutcome.Studying && e.SubjectGroupId is { } id && groups.TryGetValue(id, out var group) && e.Subjects.Count(s => s.IsOptional) < group.ChooseMin;
 }
 <h1 class="h3 mb-1">@Model.Class.Name</h1>
 <p class="text-muted">@Localizer["Academic year"]: @Model.Year.Name. @Localizer["Students"]: @Model.Class.Students@(Model.Class.Capacity is null ? "" : $" / {Model.Class.Capacity}")</p>
@@ -31,14 +33,14 @@ else
                     {
                         <tr>
                             <td>
-                                @if (canChange) {<input class="form-control form-control-sm roll-number" name="rolls[@e.Id]" value="@Model.RollNumbers[e.Id]" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="@Localizer["{0} of {1}", words[Word.RollNumber], e.Student!.FullName]" />}
+                                @if (canChange && e.Outcome != EnrolmentOutcome.Left) {<input class="form-control form-control-sm roll-number" name="rolls[@e.Id]" value="@Model.RollNumbers[e.Id]" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="@Localizer["{0} of {1}", words[Word.RollNumber], e.Student!.FullName]" />}
                                 else {@e.RollNumber}
                             </td>
-                            <td><a href="~/students/@e.StudentId">@e.Student!.FullName</a></td>
+                            <td><a href="~/students/@e.StudentId">@e.Student!.FullName</a> @if (e.Outcome != EnrolmentOutcome.Studying) {<span class="badge bg-secondary">@Localizer.NameOf(e.Outcome)</span>}</td>
                             <td class="text-nowrap">@e.Student!.EnrolmentNumber</td>
                             <td>
                                 @string.Join(", ", e.Subjects.OrderBy(s => s.IsOptional).ThenBy(s => s.Subject!.Name).Select(s => s.Subject!.Name))
-                                @if (canChange && (Model.Groups.Count > 0 || e.Subjects.Count > 0))
+                                @if (canChange && e.Outcome == EnrolmentOutcome.Studying && (Model.Groups.Count > 0 || e.Subjects.Count > 0))
                                 {
                                     if (IsIncomplete(e)) {<span class="badge bg-warning text-dark">@Localizer["Optional subjects missing"]</span>}
                                     <a class="small text-nowrap" href="~/students/enrolments/@e.Id#subjects" aria-label="@Localizer["Choose subjects for {0}", e.Student.FullName]">@Localizer["Choose subjects"]</a>
@@ -91,5 +93,16 @@ else
             </form>
         </div>
     </div>
+}
+@if (canPromote)
+{
+    <section class="card card-body mb-3" aria-labelledby="next-year">
+        <h2 class="h5" id="next-year">@Localizer["End of the year"]</h2>
+        <p>@Localizer["Decide who moves up, repeats, completes or leaves. You see everything before it is saved."]</p>
+        <div class="d-flex flex-wrap gap-2">
+            @if (Model.Class.Place.SectionId is { } sectionId) {<a class="btn btn-outline-primary" href="@Url.Content($"{promote}&section={sectionId}")">@Localizer["Move this class to the next year"]</a>}
+            <a class="btn btn-outline-primary" href="@Url.Content(promote)">@Localizer["Move all of {0} to the next year", Model.Class.Level]</a>
+        </div>
+    </section>
 }
 <a class="btn btn-link" href="~/students/classes">@Localizer["Back"]</a>

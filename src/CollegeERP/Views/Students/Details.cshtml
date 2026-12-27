@@ -36,6 +36,7 @@
         <partial name="_Status" model="student.Status" />
         @if (student.EnrolmentNumber is not null) {<span class="ms-1">@words[Word.EnrolmentNumber]: <strong>@student.EnrolmentNumber</strong></span>}
         @if (student.CancelReason is not null) {<p class="mt-2 mb-0">@Localizer["Reason for cancelling"]: @student.CancelReason</p>}
+        @if (student.LeavingDate is { } left) {<p class="mt-2 mb-0">@Localizer["Date of leaving or completing"]: @left.ToString("dd MMM yyyy")@(student.LeavingReason is null ? "" : ". " + Localizer["Reason for leaving"] + ": " + student.LeavingReason)</p>}
     </div>
     <div class="d-flex flex-wrap gap-2">
         @if (isOpen) {<a class="btn btn-primary" href="@Url.Content(url + "/edit")">@Localizer["Edit"]</a>}
@@ -49,13 +50,13 @@
         @if (Model.Enrolments.Count > 0)
         {
             <section class="card card-body mb-3" id="enrolments" aria-labelledby="enrolments-title">
-                <h2 class="h5" id="enrolments-title">@Localizer["Enrolments"]</h2>
+                <h2 class="h5" id="enrolments-title">@Localizer["Academic history"]</h2>
                 @foreach (var e in Model.Enrolments)
                 {
                     <div class="border-top py-2">
                         <div class="d-flex flex-wrap justify-content-between gap-2">
-                            <span><strong>@e.AcademicYear!.Name</strong>: @e.Level!.Programme!.Name – @e.Level.Name@(e.Section is null ? "" : " – " + e.Section.Name)</span>
-                            @if (student.Status == StudentStatus.Submitted && !e.AcademicYear.IsClosed) {<a href="~/students/enrolments/@e.Id" aria-label="@Localizer["Change the enrolment of {0}", e.AcademicYear.Name]">@Localizer["Change"]</a>}
+                            <span><strong>@e.AcademicYear!.Name</strong>: @e.Level!.Programme!.Name – @e.Level.Name@(e.Section is null ? "" : " – " + e.Section.Name) <span class="badge @(e.Outcome == EnrolmentOutcome.Studying ? "bg-success" : "bg-secondary")">@Localizer.NameOf(e.Outcome)</span></span>
+                            @if (student.Status == StudentStatus.Submitted && e.Outcome == EnrolmentOutcome.Studying && !e.AcademicYear.IsClosed) {<a href="~/students/enrolments/@e.Id" aria-label="@Localizer["Change the enrolment of {0}", e.AcademicYear.Name]">@Localizer["Change"]</a>}
                         </div>
                         <div class="small text-muted">@string.Join(", ", new[]
                         {
@@ -224,7 +225,38 @@
                 </form>
             }
         </section>
-        @if (isOpen)
+        @if (student.Status is StudentStatus.Left or StudentStatus.Completed)
+        {
+            <details class="card card-body mb-3">
+                <summary>@Localizer["Recorded by mistake?"]</summary>
+                <form action="@Url.Content(url + "/undo-leaving")" method="post" class="mt-3">
+                    @Html.AntiForgeryToken()
+                    <p>@Localizer["The student goes back to the class. If somebody else has the roll number now, it starts empty."]</p>
+                    <button class="btn btn-outline-primary" type="submit">@Localizer["The student is still here"]</button>
+                </form>
+            </details>
+        }
+        @if (student is { Status: StudentStatus.Submitted, EnrolmentNumber: not null })
+        {
+            <details class="card card-body mb-3">
+                <summary>@Localizer["The student leaves or completes"]</summary>
+                <form action="@Url.Content(url + "/leave")" method="post" class="mt-3">
+                    @Html.AntiForgeryToken()
+                    <p>@Localizer["The student is no longer counted in the class. All records stay."]</p>
+                    <label class="form-label" for="leaving-status">@Localizer["Outcome"]</label>
+                    <select class="form-select mb-2" id="leaving-status" name="Status">
+                        <option value="Left">@Localizer.NameOf(StudentStatus.Left)</option>
+                        <option value="Completed">@Localizer.NameOf(StudentStatus.Completed)</option>
+                    </select>
+                    <label class="form-label" for="leaving-date">@Localizer["Date of leaving or completing"]</label>
+                    <input class="form-control mb-2" type="date" id="leaving-date" name="Date" required />
+                    <label class="form-label" for="leaving-reason">@Localizer["Reason for leaving"]</label>
+                    <input class="form-control mb-2" id="leaving-reason" name="Reason" maxlength="500" autocomplete="off" />
+                    <button class="btn btn-primary" type="submit">@Localizer["Save"]</button>
+                </form>
+            </details>
+        }
+        @if (student.Status is StudentStatus.Draft or StudentStatus.Submitted)
         {
             <details class="card card-body">
                 <summary>@Localizer["Cancel this admission"]</summary>

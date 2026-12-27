@@ -3,16 +3,16 @@
 ## 1. Enrolment
 
 - [x] 1.1 Create the enrolment and subject allocation tables, and verify that duplicates in one programme and year are refused
-- [ ] 1.2 Build enrol with a permanent enrolment number, and verify that the number stays the same after promotion
+- [x] 1.2 Build enrol with a permanent enrolment number, and verify that the number stays the same after promotion
 - [x] 1.3 Build roll number assignment by three orders, and verify uniqueness by test
 - [x] 1.4 Build subject allocation for one student and for a section, and verify optional limits by test
 
 ## 2. Moving students
 
-- [ ] 2.1 Build promotion preview and confirm as one transaction, and verify that a failure saves nothing
-- [ ] 2.2 Build undo for a promotion batch, and verify that it is refused once later records exist
-- [ ] 2.3 Build transfer, leaving and completion, and verify that history is kept
-- [ ] 2.4 Build the academic history view, and verify it with a three-year student
+- [x] 2.1 Build promotion preview and confirm as one transaction, and verify that a failure saves nothing
+- [x] 2.2 Build undo for a promotion batch, and verify that it is refused once later records exist
+- [x] 2.3 Build transfer, leaving and completion, and verify that history is kept
+- [x] 2.4 Build the academic history view, and verify it with a three-year student
 
 ## 3. Reports
 

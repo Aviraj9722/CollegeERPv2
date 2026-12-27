@@ -7,7 +7,9 @@ public enum StudentStatus
 {
     [Display(Name = "Draft")] Draft,
     [Display(Name = "Submitted")] Submitted,
-    [Display(Name = "Cancelled")] Cancelled
+    [Display(Name = "Cancelled")] Cancelled,
+    [Display(Name = "Completed")] Completed,
+    [Display(Name = "Left")] Left
 }
 
 public enum Gender
@@ -32,6 +34,10 @@ public sealed class Student : IInstitutionOwned
     public Guid InstitutionId { get; set; }
     public StudentStatus Status { get; set; }
     [MaxLength(500)] public string? CancelReason { get; set; }
+
+    // Only for a student who left or completed.
+    public DateOnly? LeavingDate { get; set; }
+    [MaxLength(500)] public string? LeavingReason { get; set; }
 
     // Issued with the first enrolment and never changed.
     [MaxLength(120)] public string? EnrolmentNumber { get; set; }

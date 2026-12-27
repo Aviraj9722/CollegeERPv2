@@ -1,0 +1,56 @@
+@model PromotionsPage
+@{ ViewData["Title"] = Localizer["Moving to the next year"].Value; }
+<h1 class="h3 mb-3">@Localizer["Moving to the next year"]</h1>
+<partial name="_YearSwitcher" model="Model.Years" />
+@if (Model.Years.Viewed is { } year)
+{
+    <h2 class="h5">@Localizer["Students without an outcome in {0}", year.Name]</h2>
+    @if (year.IsClosed)
+    {
+        <p>@Localizer["This year is closed, so its records cannot be changed."]</p>
+    }
+    else if (Model.Levels.Count == 0)
+    {
+        <p>@Localizer["Every student of this year has an outcome."]</p>
+    }
+    else
+    {
+        <p>@Localizer["Choose a whole level here. For one section, open it under Classes."]</p>
+        <div class="list-group mb-4">
+            @foreach (var (level, students) in Model.Levels)
+            {
+                <a class="list-group-item list-group-item-action d-flex justify-content-between" href="~/students/promotions/create?from=@year.Id&level=@level.Id"><span>@level.Programme!.Name – @level.Name</span><span class="badge bg-primary align-self-center" aria-label="@Localizer["Students"]: @students">@students</span></a>
+            }
+        </div>
+    }
+    @if (Model.Batches.Count > 0)
+    {
+        <h2 class="h5">@Localizer["Done so far"]</h2>
+        @foreach (var item in Model.Batches)
+        {
+            var batch = item.Batch;
+            var name = $"{batch.Level!.Programme!.Name} – {batch.Level.Name}{(batch.Section is null ? "" : " – " + batch.Section.Name)}";
+            <div class="card card-body mb-2">
+                <div><strong>@name</strong> @(batch.ToYear is null ? "" : "→ " + batch.ToYear.Name)</div>
+                <div>@string.Join(", ", item.Outcomes.Select(o => $"{Localizer.NameOf(o.Outcome)}: {o.Count}"))</div>
+                <div class="small text-muted">@AuditService.ToIndia(batch.MadeUtc).ToString("dd MMM yyyy, hh:mm tt"), @(item.MadeBy ?? "–")</div>
+                @if (!year.IsClosed)
+                {
+                    <details class="mt-2">
+                        <summary aria-label="@Localizer["Undo {0}", name]">@Localizer["Undo"]</summary>
+                        <form action="~/students/promotions/@batch.Id/undo" method="post" class="mt-2">
+                            @Html.AntiForgeryToken()
+                            <p>@Localizer["The new enrolments are removed, with their roll numbers and subjects. The students are in their old class again."]</p>
+                            <button class="btn btn-sm btn-outline-danger" type="submit">@Localizer["Undo this promotion"]</button>
+                        </form>
+                    </details>
+                }
+            </div>
+        }
+    }
+}
+else
+{
+    <div class="alert alert-info">@Localizer["There are no classes yet. An administrator can add years, programmes and levels under Setup."]</div>
+}
+<a class="btn btn-link" href="~/students/classes">@Localizer["Back"]</a>

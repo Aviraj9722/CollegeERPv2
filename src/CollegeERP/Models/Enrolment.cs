@@ -2,6 +2,17 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CollegeERP.Models;
 
+// How the year of a student ended. The office decides it, also when results suggest something else.
+public enum EnrolmentOutcome
+{
+    [Display(Name = "Studying")] Studying,
+    [Display(Name = "Promoted")] Promoted,
+    [Display(Name = "Promoted with pending subjects")] PromotedWithPending,
+    [Display(Name = "Repeating")] Repeating,
+    [Display(Name = "Completed")] Completed,
+    [Display(Name = "Left")] Left
+}
+
 // The place of a student in one academic year. Attendance, results and fees refer to this and not to the student.
 public sealed class Enrolment : IStudentOwned
 {
@@ -27,6 +38,13 @@ public sealed class Enrolment : IStudentOwned
     public Guid? SubjectGroupId { get; set; }
     public SubjectGroup? SubjectGroup { get; init; }
     public List<EnrolmentSubject> Subjects { get; } = [];
+
+    // Two people deciding at the same moment must not overwrite each other.
+    [ConcurrencyCheck] public EnrolmentOutcome Outcome { get; set; }
+
+    // The promotion that decided the outcome, and the one that made this enrolment. Both are needed to undo it.
+    public Guid? OutcomeBatchId { get; set; }
+    public Guid? CreatedBatchId { get; init; }
 }
 
 public sealed class EnrolmentSubject : IStudentOwned

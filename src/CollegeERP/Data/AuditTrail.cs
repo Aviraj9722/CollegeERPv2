@@ -27,7 +27,8 @@ public static class AuditTrail
         nameof(AppUser.ConcurrencyStamp), nameof(AppUser.LockoutEnabled), nameof(AppUser.LockoutEnd),
         nameof(AppUser.AccessFailedCount), nameof(Student.IdentityNumberHash), nameof(IStudentOwned.StudentId),
         nameof(StoredFile.CreatedBy),
-        nameof(EnrolmentSubject.EnrolmentId), nameof(NumberCounter.Period), nameof(NumberCounter.LastNumber)
+        nameof(EnrolmentSubject.EnrolmentId), nameof(NumberCounter.Period), nameof(NumberCounter.LastNumber),
+        nameof(Enrolment.OutcomeBatchId), nameof(Enrolment.CreatedBatchId)
     ];
 
     // The name shown for each recorded field. Every one needs a translation.
@@ -127,6 +128,13 @@ public static class AuditTrail
         [nameof(Enrolment.UniversityNumber)] = "University or board number",
         [nameof(Enrolment.AdmissionDate)] = "Admission date",
         [nameof(Enrolment.SubjectGroupId)] = "Subject group",
+        [nameof(Enrolment.Outcome)] = "Outcome",
+        [nameof(Student.LeavingDate)] = "Date of leaving or completing",
+        [nameof(Student.LeavingReason)] = "Reason for leaving",
+        [nameof(PromotionBatch.FromYearId)] = "From year",
+        [nameof(PromotionBatch.ToYearId)] = "To year",
+        [nameof(PromotionBatch.MadeBy)] = "Made by",
+        [nameof(PromotionBatch.MadeUtc)] = "Made on",
         [nameof(EnrolmentSubject.SubjectId)] = "Subject",
         [nameof(EnrolmentSubject.IsOptional)] = "Optional",
         [nameof(SubjectGroup.ChooseMin)] = "Fewest optional subjects",

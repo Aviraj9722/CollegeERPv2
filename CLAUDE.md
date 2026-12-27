@@ -4,7 +4,7 @@ Always follow this guide. If a request conflicts with it, say so and ask before 
 
 ## Project overview
 
-College ERP v2 is an office system for schools and colleges. Many institutions share one application, and each sees only its own data. Built so far: sign-in, institutions, user management, academic setup, student admission and enrolment, in English, Hindi and Marathi. See `README.md` for setup, roles and what is not built yet.
+College ERP v2 is an office system for schools and colleges. Many institutions share one application, and each sees only its own data. Built so far: sign-in, institutions, user management, academic setup, student admission, enrolment and moving to the next year, in English, Hindi and Marathi. See `README.md` for setup, roles and what is not built yet.
 
 ## Required workflow: OpenSpec first
 

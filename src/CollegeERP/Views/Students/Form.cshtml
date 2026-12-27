@@ -3,7 +3,7 @@
 @{
     var words = await Settings.GetWordsAsync();
     var form = Model.Form;
-    var isSubmitted = Model.Student?.Status == StudentStatus.Submitted;
+    var isSubmitted = Model.Student is { Status: not StudentStatus.Draft };
     ViewData["Title"] = Model.Student is null ? Localizer["New admission"].Value : Localizer["Edit {0}", Model.Student.FullName].Value;
     var levels = new ViewDataDictionary<Guid?>(ViewData, Model.Input.LevelId) { ["programmes"] = Model.Programmes };
     var action = Model.Student is null ? "~/students/create" : $"~/students/{Model.Student.Id}/edit";

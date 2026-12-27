@@ -1479,9 +1479,6 @@
   <data name="Show a sample" xml:space="preserve">
     <value>Show a sample</value>
   </data>
-  <data name="Enrolments" xml:space="preserve">
-    <value>Enrolments</value>
-  </data>
   <data name="Change the enrolment of {0}" xml:space="preserve">
     <value>Change the enrolment of {0}</value>
   </data>
@@ -1511,5 +1508,176 @@
   </data>
   <data name="Optional, choose {0}:" xml:space="preserve">
     <value>Optional, choose {0}:</value>
+  </data>
+  <data name="The class has changed since you opened this page. Nothing was saved. Check the list again." xml:space="preserve">
+    <value>The class has changed since you opened this page. Nothing was saved. Check the list again.</value>
+  </data>
+  <data name="This cannot be undone any more, because later records depend on it." xml:space="preserve">
+    <value>This cannot be undone any more, because later records depend on it.</value>
+  </data>
+  <data name="The outcome of {0} students was saved." xml:space="preserve">
+    <value>The outcome of {0} students was saved.</value>
+  </data>
+  <data name="The promotion was undone." xml:space="preserve">
+    <value>The promotion was undone.</value>
+  </data>
+  <data name="Outcome" xml:space="preserve">
+    <value>Outcome</value>
+  </data>
+  <data name="Date of leaving or completing" xml:space="preserve">
+    <value>Date of leaving or completing</value>
+  </data>
+  <data name="Reason for leaving" xml:space="preserve">
+    <value>Reason for leaving</value>
+  </data>
+  <data name="From year" xml:space="preserve">
+    <value>From year</value>
+  </data>
+  <data name="To year" xml:space="preserve">
+    <value>To year</value>
+  </data>
+  <data name="Made by" xml:space="preserve">
+    <value>Made by</value>
+  </data>
+  <data name="Made on" xml:space="preserve">
+    <value>Made on</value>
+  </data>
+  <data name="Studying" xml:space="preserve">
+    <value>Studying</value>
+  </data>
+  <data name="Promoted" xml:space="preserve">
+    <value>Promoted</value>
+  </data>
+  <data name="Promoted with pending subjects" xml:space="preserve">
+    <value>Promoted with pending subjects</value>
+  </data>
+  <data name="Repeating" xml:space="preserve">
+    <value>Repeating</value>
+  </data>
+  <data name="Completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Left" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="{0} would have {1} students, but its capacity is {2}." xml:space="preserve">
+    <value>{0} would have {1} students, but its capacity is {2}.</value>
+  </data>
+  <data name="Choose an outcome for at least one student." xml:space="preserve">
+    <value>Choose an outcome for at least one student.</value>
+  </data>
+  <data name="Write the date for students who leave or complete, and the reason for those who leave." xml:space="preserve">
+    <value>Write the date for students who leave or complete, and the reason for those who leave.</value>
+  </data>
+  <data name="Write the reason for leaving." xml:space="preserve">
+    <value>Write the reason for leaving.</value>
+  </data>
+  <data name="The date cannot be before the admission date, {0}." xml:space="preserve">
+    <value>The date cannot be before the admission date, {0}.</value>
+  </data>
+  <data name="End of the year" xml:space="preserve">
+    <value>End of the year</value>
+  </data>
+  <data name="Decide who moves up, repeats, completes or leaves. You see everything before it is saved." xml:space="preserve">
+    <value>Decide who moves up, repeats, completes or leaves. You see everything before it is saved.</value>
+  </data>
+  <data name="Move this class to the next year" xml:space="preserve">
+    <value>Move this class to the next year</value>
+  </data>
+  <data name="Move all of {0} to the next year" xml:space="preserve">
+    <value>Move all of {0} to the next year</value>
+  </data>
+  <data name="Moving to the next year" xml:space="preserve">
+    <value>Moving to the next year</value>
+  </data>
+  <data name="Move {0} to the next year" xml:space="preserve">
+    <value>Move {0} to the next year</value>
+  </data>
+  <data name="There is no later academic year that is open, so nobody can move up or repeat. An administrator can add one under Setup." xml:space="preserve">
+    <value>There is no later academic year that is open, so nobody can move up or repeat. An administrator can add one under Setup.</value>
+  </data>
+  <data name="There is no level after {0}, so nobody can move up. An administrator can add it, or mark {0} as the final level, under Setup." xml:space="preserve">
+    <value>There is no level after {0}, so nobody can move up. An administrator can add it, or mark {0} as the final level, under Setup.</value>
+  </data>
+  <data name="There is nobody left to move." xml:space="preserve">
+    <value>There is nobody left to move.</value>
+  </data>
+  <data name="Place the students there anyway." xml:space="preserve">
+    <value>Place the students there anyway.</value>
+  </data>
+  <data name="Students who move up go to {0}" xml:space="preserve">
+    <value>Students who move up go to {0}</value>
+  </data>
+  <data name="It has no sections in the new year yet. The students are placed in the level, and can get a section later." xml:space="preserve">
+    <value>It has no sections in the new year yet. The students are placed in the level, and can get a section later.</value>
+  </data>
+  <data name="Students without a section" xml:space="preserve">
+    <value>Students without a section</value>
+  </data>
+  <data name="From {0} to" xml:space="preserve">
+    <value>From {0} to</value>
+  </data>
+  <data name="No section" xml:space="preserve">
+    <value>No section</value>
+  </data>
+  <data name="Already enrolled in {0}" xml:space="preserve">
+    <value>Already enrolled in {0}</value>
+  </data>
+  <data name="Outcome of {0}" xml:space="preserve">
+    <value>Outcome of {0}</value>
+  </data>
+  <data name="Decide later" xml:space="preserve">
+    <value>Decide later</value>
+  </data>
+  <data name="For students who leave or complete" xml:space="preserve">
+    <value>For students who leave or complete</value>
+  </data>
+  <data name="Students who repeat go to the section with the same name. Roll numbers and subjects start empty in the new year. Enrolment numbers stay the same." xml:space="preserve">
+    <value>Students who repeat go to the section with the same name. Roll numbers and subjects start empty in the new year. Enrolment numbers stay the same.</value>
+  </data>
+  <data name="Save the outcome" xml:space="preserve">
+    <value>Save the outcome</value>
+  </data>
+  <data name="Students without an outcome in {0}" xml:space="preserve">
+    <value>Students without an outcome in {0}</value>
+  </data>
+  <data name="Every student of this year has an outcome." xml:space="preserve">
+    <value>Every student of this year has an outcome.</value>
+  </data>
+  <data name="Choose a whole level here. For one section, open it under Classes." xml:space="preserve">
+    <value>Choose a whole level here. For one section, open it under Classes.</value>
+  </data>
+  <data name="Done so far" xml:space="preserve">
+    <value>Done so far</value>
+  </data>
+  <data name="Undo {0}" xml:space="preserve">
+    <value>Undo {0}</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="The new enrolments are removed, with their roll numbers and subjects. The students are in their old class again." xml:space="preserve">
+    <value>The new enrolments are removed, with their roll numbers and subjects. The students are in their old class again.</value>
+  </data>
+  <data name="Undo this promotion" xml:space="preserve">
+    <value>Undo this promotion</value>
+  </data>
+  <data name="Academic history" xml:space="preserve">
+    <value>Academic history</value>
+  </data>
+  <data name="Recorded by mistake?" xml:space="preserve">
+    <value>Recorded by mistake?</value>
+  </data>
+  <data name="The student goes back to the class. If somebody else has the roll number now, it starts empty." xml:space="preserve">
+    <value>The student goes back to the class. If somebody else has the roll number now, it starts empty.</value>
+  </data>
+  <data name="The student is still here" xml:space="preserve">
+    <value>The student is still here</value>
+  </data>
+  <data name="The student leaves or completes" xml:space="preserve">
+    <value>The student leaves or completes</value>
+  </data>
+  <data name="The student is no longer counted in the class. All records stay." xml:space="preserve">
+    <value>The student is no longer counted in the class. All records stay.</value>
   </data>
 </root>

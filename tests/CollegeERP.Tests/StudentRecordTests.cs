@@ -149,6 +149,13 @@ public sealed class StudentRecordTests : IAsyncLifetime
     public Task Enrolments_are_limited_to_their_institution() => VerifyPartAsync(NewEnrolment, e => e.RollNumber = 5);
 
     [Fact]
+    public Task Promotions_are_limited_to_their_institution()
+    {
+        // Only made and deleted, so the institution stands in for an edit.
+        return VerifyAsync(() => new PromotionBatch { FromYearId = _year.Id, LevelId = _level.Id }, _ => { });
+    }
+
+    [Fact]
     public async Task Subjects_of_a_student_are_limited_to_their_institution()
     {
         var enrolment = NewEnrolment((await AddStudentAsync()).Id);
@@ -185,6 +192,15 @@ public sealed class StudentRecordTests : IAsyncLifetime
         await Assert.ThrowsAsync<DbUpdateException>(() => SaveAsync(first.Id, 2));
         await Assert.ThrowsAsync<DbUpdateException>(() => SaveAsync(second.Id, 1));
         await SaveAsync(second.Id, 2);
+
+        // The number of a student who left can be given again, and stays in the history.
+        await using (var db = Open(_a))
+        {
+            (await db.Enrolments.SingleAsync(e => e.StudentId == first.Id)).Outcome = EnrolmentOutcome.Left;
+            await db.SaveChangesAsync();
+        }
+
+        await SaveAsync((await AddStudentAsync()).Id, 1);
     }
 
     // Its only fields are set once, so the institution stands in for an edit.
@@ -200,7 +216,7 @@ public sealed class StudentRecordTests : IAsyncLifetime
         Assert.Equal(
         [
             "AcademicYear", "AdmissionFieldSetting", "CustomField", "Enrolment", "EnrolmentSubject", "InstitutionLabel", "Level", "LookupValue",
-            "NumberCounter", "NumberSeries", "PastEducation", "Programme", "RequiredDocument", "Section", "StoredFile", "Student", "StudentAddress",
+            "NumberCounter", "NumberSeries", "PastEducation", "Programme", "PromotionBatch", "RequiredDocument", "Section", "StoredFile", "Student", "StudentAddress",
             "StudentCustomValue", "StudentDocument", "StudentGuardian", "StudentReservation", "Subject", "SubjectGroup", "SubjectGroupItem",
             "Term", "TermPattern", "UserModule"
         ], owned);

@@ -17,7 +17,7 @@ public sealed class EnrolmentService(AppDbContext db, INumberSeriesService numbe
         var levels = await db.Levels.AsNoTracking().Include(l => l.Programme)
             .OrderBy(l => l.Programme!.Name).ThenBy(l => l.Order).ThenBy(l => l.Name).ToListAsync();
         var sections = (await db.Sections.AsNoTracking().Where(s => s.AcademicYearId == yearId).OrderBy(s => s.Name).ToListAsync()).ToLookup(s => s.LevelId);
-        var counts = await db.Enrolments.Where(e => e.AcademicYearId == yearId && e.Student!.Status == StudentStatus.Submitted)
+        var counts = await Present().Where(e => e.AcademicYearId == yearId)
             .GroupBy(e => new { e.LevelId, e.SectionId }).Select(g => new { g.Key.LevelId, g.Key.SectionId, Count = g.Count() }).ToListAsync();
         int Count(Guid level, Guid? section) => counts.FirstOrDefault(c => c.LevelId == level && c.SectionId == section)?.Count ?? 0;
 
@@ -41,13 +41,13 @@ public sealed class EnrolmentService(AppDbContext db, INumberSeriesService numbe
 
     public async Task<IReadOnlyList<Enrolment>> GetStudentsAsync(Guid yearId, ClassPlace place) =>
         (await WithDetails().Include(e => e.Student)
-            .Where(e => e.AcademicYearId == yearId && e.LevelId == place.LevelId && e.SectionId == place.SectionId && e.Student!.Status == StudentStatus.Submitted)
+            .Where(e => e.AcademicYearId == yearId && e.LevelId == place.LevelId && e.SectionId == place.SectionId && e.Student!.Status != StudentStatus.Cancelled)
             .ToListAsync())
-        .OrderBy(e => e.RollNumber ?? int.MaxValue).ThenBy(e => e.Student!.FullName, StringComparer.CurrentCultureIgnoreCase).ToList();
+        .OrderBy(e => e.Outcome == EnrolmentOutcome.Left).ThenBy(e => e.RollNumber ?? int.MaxValue).ThenBy(e => e.Student!.FullName, StringComparer.CurrentCultureIgnoreCase).ToList();
 
     public async Task<ServiceResult<Enrolment>> EnrolAsync(Guid studentId, Guid yearId, EnrolmentInput input)
     {
-        if (await db.Students.FirstOrDefaultAsync(s => s.Id == studentId) is not { Status: not StudentStatus.Cancelled } student ||
+        if (await db.Students.FirstOrDefaultAsync(s => s.Id == studentId) is not { Status: StudentStatus.Draft or StudentStatus.Submitted } student ||
             await db.AcademicYears.FirstOrDefaultAsync(y => y.Id == yearId) is not { } year)
         {
             return ServiceResult<Enrolment>.NotFound();
@@ -221,7 +221,10 @@ public sealed class EnrolmentService(AppDbContext db, INumberSeriesService numbe
         .Include(e => e.AcademicYear).Include(e => e.Level!.Programme).Include(e => e.Section).Include(e => e.SubjectGroup)
         .Include(e => e.Subjects).ThenInclude(s => s.Subject);
 
-    private async Task<Enrolment?> FindOpenAsync(Guid id) => await GetAsync(id) is { Student.Status: StudentStatus.Submitted } enrolment ? enrolment : null;
+    private async Task<Enrolment?> FindOpenAsync(Guid id) => await GetAsync(id) is { Student.Status: StudentStatus.Submitted, Outcome: EnrolmentOutcome.Studying } enrolment ? enrolment : null;
+
+    // Everyone who sits in the class, also after the year has ended. Not those who left it.
+    private IQueryable<Enrolment> Present() => db.Enrolments.Where(e => e.Outcome != EnrolmentOutcome.Left && e.Student!.Status != StudentStatus.Cancelled);
 
     private Task<SubjectGroup?> FindGroupAsync(Guid yearId, Guid levelId, Guid groupId) =>
         db.SubjectGroups.Include(g => g.Items).FirstOrDefaultAsync(g => g.Id == groupId && g.AcademicYearId == yearId && g.LevelId == levelId);
@@ -235,7 +238,7 @@ public sealed class EnrolmentService(AppDbContext db, INumberSeriesService numbe
 
         return year.IsClosed
             ? ([], ServiceResult<object>.Fail(ValidationMessages.YearClosed, year.Name))
-            : (await GetStudentsAsync(yearId, place), null);
+            : ((await GetStudentsAsync(yearId, place)).Where(e => e.Outcome != EnrolmentOutcome.Left).ToList(), null);
     }
 
     // Puts the input into the enrolment. On a problem the caller must not save it.
@@ -259,7 +262,7 @@ public sealed class EnrolmentService(AppDbContext db, INumberSeriesService numbe
 
         if (section?.Capacity is { } capacity && !input.ConfirmFull && (isNew || enrolment.SectionId != section.Id))
         {
-            var count = await db.Enrolments.CountAsync(e => e.SectionId == section.Id && e.Student!.Status == StudentStatus.Submitted);
+            var count = await Present().CountAsync(e => e.SectionId == section.Id);
             if (count >= capacity)
             {
                 return (null, ServiceResult<Enrolment>.Fail(ValidationMessages.SectionFull, $"{level.Name} {section.Name}", count, capacity));
@@ -282,7 +285,7 @@ public sealed class EnrolmentService(AppDbContext db, INumberSeriesService numbe
         }
 
         return enrolment.RollNumber is { } roll &&
-            await others.AnyAsync(e => e.LevelId == enrolment.LevelId && e.SectionId == enrolment.SectionId && e.RollNumber == roll)
+            await others.AnyAsync(e => e.LevelId == enrolment.LevelId && e.SectionId == enrolment.SectionId && e.RollNumber == roll && e.Outcome != EnrolmentOutcome.Left)
             ? ServiceResult<Enrolment>.Fail(ValidationMessages.RollNumberTaken, roll)
             : null;
     }

@@ -118,8 +118,8 @@ public sealed class StudentService(
             return new StudentSaveResult(null, [], matches);
         }
 
-        var missing = submit || student.Status == StudentStatus.Submitted ? FindMissing(student, input, form, number) : [];
-        if (missing.Count > 0 && student.Status == StudentStatus.Submitted)
+        var missing = submit || student.Status != StudentStatus.Draft ? FindMissing(student, input, form, number) : [];
+        if (missing.Count > 0 && student.Status != StudentStatus.Draft)
         {
             return new StudentSaveResult(null, missing, []);
         }
@@ -151,7 +151,7 @@ public sealed class StudentService(
             numbers.Set(student, institution.Id, number);
         }
 
-        if (submit && missing.Count == 0)
+        if (submit && missing.Count == 0 && student.Status == StudentStatus.Draft)
         {
             student.Status = StudentStatus.Submitted;
         }
@@ -167,7 +167,7 @@ public sealed class StudentService(
 
     public async Task<ServiceResult<Student>> CancelAsync(Guid id, string reason)
     {
-        if (await db.Students.Include(s => s.AdmissionYear).FirstOrDefaultAsync(s => s.Id == id && s.Status != StudentStatus.Cancelled) is not { } student)
+        if (await db.Students.Include(s => s.AdmissionYear).FirstOrDefaultAsync(s => s.Id == id && (s.Status == StudentStatus.Draft || s.Status == StudentStatus.Submitted)) is not { } student)
         {
             return ServiceResult<Student>.NotFound();
         }
@@ -371,7 +371,7 @@ public sealed class StudentService(
         }
 
         // Personal details can always be corrected, but the admission itself belongs to its year.
-        if (student.Status == StudentStatus.Submitted && student.AdmissionYear is { IsClosed: true } closed &&
+        if (student.Status != StudentStatus.Draft && student.AdmissionYear is { IsClosed: true } closed &&
             (input.AdmissionYearId != student.AdmissionYearId || input.LevelId != student.LevelId))
         {
             errors.Add(new(nameof(input.AdmissionYearId), ValidationMessages.YearClosed, "", closed.Name));

@@ -41,6 +41,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, ICurrentInstit
     public DbSet<SubjectGroup> SubjectGroups => Set<SubjectGroup>();
     public DbSet<SubjectGroupItem> SubjectGroupItems => Set<SubjectGroupItem>();
     public DbSet<Enrolment> Enrolments => Set<Enrolment>();
+    public DbSet<PromotionBatch> PromotionBatches => Set<PromotionBatch>();
     public DbSet<EnrolmentSubject> EnrolmentSubjects => Set<EnrolmentSubject>();
 
     private Guid? CurrentInstitutionId => institution.IdOrNull;
@@ -190,7 +191,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, ICurrentInstit
         builder.Entity<Enrolment>(enrolment =>
         {
             enrolment.HasIndex(e => new { e.InstitutionId, e.StudentId, e.AcademicYearId, e.ProgrammeId }).IsUnique();
-            enrolment.HasIndex(e => new { e.InstitutionId, e.AcademicYearId, e.LevelId, e.SectionId, e.RollNumber }).IsUnique().HasFilter("[RollNumber] IS NOT NULL");
+            enrolment.HasIndex(e => new { e.InstitutionId, e.AcademicYearId, e.LevelId, e.SectionId, e.RollNumber }).IsUnique()
+                // The number of a student who left stays in the history, and may be given again.
+                .HasFilter("[RollNumber] IS NOT NULL AND [Outcome] <> 'Left'");
         });
         builder.Entity<EnrolmentSubject>().HasIndex(s => new { s.InstitutionId, s.EnrolmentId, s.SubjectId }).IsUnique();
         Refers<Enrolment, Student>(builder, nameof(IStudentOwned.StudentId), nameof(Enrolment.Student), nameof(Student.Enrolments));
@@ -199,6 +202,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, ICurrentInstit
         Refers<Enrolment, Level>(builder, nameof(Enrolment.LevelId), nameof(Enrolment.Level));
         Refers<Enrolment, Section>(builder, nameof(Enrolment.SectionId), nameof(Enrolment.Section));
         Refers<Enrolment, SubjectGroup>(builder, nameof(Enrolment.SubjectGroupId), nameof(Enrolment.SubjectGroup));
+        Refers<Enrolment, PromotionBatch>(builder, nameof(Enrolment.OutcomeBatchId));
+        Refers<Enrolment, PromotionBatch>(builder, nameof(Enrolment.CreatedBatchId));
+        Refers<PromotionBatch, AcademicYear>(builder, nameof(PromotionBatch.FromYearId), nameof(PromotionBatch.FromYear));
+        Refers<PromotionBatch, AcademicYear>(builder, nameof(PromotionBatch.ToYearId), nameof(PromotionBatch.ToYear));
+        Refers<PromotionBatch, Level>(builder, nameof(PromotionBatch.LevelId), nameof(PromotionBatch.Level));
+        Refers<PromotionBatch, Section>(builder, nameof(PromotionBatch.SectionId), nameof(PromotionBatch.Section));
         Refers<EnrolmentSubject, Student>(builder, nameof(IStudentOwned.StudentId));
         Refers<EnrolmentSubject, Enrolment>(builder, nameof(EnrolmentSubject.EnrolmentId), null, nameof(Enrolment.Subjects));
         Refers<EnrolmentSubject, Subject>(builder, nameof(EnrolmentSubject.SubjectId), nameof(EnrolmentSubject.Subject));
