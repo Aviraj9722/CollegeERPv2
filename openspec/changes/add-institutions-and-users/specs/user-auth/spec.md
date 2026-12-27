@@ -46,6 +46,18 @@ The system SHALL block sign-in for an account for 15 minutes after 5 failed atte
 - **WHEN** 15 minutes pass and the correct password is entered
 - **THEN** sign-in succeeds
 
+### Requirement: Limit repeated sign-in requests
+The system SHALL accept at most 30 sign-in attempts a minute from one network address, counted across both sign-in pages.
+
+#### Scenario: Many accounts tried from one address
+- **WHEN** a 31st attempt arrives from the same address within a minute, for any account
+- **THEN** it is refused with a message to wait and try again
+- **AND** the password is not checked
+
+#### Scenario: Another address
+- **WHEN** a person at a different address signs in at that moment
+- **THEN** sign-in works as usual
+
 ### Requirement: Reset by an administrator
 Institution administrators SHALL be able to give a user of their institution a temporary password, and platform admins SHALL be able to do so for institution administrators only.
 

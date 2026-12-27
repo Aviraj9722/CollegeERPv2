@@ -6,13 +6,20 @@ The ERP is sold as a service to many schools and colleges. The owner must be abl
 
 ## What Changes
 
+Already built, and kept as it is:
+
 - Platform admin sign-in, and create, edit, activate and suspend institutions.
-- Choose which modules each institution can use.
 - First administrator login with a temporary password.
 - Sign-in, password change, reset by an administrator, and lockout after repeated failures.
-- Institution profile with name, logo, stamp and signature.
-- Institution administrators add, edit and deactivate users, and tick the modules each may open.
+- Institution profile with name, address, contact and affiliation details.
+- Institution administrators add, edit, deactivate and reactivate users, and give them roles.
+
+Still to build:
+
+- Choose which modules each institution can use, and tick the modules each user may open.
+- Logo, stamp and signature images in the institution profile.
 - Staff profiles with resume and identity documents.
+- A limit on repeated sign-in requests from one network address.
 
 ## Capabilities
 
@@ -28,6 +35,8 @@ None.
 
 ## Impact
 
-- New tables for users, roles, module access and staff profiles.
-- Extends `institutions` with profile and module columns.
+- New tables for module access and staff profiles. The user and role tables already exist.
+- Extends `Institutions` with the three images.
+- Needs the central institution filter, private file storage and audit trail from `add-platform-foundation`.
+- All new pages and messages need Hindi and Marathi text.
 - Every later module checks access through this change.

@@ -33,6 +33,25 @@ The system SHALL provide the roles institution administrator, accountant and sta
 - **WHEN** a user with only the accountant role tries to edit a student record
 - **THEN** the system refuses
 
+### Requirement: Optional modules
+The system SHALL treat Students, Attendance, Results, Certificates, Library, Labs and Alumni as optional modules. Fees and accounting SHALL depend on the accountant or administrator role instead.
+
+#### Scenario: Choosing modules for a user
+- **WHEN** an administrator edits a staff user
+- **THEN** only modules that are on for the institution can be ticked
+
+#### Scenario: Staff user opens fees
+- **WHEN** a user with only the staff role opens a fees address
+- **THEN** the system refuses access
+
+### Requirement: Administrators open all institution modules
+The system SHALL let institution administrators open every module that is on for their institution, without ticking it for them.
+
+#### Scenario: Module switched on
+- **WHEN** the platform admin switches the Library module on for an institution
+- **THEN** its administrators can open Library at once
+- **AND** its other users cannot until it is ticked for them
+
 ### Requirement: Module access on the server
 The system SHALL check role, ticked modules and institution modules on the server for every request.
 

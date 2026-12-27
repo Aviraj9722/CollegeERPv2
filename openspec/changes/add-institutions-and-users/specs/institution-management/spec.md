@@ -37,6 +37,14 @@ The platform admin SHALL be able to switch each optional module on or off for ea
 - **WHEN** the Labs module is off for a primary school
 - **THEN** no user of that school sees or can open Labs
 
+#### Scenario: New institution
+- **WHEN** an institution has just been created
+- **THEN** all its optional modules are off
+
+#### Scenario: Module not built yet
+- **WHEN** a module in the list is not available in the application yet
+- **THEN** it cannot be switched on
+
 #### Scenario: Module switched off after use
 - **WHEN** a module holding data is switched off and later on again
 - **THEN** its earlier data is still there
