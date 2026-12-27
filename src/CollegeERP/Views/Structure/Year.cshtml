@@ -1,0 +1,65 @@
+@model YearPage
+@inject IInstitutionSettings Settings
+@{
+    ViewData["Title"] = Model.Year.Name;
+    var words = await Settings.GetWordsAsync();
+}
+<div class="form-page">
+    <h1 class="h3">@Model.Year.Name
+        @if (Model.Year.IsCurrent) {<span class="badge bg-success fs-6">@Localizer["Current year"]</span>}
+        @if (Model.Year.IsClosed) {<span class="badge bg-secondary fs-6">@Localizer["Closed"]</span>}
+    </h1>
+    @if (Model.Year.IsClosed)
+    {
+        <p>@Localizer["This year is closed, so its records cannot be changed."]</p>
+        <form action="~/setup/years/@Model.Year.Id/reopen" method="post" class="card card-body mb-3">
+            @Html.AntiForgeryToken()
+            <label class="form-label" for="reason">@Localizer["Reason for reopening"]</label>
+            <input class="form-control mb-3" id="reason" name="Reason" maxlength="500" required autocomplete="off" />
+            <div><button class="btn btn-primary" type="submit">@Localizer["Reopen"]</button></div>
+        </form>
+    }
+    else
+    {
+        <form action="~/setup/years/@Model.Year.Id" method="post" class="card card-body mb-4">
+            @Html.AntiForgeryToken()
+            @Html.EditorFor(m => m.Input.Name, "Field")
+            @Html.EditorFor(m => m.Input.StartDate, "Field")
+            @Html.EditorFor(m => m.Input.EndDate, "Field")
+            <div><button class="btn btn-primary" type="submit">@Localizer["Save"]</button></div>
+        </form>
+        <div class="d-flex flex-wrap gap-2 mb-4">
+            @if (!Model.Year.IsCurrent)
+            {
+                <form action="~/setup/years/@Model.Year.Id/current" method="post">@Html.AntiForgeryToken()<button class="btn btn-outline-primary" type="submit">@Localizer["Make this the current year"]</button></form>
+            }
+            <form action="~/setup/years/@Model.Year.Id/close" method="post">@Html.AntiForgeryToken()<button class="btn btn-outline-danger" type="submit">@Localizer["Close this year"]</button></form>
+        </div>
+    }
+
+    <h2 class="h5">@words[Word.Term]</h2>
+    @if (Model.Terms.Count == 0)
+    {
+        <p>@Localizer["Terms appear here after you add a term pattern."] <a href="~/setup/programmes">@Localizer["Term patterns"]</a></p>
+    }
+    else
+    {
+        <form action="~/setup/years/@Model.Year.Id/terms" method="post" class="card card-body mb-3">
+            @Html.AntiForgeryToken()
+            <fieldset disabled="@Model.Year.IsClosed">
+                @for (var i = 0; i < Model.Terms.Count; i++)
+                {
+                    var term = Model.Terms[i];
+                    <div class="row g-2 mb-3">
+                        <input type="hidden" name="terms[@i].Id" value="@term.Id" />
+                        <div class="col-12 col-md-4"><label class="form-label small" for="term-name-@i">@Localizer["Name"] (@term.TermPattern!.Name)</label><input class="form-control" id="term-name-@i" name="terms[@i].Name" value="@term.Name" maxlength="80" required /></div>
+                        <div class="col-6 col-md-4"><label class="form-label small" for="term-start-@i">@Localizer["Start date"]</label><input class="form-control" type="date" id="term-start-@i" name="terms[@i].StartDate" value="@term.StartDate.ToString("yyyy-MM-dd")" required /></div>
+                        <div class="col-6 col-md-4"><label class="form-label small" for="term-end-@i">@Localizer["End date"]</label><input class="form-control" type="date" id="term-end-@i" name="terms[@i].EndDate" value="@term.EndDate.ToString("yyyy-MM-dd")" required /></div>
+                    </div>
+                }
+                <button class="btn btn-primary" type="submit">@Localizer["Save"]</button>
+            </fieldset>
+        </form>
+    }
+    <a class="btn btn-link" href="~/setup/years">@Localizer["Back"]</a>
+</div>

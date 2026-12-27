@@ -1,12 +1,25 @@
-@model string
-@* Label, input and error message for one text field. Optional view data: help, autocomplete. *@
+@model object
+@* Label, input and error message for one field. Optional view data: help, autocomplete, required, label, inputmode. *@
 @{
     var help = ViewData["help"] as string;
     var helpId = help is null ? null : Html.IdForModel() + "-help";
+    var isDate = ViewData.ModelMetadata.UnderlyingOrModelType == typeof(DateOnly);
+    var isNumber = ViewData.ModelMetadata.UnderlyingOrModelType is var type && (type == typeof(int) || type == typeof(decimal));
 }
 <div class="mb-3">
-    <label asp-for="@Model" class="form-label"></label>
-    <input asp-for="@Model" class="form-control" autocomplete="@(ViewData["autocomplete"] ?? "off")" aria-describedby="@helpId" />
+    <label asp-for="@Model" class="form-label">@(ViewData["label"] ?? ViewData.ModelMetadata.GetDisplayName())@if (ViewData["required"] is true) {<span class="text-danger" aria-hidden="true"> *</span><span class="visually-hidden"> (@Localizer["Required"])</span>}</label>
+    @if (isDate)
+    {
+        <input asp-for="@Model" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" autocomplete="@(ViewData["autocomplete"] ?? "off")" aria-describedby="@helpId" />
+    }
+    else if (isNumber)
+    {
+        <input asp-for="@Model" type="text" inputmode="decimal" asp-format="{0:0.##}" class="form-control" autocomplete="off" aria-describedby="@helpId" />
+    }
+    else
+    {
+        <input asp-for="@Model" class="form-control" autocomplete="@(ViewData["autocomplete"] ?? "off")" aria-describedby="@helpId" />
+    }
     @if (help is not null)
     {
         <div id="@helpId" class="form-text">@help</div>

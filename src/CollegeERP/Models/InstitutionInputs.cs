@@ -57,4 +57,4 @@ public sealed class InstitutionCreateInput : InstitutionEditInput
 
 public sealed record InstitutionListItem(Guid Id, string Code, string Name, InstitutionType Type, bool IsActive, int UserCount);
 
-public sealed record InstitutionEditPage(Institution Institution, InstitutionEditInput Input, IReadOnlyList<UserListItem> Administrators);
+public sealed record InstitutionEditPage(Institution Institution, InstitutionEditInput Input, IReadOnlyList<UserListItem> Administrators, IReadOnlyList<Module> Modules);

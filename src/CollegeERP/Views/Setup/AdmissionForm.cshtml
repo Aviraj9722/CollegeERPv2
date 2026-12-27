@@ -1,0 +1,70 @@
+@model AdmissionFormPage
+@inject IInstitutionSettings Settings
+@{
+    ViewData["Title"] = Localizer["Admission form"].Value;
+    var words = await Settings.GetWordsAsync();
+}
+<div class="form-page">
+    <h1 class="h3">@Localizer["Admission form"]</h1>
+    <p>@Localizer["Name, date of birth, gender, academic year and level are always asked. Choose what happens with the other fields. Hiding a field keeps the values that are already saved."]</p>
+    <form action="~/setup/admission-form" method="post" class="card card-body mb-4">
+        @Html.AntiForgeryToken()
+        @foreach (var (field, rule) in Model.Form.Rules)
+        {
+            <div class="row mb-2 align-items-center">
+                <label class="col-7 col-form-label" for="rule-@field">@(field == AdmissionField.Guardians ? words[Word.Guardian] : Localizer.NameOf(field))</label>
+                <div class="col-5">
+                    <select class="form-select form-select-sm" id="rule-@field" name="rules[@field]">
+                        @foreach (var option in Enum.GetValues<FieldRule>())
+                        {
+                            <option value="@option" selected="@(option == rule)">@Localizer.NameOf(option)</option>
+                        }
+                    </select>
+                </div>
+            </div>
+        }
+        <div class="mt-2">
+            <button class="btn btn-primary" type="submit">@Localizer["Save"]</button>
+            <a class="btn btn-link" href="~/setup">@Localizer["Back"]</a>
+        </div>
+    </form>
+
+    <h2 class="h5">@Localizer["Extra fields"]</h2>
+    @if (Model.Form.CustomFields.Count > 0)
+    {
+        <ul class="list-group mb-3">
+            @foreach (var field in Model.Form.CustomFields)
+            {
+                <li class="list-group-item">
+                    <div>
+                        <strong>@field.Label</strong> – @Localizer.NameOf(field.Kind)
+                        @if (field.IsRequired) {<span class="badge bg-primary">@Localizer["Required"]</span>}
+                        @if (!field.IsActive) {<span class="badge bg-secondary">@Localizer["Hidden"]</span>}
+                    </div>
+                    @if (field.Choices.Count > 0) {<div class="text-muted small">@string.Join(", ", field.Choices)</div>}
+                    <form action="~/setup/extra-fields/@field.Id" method="post" class="d-flex flex-wrap align-items-center gap-3 mt-1">
+                        @Html.AntiForgeryToken()
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="active-@field.Id" name="active" value="true" checked="@field.IsActive" /><label class="form-check-label" for="active-@field.Id">@Localizer["Show on the form"]</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="required-@field.Id" name="required" value="true" checked="@field.IsRequired" /><label class="form-check-label" for="required-@field.Id">@Localizer["Required"]</label></div>
+                        <button class="btn btn-sm btn-outline-primary" type="submit" aria-label="@Localizer["Save {0}", field.Label]">@Localizer["Save"]</button>
+                    </form>
+                </li>
+            }
+        </ul>
+    }
+    <form action="~/setup/extra-fields" method="post" class="card card-body">
+        @Html.AntiForgeryToken()
+        @Html.EditorFor(m => m.New.Label, "Field")
+        <div class="mb-3">
+            <label asp-for="New.Kind" class="form-label"></label>
+            <select asp-for="New.Kind" asp-items="Html.GetEnumSelectList<CustomFieldKind>()" class="form-select"></select>
+        </div>
+        <div class="mb-3">
+            <label asp-for="New.Options" class="form-label"></label>
+            <textarea asp-for="New.Options" class="form-control" rows="4" aria-describedby="options-help"></textarea>
+            <div id="options-help" class="form-text">@Localizer["Only for a list: write each choice on its own line."]</div>
+        </div>
+        <div class="form-check mb-3"><input asp-for="New.IsRequired" class="form-check-input" /><label asp-for="New.IsRequired" class="form-check-label"></label></div>
+        <div><button class="btn btn-primary" type="submit">@Localizer["Add field"]</button></div>
+    </form>
+</div>

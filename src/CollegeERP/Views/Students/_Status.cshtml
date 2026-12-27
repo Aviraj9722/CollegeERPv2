@@ -1,0 +1,2 @@
+@model StudentStatus
+<span class="badge @(Model switch { StudentStatus.Submitted => "bg-success", StudentStatus.Draft => "bg-warning text-dark", _ => "bg-secondary" })">@(Model == StudentStatus.Draft ? Localizer["Draft, incomplete"] : Localizer.NameOf(Model))</span>

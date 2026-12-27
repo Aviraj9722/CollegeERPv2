@@ -1,0 +1,11 @@
+@model IdentityNumberPage
+@{
+    ViewData["Title"] = Localizer["Identity number"].Value;
+    ViewData["HideLanguage"] = true;
+}
+<div class="form-page">
+    <h1 class="h3">@Localizer["Identity number of {0}", Model.Name]</h1>
+    <p class="fs-4"><code>@Model.Number</code></p>
+    <p>@Localizer["The history of the student records that you looked at this number."]</p>
+    <a class="btn btn-primary" href="~/students/@Model.StudentId">@Localizer["Done"]</a>
+</div>

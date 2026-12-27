@@ -414,4 +414,823 @@
   <data name="{0} must be a number." xml:space="preserve">
     <value>{0} ही संख्या असावी.</value>
   </data>
+  <data name="History" xml:space="preserve">
+    <value>इतिहास</value>
+  </data>
+  <data name="History of {0}" xml:space="preserve">
+    <value>{0}: इतिहास</value>
+  </data>
+  <data name="No changes have been recorded yet." xml:space="preserve">
+    <value>अजून कोणताही बदल नोंदवलेला नाही.</value>
+  </data>
+  <data name="Date and time" xml:space="preserve">
+    <value>दिनांक आणि वेळ</value>
+  </data>
+  <data name="Changed by" xml:space="preserve">
+    <value>कोणी बदलले</value>
+  </data>
+  <data name="Action" xml:space="preserve">
+    <value>कृती प्रकार</value>
+  </data>
+  <data name="Old value" xml:space="preserve">
+    <value>जुने मूल्य</value>
+  </data>
+  <data name="New value" xml:space="preserve">
+    <value>नवीन मूल्य</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>सिस्टम</value>
+  </data>
+  <data name="Hidden" xml:space="preserve">
+    <value>लपवलेले</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>होय</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>नाही</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>मागे जा</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>तयार केले</value>
+  </data>
+  <data name="Updated" xml:space="preserve">
+    <value>बदल केला</value>
+  </data>
+  <data name="Activated" xml:space="preserve">
+    <value>सक्रिय केले</value>
+  </data>
+  <data name="Password changed" xml:space="preserve">
+    <value>पासवर्ड बदलला</value>
+  </data>
+  <data name="Deleted" xml:space="preserve">
+    <value>हटवले</value>
+  </data>
+  <data name="Must change password" xml:space="preserve">
+    <value>पासवर्ड बदलणे आवश्यक</value>
+  </data>
+  <data name="Reason for cancelling" xml:space="preserve">
+    <value>रद्द करण्याचे कारण</value>
+  </data>
+  <data name="First name" xml:space="preserve">
+    <value>पहिले नाव</value>
+  </data>
+  <data name="Middle name" xml:space="preserve">
+    <value>मधले नाव</value>
+  </data>
+  <data name="Last name" xml:space="preserve">
+    <value>आडनाव</value>
+  </data>
+  <data name="Name in regional language" xml:space="preserve">
+    <value>प्रादेशिक भाषेतील नाव</value>
+  </data>
+  <data name="Date of birth" xml:space="preserve">
+    <value>जन्मतारीख</value>
+  </data>
+  <data name="Gender" xml:space="preserve">
+    <value>लिंग</value>
+  </data>
+  <data name="Mobile number" xml:space="preserve">
+    <value>मोबाईल क्रमांक</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>प्रवर्ग</value>
+  </data>
+  <data name="Religion" xml:space="preserve">
+    <value>धर्म</value>
+  </data>
+  <data name="Caste" xml:space="preserve">
+    <value>जात</value>
+  </data>
+  <data name="Identity number" xml:space="preserve">
+    <value>ओळख क्रमांक</value>
+  </data>
+  <data name="Address type" xml:space="preserve">
+    <value>पत्त्याचा प्रकार</value>
+  </data>
+  <data name="Village or city" xml:space="preserve">
+    <value>गाव किंवा शहर</value>
+  </data>
+  <data name="Taluka" xml:space="preserve">
+    <value>तालुका</value>
+  </data>
+  <data name="District" xml:space="preserve">
+    <value>जिल्हा</value>
+  </data>
+  <data name="State" xml:space="preserve">
+    <value>राज्य</value>
+  </data>
+  <data name="PIN code" xml:space="preserve">
+    <value>पिन कोड</value>
+  </data>
+  <data name="Relation" xml:space="preserve">
+    <value>नाते</value>
+  </data>
+  <data name="Occupation" xml:space="preserve">
+    <value>व्यवसाय</value>
+  </data>
+  <data name="Annual income" xml:space="preserve">
+    <value>वार्षिक उत्पन्न</value>
+  </data>
+  <data name="Main contact" xml:space="preserve">
+    <value>मुख्य संपर्क</value>
+  </data>
+  <data name="Social reservation" xml:space="preserve">
+    <value>सामाजिक आरक्षण</value>
+  </data>
+  <data name="Exam" xml:space="preserve">
+    <value>परीक्षा</value>
+  </data>
+  <data name="Board or university" xml:space="preserve">
+    <value>बोर्ड किंवा विद्यापीठ</value>
+  </data>
+  <data name="Previous school or college" xml:space="preserve">
+    <value>पूर्वीची शाळा किंवा महाविद्यालय</value>
+  </data>
+  <data name="Month of passing" xml:space="preserve">
+    <value>उत्तीर्ण झाल्याचा महिना</value>
+  </data>
+  <data name="Year of passing" xml:space="preserve">
+    <value>उत्तीर्ण झाल्याचे वर्ष</value>
+  </data>
+  <data name="Seat number" xml:space="preserve">
+    <value>आसन क्रमांक</value>
+  </data>
+  <data name="Marks" xml:space="preserve">
+    <value>गुण</value>
+  </data>
+  <data name="Maximum marks" xml:space="preserve">
+    <value>कमाल गुण</value>
+  </data>
+  <data name="Grade" xml:space="preserve">
+    <value>श्रेणी</value>
+  </data>
+  <data name="The modules of {0} were saved." xml:space="preserve">
+    <value>{0} चे मॉड्यूल जतन केले आहेत.</value>
+  </data>
+  <data name="A word can have at most {0} characters." xml:space="preserve">
+    <value>एका शब्दात जास्तीत जास्त {0} अक्षरे असू शकतात.</value>
+  </data>
+  <data name="The words were saved." xml:space="preserve">
+    <value>शब्द जतन केले आहेत.</value>
+  </data>
+  <data name="The list was saved." xml:space="preserve">
+    <value>यादी जतन केली आहे.</value>
+  </data>
+  <data name="The admission form was saved." xml:space="preserve">
+    <value>प्रवेश अर्ज जतन केला आहे.</value>
+  </data>
+  <data name="{0} was deleted." xml:space="preserve">
+    <value>{0} हटवले आहे.</value>
+  </data>
+  <data name="The admission of {0} was cancelled." xml:space="preserve">
+    <value>{0} यांचा प्रवेश रद्द केला आहे.</value>
+  </data>
+  <data name="The document was saved." xml:space="preserve">
+    <value>कागदपत्र जतन केले आहे.</value>
+  </data>
+  <data name="The document was replaced." xml:space="preserve">
+    <value>कागदपत्र बदलले आहे.</value>
+  </data>
+  <data name="The document was marked as verified." xml:space="preserve">
+    <value>कागदपत्र पडताळले म्हणून नोंदवले आहे.</value>
+  </data>
+  <data name="The admission is not complete, so it was kept as a draft. Fill in the marked fields and submit it again." xml:space="preserve">
+    <value>प्रवेश अपूर्ण आहे, म्हणून तो मसुदा म्हणून ठेवला आहे. खुणा केलेली माहिती भरा आणि पुन्हा सादर करा.</value>
+  </data>
+  <data name="The draft of {0} was saved." xml:space="preserve">
+    <value>{0} यांचा मसुदा जतन केला आहे.</value>
+  </data>
+  <data name="The admission of {0} was saved." xml:space="preserve">
+    <value>{0} यांचा प्रवेश जतन केला आहे.</value>
+  </data>
+  <data name="Modules" xml:space="preserve">
+    <value>मॉड्यूल</value>
+  </data>
+  <data name="Academic year" xml:space="preserve">
+    <value>शैक्षणिक वर्ष</value>
+  </data>
+  <data name="Level" xml:space="preserve">
+    <value>स्तर</value>
+  </data>
+  <data name="Husband's name" xml:space="preserve">
+    <value>पतीचे नाव</value>
+  </data>
+  <data name="Blood group" xml:space="preserve">
+    <value>रक्तगट</value>
+  </data>
+  <data name="Photo" xml:space="preserve">
+    <value>फोटो</value>
+  </data>
+  <data name="Signature" xml:space="preserve">
+    <value>सही</value>
+  </data>
+  <data name="Extra field" xml:space="preserve">
+    <value>अतिरिक्त माहिती</value>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value>मूल्य</value>
+  </data>
+  <data name="Document type" xml:space="preserve">
+    <value>कागदपत्राचा प्रकार</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>फाइल</value>
+  </data>
+  <data name="Verified by" xml:space="preserve">
+    <value>पडताळणी करणारे</value>
+  </data>
+  <data name="Verified on" xml:space="preserve">
+    <value>पडताळणीची तारीख</value>
+  </data>
+  <data name="Replaced on" xml:space="preserve">
+    <value>बदलल्याची तारीख</value>
+  </data>
+  <data name="File name" xml:space="preserve">
+    <value>फाइलचे नाव</value>
+  </data>
+  <data name="File type" xml:space="preserve">
+    <value>फाइलचा प्रकार</value>
+  </data>
+  <data name="Size" xml:space="preserve">
+    <value>आकार</value>
+  </data>
+  <data name="Start date" xml:space="preserve">
+    <value>सुरुवातीची तारीख</value>
+  </data>
+  <data name="End date" xml:space="preserve">
+    <value>शेवटची तारीख</value>
+  </data>
+  <data name="Current year" xml:space="preserve">
+    <value>चालू वर्ष</value>
+  </data>
+  <data name="Closed" xml:space="preserve">
+    <value>बंद</value>
+  </data>
+  <data name="Reason for reopening" xml:space="preserve">
+    <value>पुन्हा उघडण्याचे कारण</value>
+  </data>
+  <data name="Number of terms" xml:space="preserve">
+    <value>सत्रांची संख्या</value>
+  </data>
+  <data name="Term pattern" xml:space="preserve">
+    <value>सत्र पद्धत</value>
+  </data>
+  <data name="Order" xml:space="preserve">
+    <value>क्रम</value>
+  </data>
+  <data name="Programme" xml:space="preserve">
+    <value>कार्यक्रम</value>
+  </data>
+  <data name="Final level" xml:space="preserve">
+    <value>अंतिम स्तर</value>
+  </data>
+  <data name="Capacity" xml:space="preserve">
+    <value>क्षमता</value>
+  </data>
+  <data name="Word" xml:space="preserve">
+    <value>शब्द</value>
+  </data>
+  <data name="Text" xml:space="preserve">
+    <value>मजकूर</value>
+  </data>
+  <data name="List" xml:space="preserve">
+    <value>यादी</value>
+  </data>
+  <data name="Field name" xml:space="preserve">
+    <value>माहितीचे नाव</value>
+  </data>
+  <data name="Kind" xml:space="preserve">
+    <value>प्रकार</value>
+  </data>
+  <data name="Required" xml:space="preserve">
+    <value>आवश्यक</value>
+  </data>
+  <data name="Choices" xml:space="preserve">
+    <value>पर्याय</value>
+  </data>
+  <data name="Field" xml:space="preserve">
+    <value>माहिती</value>
+  </data>
+  <data name="Rule" xml:space="preserve">
+    <value>नियम</value>
+  </data>
+  <data name="User" xml:space="preserve">
+    <value>वापरकर्ता</value>
+  </data>
+  <data name="Module" xml:space="preserve">
+    <value>मॉड्यूल</value>
+  </data>
+  <data name="Guardian" xml:space="preserve">
+    <value>पालक</value>
+  </data>
+  <data name="Past education" xml:space="preserve">
+    <value>पूर्वीचे शिक्षण</value>
+  </data>
+  <data name="Document" xml:space="preserve">
+    <value>कागदपत्र</value>
+  </data>
+  <data name="Viewed" xml:space="preserve">
+    <value>पाहिले</value>
+  </data>
+  <data name="Section" xml:space="preserve">
+    <value>तुकडी</value>
+  </data>
+  <data name="Term" xml:space="preserve">
+    <value>सत्र</value>
+  </data>
+  <data name="Enrolment number" xml:space="preserve">
+    <value>नोंदणी क्रमांक</value>
+  </data>
+  <data name="Roll number" xml:space="preserve">
+    <value>हजेरी क्रमांक</value>
+  </data>
+  <data name="Payment mode" xml:space="preserve">
+    <value>पैसे भरण्याची पद्धत</value>
+  </data>
+  <data name="Number" xml:space="preserve">
+    <value>संख्या</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>तारीख</value>
+  </data>
+  <data name="Yes or no" xml:space="preserve">
+    <value>होय किंवा नाही</value>
+  </data>
+  <data name="Permanent address" xml:space="preserve">
+    <value>कायमचा पत्ता</value>
+  </data>
+  <data name="Current address" xml:space="preserve">
+    <value>सध्याचा पत्ता</value>
+  </data>
+  <data name="Optional" xml:space="preserve">
+    <value>ऐच्छिक</value>
+  </data>
+  <data name="Students" xml:space="preserve">
+    <value>विद्यार्थी</value>
+  </data>
+  <data name="Attendance" xml:space="preserve">
+    <value>उपस्थिती</value>
+  </data>
+  <data name="Results" xml:space="preserve">
+    <value>निकाल</value>
+  </data>
+  <data name="Certificates" xml:space="preserve">
+    <value>प्रमाणपत्रे</value>
+  </data>
+  <data name="Library" xml:space="preserve">
+    <value>ग्रंथालय</value>
+  </data>
+  <data name="Labs" xml:space="preserve">
+    <value>प्रयोगशाळा</value>
+  </data>
+  <data name="Alumni" xml:space="preserve">
+    <value>माजी विद्यार्थी</value>
+  </data>
+  <data name="New values, one on each line" xml:space="preserve">
+    <value>नवीन मूल्ये, प्रत्येक ओळीत एक</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>मसुदा</value>
+  </data>
+  <data name="Submitted" xml:space="preserve">
+    <value>सादर केलेला</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>रद्द</value>
+  </data>
+  <data name="Female" xml:space="preserve">
+    <value>स्त्री</value>
+  </data>
+  <data name="Male" xml:space="preserve">
+    <value>पुरुष</value>
+  </data>
+  <data name="Marks cannot be more than the maximum marks." xml:space="preserve">
+    <value>गुण कमाल गुणांपेक्षा जास्त असू शकत नाहीत.</value>
+  </data>
+  <data name="House, street and area" xml:space="preserve">
+    <value>घर, रस्ता आणि परिसर</value>
+  </data>
+  <data name="Write the PIN code as 6 digits." xml:space="preserve">
+    <value>पिन कोड 6 अंकांत लिहा.</value>
+  </data>
+  <data name="Stage" xml:space="preserve">
+    <value>टप्पा</value>
+  </data>
+  <data name="Class" xml:space="preserve">
+    <value>इयत्ता</value>
+  </data>
+  <data name="Division" xml:space="preserve">
+    <value>तुकडी</value>
+  </data>
+  <data name="General register number" xml:space="preserve">
+    <value>जनरल रजिस्टर क्रमांक</value>
+  </data>
+  <data name="Parent" xml:space="preserve">
+    <value>पालक</value>
+  </data>
+  <data name="Stream" xml:space="preserve">
+    <value>शाखा</value>
+  </data>
+  <data name="Course" xml:space="preserve">
+    <value>अभ्यासक्रम</value>
+  </data>
+  <data name="Year" xml:space="preserve">
+    <value>वर्ष</value>
+  </data>
+  <data name="Semester" xml:space="preserve">
+    <value>सेमिस्टर</value>
+  </data>
+  <data name="Batch" xml:space="preserve">
+    <value>बॅच</value>
+  </data>
+  <data name="Registration number" xml:space="preserve">
+    <value>नोंदणी क्रमांक</value>
+  </data>
+  <data name="{0} must be between {1} and {2}." xml:space="preserve">
+    <value>{0} {1} ते {2} दरम्यान असावे.</value>
+  </data>
+  <data name="Choose a value for {0} from the list." xml:space="preserve">
+    <value>{0} साठी यादीतून मूल्य निवडा.</value>
+  </data>
+  <data name="{0} already exists." xml:space="preserve">
+    <value>{0} आधीच अस्तित्वात आहे.</value>
+  </data>
+  <data name="{0} is in use, so it cannot be deleted. Make it inactive instead." xml:space="preserve">
+    <value>{0} वापरात आहे, म्हणून ते हटवता येत नाही. त्याऐवजी ते निष्क्रिय करा.</value>
+  </data>
+  <data name="Choose modules from the list." xml:space="preserve">
+    <value>यादीतून मॉड्यूल निवडा.</value>
+  </data>
+  <data name="The academic year {0} is closed. Reopen it before making changes." xml:space="preserve">
+    <value>शैक्षणिक वर्ष {0} बंद आहे. बदल करण्यापूर्वी ते पुन्हा उघडा.</value>
+  </data>
+  <data name="Choose a PDF, JPG or PNG file. The content of this file is something else." xml:space="preserve">
+    <value>PDF, JPG किंवा PNG फाइल निवडा. या फाइलमधील मजकूर वेगळा आहे.</value>
+  </data>
+  <data name="Choose a JPG or PNG picture." xml:space="preserve">
+    <value>JPG किंवा PNG चित्र निवडा.</value>
+  </data>
+  <data name="The file must not be larger than {0} MB." xml:space="preserve">
+    <value>फाइल {0} MB पेक्षा मोठी नसावी.</value>
+  </data>
+  <data name="{0} is too long. Use at most 100 characters." xml:space="preserve">
+    <value>{0} खूप लांब आहे. जास्तीत जास्त 100 अक्षरे वापरा.</value>
+  </data>
+  <data name="Write the choices of the list, one on each line." xml:space="preserve">
+    <value>यादीचे पर्याय लिहा, प्रत्येक ओळीत एक.</value>
+  </data>
+  <data name="Choose values from the lists." xml:space="preserve">
+    <value>याद्यांमधून मूल्ये निवडा.</value>
+  </data>
+  <data name="This module is not available yet." xml:space="preserve">
+    <value>हे मॉड्यूल अजून उपलब्ध नाही.</value>
+  </data>
+  <data name="{0} is in use, so it cannot be deleted." xml:space="preserve">
+    <value>{0} वापरात आहे, म्हणून ते हटवता येत नाही.</value>
+  </data>
+  <data name="Choose the type of the document." xml:space="preserve">
+    <value>कागदपत्राचा प्रकार निवडा.</value>
+  </data>
+  <data name="Choose a file." xml:space="preserve">
+    <value>फाइल निवडा.</value>
+  </data>
+  <data name="Switching a module off hides it but keeps its data." xml:space="preserve">
+    <value>मॉड्यूल बंद केल्यास ते दिसत नाही, पण त्यातील माहिती कायम राहते.</value>
+  </data>
+  <data name="Save modules" xml:space="preserve">
+    <value>मॉड्यूल जतन करा</value>
+  </data>
+  <data name="Admission form" xml:space="preserve">
+    <value>प्रवेश अर्ज</value>
+  </data>
+  <data name="Name, date of birth, gender, academic year and level are always asked. Choose what happens with the other fields. Hiding a field keeps the values that are already saved." xml:space="preserve">
+    <value>नाव, जन्मतारीख, लिंग, शैक्षणिक वर्ष आणि स्तर नेहमी विचारले जातात. इतर माहितीचे काय करायचे ते निवडा. माहिती लपवली तरी आधी जतन केलेली मूल्ये कायम राहतात.</value>
+  </data>
+  <data name="Extra fields" xml:space="preserve">
+    <value>अतिरिक्त माहितीचे रकाने</value>
+  </data>
+  <data name="Show on the form" xml:space="preserve">
+    <value>अर्जावर दाखवा</value>
+  </data>
+  <data name="Save {0}" xml:space="preserve">
+    <value>{0} जतन करा</value>
+  </data>
+  <data name="Only for a list: write each choice on its own line." xml:space="preserve">
+    <value>फक्त यादीसाठी: प्रत्येक पर्याय वेगळ्या ओळीत लिहा.</value>
+  </data>
+  <data name="Add field" xml:space="preserve">
+    <value>रकाना जोडा</value>
+  </data>
+  <data name="Setup" xml:space="preserve">
+    <value>सेटअप</value>
+  </data>
+  <data name="Academic structure" xml:space="preserve">
+    <value>शैक्षणिक रचना</value>
+  </data>
+  <data name="Academic years" xml:space="preserve">
+    <value>शैक्षणिक वर्षे</value>
+  </data>
+  <data name="{0} and {1}" xml:space="preserve">
+    <value>{0} आणि {1}</value>
+  </data>
+  <data name="Admission" xml:space="preserve">
+    <value>प्रवेश</value>
+  </data>
+  <data name="Required documents" xml:space="preserve">
+    <value>आवश्यक कागदपत्रे</value>
+  </data>
+  <data name="Own words" xml:space="preserve">
+    <value>आपले शब्द</value>
+  </data>
+  <data name="Lists" xml:space="preserve">
+    <value>याद्या</value>
+  </data>
+  <data name="This list is empty." xml:space="preserve">
+    <value>ही यादी रिकामी आहे.</value>
+  </data>
+  <data name="Not offered" xml:space="preserve">
+    <value>पर्यायात नाही</value>
+  </data>
+  <data name="Move {0} up" xml:space="preserve">
+    <value>{0} वर न्या</value>
+  </data>
+  <data name="Move {0} down" xml:space="preserve">
+    <value>{0} खाली न्या</value>
+  </data>
+  <data name="Stop offering {0}" xml:space="preserve">
+    <value>{0} पर्यायातून काढा</value>
+  </data>
+  <data name="Offer {0} again" xml:space="preserve">
+    <value>{0} पुन्हा पर्यायात ठेवा</value>
+  </data>
+  <data name="Stop offering" xml:space="preserve">
+    <value>पर्यायातून काढा</value>
+  </data>
+  <data name="Offer again" xml:space="preserve">
+    <value>पुन्हा पर्यायात ठेवा</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>जोडा</value>
+  </data>
+  <data name="The page of each student shows which of these documents are missing. A missing document does not stop the admission." xml:space="preserve">
+    <value>प्रत्येक विद्यार्थ्याच्या पानावर यांपैकी कोणती कागदपत्रे राहिली आहेत ते दिसते. कागदपत्र राहिले तरी प्रवेश थांबत नाही.</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>सर्व</value>
+  </data>
+  <data name="Delete {0}" xml:space="preserve">
+    <value>{0} हटवा</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>हटवा</value>
+  </data>
+  <data name="First add the document types." xml:space="preserve">
+    <value>आधी कागदपत्रांचे प्रकार जोडा.</value>
+  </data>
+  <data name="Write the word your institution uses. It appears on menus and forms, in every language. Leave a field empty to use the usual word." xml:space="preserve">
+    <value>आपली संस्था जो शब्द वापरते तो लिहा. तो प्रत्येक भाषेत मेनू आणि अर्जांवर दिसतो. नेहमीचा शब्द वापरण्यासाठी रिकामे ठेवा.</value>
+  </data>
+  <data name="Usual words" xml:space="preserve">
+    <value>नेहमीचे शब्द</value>
+  </data>
+  <data name="Replace all the words above with the usual ones for" xml:space="preserve">
+    <value>वरील सर्व शब्द यांच्या नेहमीच्या शब्दांनी बदला</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>बदली करा</value>
+  </data>
+  <data name="Choose" xml:space="preserve">
+    <value>निवडा</value>
+  </data>
+  <data name="This list is empty. An administrator can fill it under Setup." xml:space="preserve">
+    <value>ही यादी रिकामी आहे. प्रशासक ती सेटअपमध्ये भरू शकतात.</value>
+  </data>
+  <data name="Uploaded" xml:space="preserve">
+    <value>अपलोड केले</value>
+  </data>
+  <data name="Show" xml:space="preserve">
+    <value>दाखवा</value>
+  </data>
+  <data name="You are looking at {0}, which is not the current year." xml:space="preserve">
+    <value>तुम्ही {0} पाहत आहात, जे चालू वर्ष नाही.</value>
+  </data>
+  <data name="Inactive" xml:space="preserve">
+    <value>निष्क्रिय</value>
+  </data>
+  <data name="Make inactive" xml:space="preserve">
+    <value>निष्क्रिय करा</value>
+  </data>
+  <data name="Make active" xml:space="preserve">
+    <value>सक्रिय करा</value>
+  </data>
+  <data name="First add a term pattern, for example Semester with 2 terms." xml:space="preserve">
+    <value>आधी सत्र पद्धत जोडा, उदाहरणार्थ 2 सत्रांचे सेमिस्टर.</value>
+  </data>
+  <data name="Term patterns" xml:space="preserve">
+    <value>सत्र पद्धती</value>
+  </data>
+  <data name="How the academic year is divided, for example Annual with 1 term or Semester with 2." xml:space="preserve">
+    <value>शैक्षणिक वर्षाची विभागणी कशी आहे, उदाहरणार्थ 1 सत्राचे वार्षिक किंवा 2 सत्रांचे सेमिस्टर.</value>
+  </data>
+  <data name="First add an academic year." xml:space="preserve">
+    <value>आधी शैक्षणिक वर्ष जोडा.</value>
+  </data>
+  <data name="This year is closed, so its records cannot be changed." xml:space="preserve">
+    <value>हे वर्ष बंद आहे, म्हणून त्यातील नोंदी बदलता येत नाहीत.</value>
+  </data>
+  <data name="Reopen" xml:space="preserve">
+    <value>पुन्हा उघडा</value>
+  </data>
+  <data name="Make this the current year" xml:space="preserve">
+    <value>हे चालू वर्ष करा</value>
+  </data>
+  <data name="Close this year" xml:space="preserve">
+    <value>हे वर्ष बंद करा</value>
+  </data>
+  <data name="Terms appear here after you add a term pattern." xml:space="preserve">
+    <value>सत्र पद्धत जोडल्यावर सत्रे येथे दिसतील.</value>
+  </data>
+  <data name="Add academic year" xml:space="preserve">
+    <value>शैक्षणिक वर्ष जोडा</value>
+  </data>
+  <data name="For example 2026-27" xml:space="preserve">
+    <value>उदाहरणार्थ 2026-27</value>
+  </data>
+  <data name="Copy to a new admission" xml:space="preserve">
+    <value>नवीन प्रवेशात कॉपी करा</value>
+  </data>
+  <data name="Personal details" xml:space="preserve">
+    <value>वैयक्तिक माहिती</value>
+  </data>
+  <data name="Photo of {0}" xml:space="preserve">
+    <value>{0} यांचा फोटो</value>
+  </data>
+  <data name="Show the full number" xml:space="preserve">
+    <value>पूर्ण क्रमांक दाखवा</value>
+  </data>
+  <data name="Signature of {0}" xml:space="preserve">
+    <value>{0} यांची सही</value>
+  </data>
+  <data name="Percentage" xml:space="preserve">
+    <value>टक्केवारी</value>
+  </data>
+  <data name="Documents" xml:space="preserve">
+    <value>कागदपत्रे</value>
+  </data>
+  <data name="Verified" xml:space="preserve">
+    <value>पडताळले</value>
+  </data>
+  <data name="Not verified yet" xml:space="preserve">
+    <value>अजून पडताळले नाही</value>
+  </data>
+  <data name="Missing" xml:space="preserve">
+    <value>राहिले आहे</value>
+  </data>
+  <data name="Verified by {0} on {1}" xml:space="preserve">
+    <value>{0} यांनी {1} रोजी पडताळले</value>
+  </data>
+  <data name="Mark {0} as verified" xml:space="preserve">
+    <value>{0} पडताळले म्हणून नोंदवा</value>
+  </data>
+  <data name="Mark as verified" xml:space="preserve">
+    <value>पडताळले म्हणून नोंदवा</value>
+  </data>
+  <data name="New file for {0}" xml:space="preserve">
+    <value>{0} साठी नवीन फाइल</value>
+  </data>
+  <data name="Earlier versions" xml:space="preserve">
+    <value>आधीच्या आवृत्त्या</value>
+  </data>
+  <data name="PDF, JPG or PNG, at most {0} MB." xml:space="preserve">
+    <value>PDF, JPG किंवा PNG, जास्तीत जास्त {0} MB.</value>
+  </data>
+  <data name="Upload" xml:space="preserve">
+    <value>अपलोड करा</value>
+  </data>
+  <data name="Cancel this admission" xml:space="preserve">
+    <value>हा प्रवेश रद्द करा</value>
+  </data>
+  <data name="The record stays and can still be found, but it can no longer be changed." xml:space="preserve">
+    <value>नोंद कायम राहते आणि शोधता येते, पण ती बदलता येत नाही.</value>
+  </data>
+  <data name="New admission" xml:space="preserve">
+    <value>नवीन प्रवेश</value>
+  </data>
+  <data name="Has the student been here before? Find the earlier record in the list and choose “Copy to a new admission”." xml:space="preserve">
+    <value>विद्यार्थी आधी येथे होते का? यादीत आधीची नोंद शोधा आणि “नवीन प्रवेशात कॉपी करा” निवडा.</value>
+  </data>
+  <data name="Some fields need attention. They are marked below." xml:space="preserve">
+    <value>काही माहितीकडे लक्ष देणे आवश्यक आहे. ती खाली दाखवली आहे.</value>
+  </data>
+  <data name="This student may already be here." xml:space="preserve">
+    <value>हे विद्यार्थी कदाचित आधीच नोंदवलेले आहेत.</value>
+  </data>
+  <data name="I have checked. Save this admission anyway." xml:space="preserve">
+    <value>मी तपासले आहे. तरीही हा प्रवेश जतन करा.</value>
+  </data>
+  <data name="Choose the photo and the signature again before saving." xml:space="preserve">
+    <value>जतन करण्यापूर्वी फोटो आणि सही पुन्हा निवडा.</value>
+  </data>
+  <data name="Aadhaar or another identity number. Only its last four digits are shown after saving." xml:space="preserve">
+    <value>आधार किंवा इतर ओळख क्रमांक. जतन केल्यानंतर फक्त शेवटचे चार अंक दिसतात.</value>
+  </data>
+  <data name="Saved number: {0}. Leave this empty to keep it." xml:space="preserve">
+    <value>जतन केलेला क्रमांक: {0}. तो तसाच ठेवण्यासाठी हे रिकामे ठेवा.</value>
+  </data>
+  <data name="Remove the saved number" xml:space="preserve">
+    <value>जतन केलेला क्रमांक काढा</value>
+  </data>
+  <data name="Only if it is different from the permanent address." xml:space="preserve">
+    <value>कायमच्या पत्त्यापेक्षा वेगळा असेल तरच.</value>
+  </data>
+  <data name="Reservation" xml:space="preserve">
+    <value>आरक्षण</value>
+  </data>
+  <data name="Leave a row empty if you do not need it. Save a draft to get another empty row." xml:space="preserve">
+    <value>गरज नसलेली ओळ रिकामी ठेवा. आणखी एक रिकामी ओळ मिळवण्यासाठी मसुदा जतन करा.</value>
+  </data>
+  <data name="For example 10th or 12th" xml:space="preserve">
+    <value>उदाहरणार्थ 10वी किंवा 12वी</value>
+  </data>
+  <data name="The percentage is calculated from the marks." xml:space="preserve">
+    <value>टक्केवारी गुणांवरून काढली जाते.</value>
+  </data>
+  <data name="More details" xml:space="preserve">
+    <value>अधिक माहिती</value>
+  </data>
+  <data name="Photo and signature" xml:space="preserve">
+    <value>फोटो आणि सही</value>
+  </data>
+  <data name="JPG or PNG, at most {0} MB." xml:space="preserve">
+    <value>JPG किंवा PNG, जास्तीत जास्त {0} MB.</value>
+  </data>
+  <data name="Save draft" xml:space="preserve">
+    <value>मसुदा जतन करा</value>
+  </data>
+  <data name="Submit admission" xml:space="preserve">
+    <value>प्रवेश सादर करा</value>
+  </data>
+  <data name="Identity number of {0}" xml:space="preserve">
+    <value>{0} यांचा ओळख क्रमांक</value>
+  </data>
+  <data name="The history of the student records that you looked at this number." xml:space="preserve">
+    <value>तुम्ही हा क्रमांक पाहिल्याची नोंद विद्यार्थ्याच्या इतिहासात होते.</value>
+  </data>
+  <data name="Name or mobile number" xml:space="preserve">
+    <value>नाव किंवा मोबाईल क्रमांक</value>
+  </data>
+  <data name="All years" xml:space="preserve">
+    <value>सर्व वर्षे</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>शोधा</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>साफ करा</value>
+  </data>
+  <data name="Students found: {0}" xml:space="preserve">
+    <value>सापडलेले विद्यार्थी: {0}</value>
+  </data>
+  <data name="Pages" xml:space="preserve">
+    <value>पाने</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>मागील</value>
+  </data>
+  <data name="Page {0} of {1}" xml:space="preserve">
+    <value>पान {0}, एकूण {1}</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>पुढील</value>
+  </data>
+  <data name="Draft, incomplete" xml:space="preserve">
+    <value>मसुदा, अपूर्ण</value>
+  </data>
+  <data name="Modules for staff" xml:space="preserve">
+    <value>कर्मचाऱ्यांसाठी मॉड्यूल</value>
+  </data>
+  <data name="Administrators can open every module without a tick." xml:space="preserve">
+    <value>प्रशासक निवड न करता प्रत्येक मॉड्यूल उघडू शकतात.</value>
+  </data>
+  <data name="Some terms are outside these dates. Change the dates of the terms first." xml:space="preserve">
+    <value>काही सत्रे या तारखांच्या बाहेर आहेत. आधी सत्रांच्या तारखा बदला.</value>
+  </data>
+  <data name="{0} must end after it starts and stay inside the academic year." xml:space="preserve">
+    <value>{0} सुरू झाल्यानंतर संपले पाहिजे आणि शैक्षणिक वर्षाच्या आत असले पाहिजे.</value>
+  </data>
+  <data name="{0} and {1} overlap." xml:space="preserve">
+    <value>{0} आणि {1} यांच्या तारखा एकमेकांवर येतात.</value>
+  </data>
+  <data name="The end date must be after the start date." xml:space="preserve">
+    <value>शेवटची तारीख सुरुवातीच्या तारखेनंतरची असावी.</value>
+  </data>
+  <data name="An academic year cannot be longer than two years. Check the dates." xml:space="preserve">
+    <value>शैक्षणिक वर्ष दोन वर्षांपेक्षा मोठे असू शकत नाही. तारखा तपासा.</value>
+  </data>
+  <data name="These dates overlap {0}, from {1} to {2}." xml:space="preserve">
+    <value>या तारखा {0} च्या तारखांवर येतात ({1} ते {2}).</value>
+  </data>
 </root>

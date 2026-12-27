@@ -22,6 +22,20 @@ if (string.IsNullOrWhiteSpace(connectionString))
     return 1;
 }
 
+var identityNumberKey = builder.Configuration[IdentityNumberProtector.Setting];
+if (!IdentityNumberProtector.IsValidKey(identityNumberKey))
+{
+    Console.Error.WriteLine($"The setting {IdentityNumberProtector.Setting} is missing or not valid. See README.md, \"Run it on your computer\".");
+    return 1;
+}
+
+var fileFolder = builder.Configuration[FileStorageFolder.Setting];
+if (!FileStorageFolder.IsValid(fileFolder, Path.Combine(builder.Environment.ContentRootPath, "wwwroot")))
+{
+    Console.Error.WriteLine($"The setting {FileStorageFolder.Setting} is missing, not a full path, or inside the web folder. See README.md, \"Run it on your computer\".");
+    return 1;
+}
+
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 builder.Services.AddControllersWithViews()
     .AddDataAnnotationsLocalization(options =>
@@ -95,8 +109,19 @@ builder.Services.AddAuthorizationBuilder()
     .SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
 
 builder.Services.AddScoped<ICurrentInstitution, CurrentInstitution>();
+builder.Services.AddScoped<ICurrentUser, CurrentUser>();
+builder.Services.AddScoped<IAuditService, AuditService>();
+builder.Services.AddSingleton(new FileStorageFolder(fileFolder!));
+builder.Services.AddScoped<IFileStorage, FileStorage>();
+builder.Services.AddScoped<IModuleService, ModuleService>();
+builder.Services.AddScoped<IAcademicYearService, AcademicYearService>();
+builder.Services.AddScoped<IStructureService, StructureService>();
+builder.Services.AddScoped<IInstitutionSettings, InstitutionSettings>();
+builder.Services.AddScoped<IStudentService, StudentService>();
+builder.Services.AddScoped<IStudentDocumentService, StudentDocumentService>();
 builder.Services.AddScoped<IInstitutionService, InstitutionService>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddSingleton<IIdentityNumberProtector>(new IdentityNumberProtector(identityNumberKey!));
 builder.Services.AddScoped<SetupCommand>();
 
 var app = builder.Build();

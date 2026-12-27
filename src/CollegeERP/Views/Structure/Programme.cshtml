@@ -1,0 +1,46 @@
+@model ProgrammePage
+@inject IInstitutionSettings Settings
+@{
+    ViewData["Title"] = Model.Programme.Name;
+    var words = await Settings.GetWordsAsync();
+    var fields = new ViewDataDictionary(ViewData) { ["patterns"] = Model.Patterns };
+    var url = $"~/setup/programmes/{Model.Programme.Id}";
+}
+<div class="form-page">
+    <h1 class="h3 mb-3">@Model.Programme.Name @if (!Model.Programme.IsActive) {<span class="badge bg-secondary fs-6">@Localizer["Inactive"]</span>}</h1>
+    <h2 class="h5">@words[Word.Level]</h2>
+    @if (Model.Programme.Levels.Count > 0)
+    {
+        <div class="list-group mb-3">
+            @foreach (var level in Model.Programme.Levels)
+            {
+                <a class="list-group-item list-group-item-action" href="~/setup/levels/@level.Id">
+                    @level.Order. <strong>@level.Name</strong> @level.Code
+                    @if (level.IsFinal) {<span class="badge bg-info text-dark">@Localizer["Final level"]</span>}
+                    @if (!level.IsActive) {<span class="badge bg-secondary">@Localizer["Inactive"]</span>}
+                </a>
+            }
+        </div>
+    }
+    <form action="@Url.Content(url + "/levels")" method="post" class="card card-body mb-4">
+        @Html.AntiForgeryToken()
+        <partial name="_LevelFields" for="NewLevel" />
+        <div><button class="btn btn-primary" type="submit">@Localizer["Add"]</button></div>
+    </form>
+
+    <h2 class="h5">@words[Word.Programme]</h2>
+    <form action="@Url.Content(url)" method="post" class="card card-body mb-3">
+        @Html.AntiForgeryToken()
+        <partial name="_ProgrammeFields" for="Input" view-data="fields" />
+        <div><button class="btn btn-primary" type="submit">@Localizer["Save"]</button></div>
+    </form>
+    <div class="d-flex flex-wrap gap-2">
+        <form action="@Url.Content(url + "/status")" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="active" value="@(Model.Programme.IsActive ? "false" : "true")" />
+            <button class="btn btn-outline-secondary" type="submit">@(Model.Programme.IsActive ? Localizer["Make inactive"] : Localizer["Make active"])</button>
+        </form>
+        <form action="@Url.Content(url + "/delete")" method="post">@Html.AntiForgeryToken()<button class="btn btn-outline-danger" type="submit">@Localizer["Delete"]</button></form>
+        <a class="btn btn-link" href="~/setup/programmes">@Localizer["Back"]</a>
+    </div>
+</div>

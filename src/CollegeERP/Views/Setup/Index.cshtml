@@ -1,0 +1,33 @@
+@inject IInstitutionSettings Settings
+@{
+    ViewData["Title"] = Localizer["Setup"].Value;
+    var words = await Settings.GetWordsAsync();
+}
+<h1 class="h3 mb-3">@Localizer["Setup"]</h1>
+<div class="row g-3">
+    <div class="col-md-6">
+        <h2 class="h5">@Localizer["Academic structure"]</h2>
+        <div class="list-group">
+            <a class="list-group-item list-group-item-action" href="~/setup/years">@Localizer["Academic years"]</a>
+            <a class="list-group-item list-group-item-action" href="~/setup/programmes">@Localizer["{0} and {1}", words[Word.Programme], words[Word.Level]]</a>
+            <a class="list-group-item list-group-item-action" href="~/setup/sections">@words[Word.Section]</a>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <h2 class="h5">@Localizer["Admission"]</h2>
+        <div class="list-group">
+            <a class="list-group-item list-group-item-action" href="~/setup/admission-form">@Localizer["Admission form"]</a>
+            <a class="list-group-item list-group-item-action" href="~/setup/required-documents">@Localizer["Required documents"]</a>
+            <a class="list-group-item list-group-item-action" href="~/setup/words">@Localizer["Own words"]</a>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <h2 class="h5">@Localizer["Lists"]</h2>
+        <div class="list-group">
+            @foreach (var list in Enum.GetValues<LookupList>())
+            {
+                <a class="list-group-item list-group-item-action" href="~/setup/lists/@list">@Localizer.NameOf(list)</a>
+            }
+        </div>
+    </div>
+</div>

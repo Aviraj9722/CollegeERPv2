@@ -102,7 +102,7 @@ public sealed class TranslationTests
     public async Task Pages_show_translated_headings_and_unchanged_data()
     {
         using var app = await TestApp.StartAsync();
-        var admin = await app.InstitutionAdminAsync("AAA");
+        var admin = await app.SchoolAsync("AAA");
         await admin.AddUserAsync("clerk", "Accountant");
         var owner = await app.PlatformAdminAsync();
         var clerk = await app.UserIdAsync("AAA", "clerk");
@@ -118,6 +118,16 @@ public sealed class TranslationTests
             (admin, "/institution/users", "उपयोगकर्ता जोड़ें", "वापरकर्ता जोडा"),
             (admin, "/institution/users/create", "लेखापाल", "लेखापाल"),
             (admin, $"/institution/users/{clerk}", "लॉगिन नाम: clerk", "लॉगिन नाव: clerk"),
+            (admin, $"/institution/users/{clerk}/history", "User clerk का इतिहास", "User clerk: इतिहास"),
+            (admin, "/setup", "शैक्षणिक संरचना", "शैक्षणिक रचना"),
+            (admin, "/setup/years", "शैक्षणिक वर्ष जोड़ें", "शैक्षणिक वर्ष जोडा"),
+            (admin, "/setup/programmes", "सत्र पद्धतियाँ", "सत्र पद्धती"),
+            (admin, "/setup/words", "अपने शब्द", "आपले शब्द"),
+            (admin, "/setup/lists/Category", "नए मान, हर पंक्ति में एक", "नवीन मूल्ये, प्रत्येक ओळीत एक"),
+            (admin, "/setup/admission-form", "अतिरिक्त जानकारियाँ", "अतिरिक्त माहितीचे रकाने"),
+            (admin, "/setup/required-documents", "आवश्यक दस्तावेज़", "आवश्यक कागदपत्रे"),
+            (admin, "/students", "नया प्रवेश", "नवीन प्रवेश"),
+            (admin, "/students/create", "व्यक्तिगत जानकारी", "वैयक्तिक माहिती"),
             (owner, "/admin/institutions", "संस्था जोड़ें", "संस्था जोडा"),
             (owner, "/admin/institutions/create", "जूनियर कॉलेज", "कनिष्ठ महाविद्यालय"),
             (owner, $"/admin/institutions/{institution}", "AAA Admin का पासवर्ड रीसेट करें", "AAA Admin यांचा पासवर्ड रीसेट करा")

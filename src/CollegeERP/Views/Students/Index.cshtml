@@ -1,0 +1,122 @@
+@model StudentListPage
+@inject IInstitutionSettings Settings
+@{
+    ViewData["Title"] = Localizer["Students"].Value;
+    var words = await Settings.GetWordsAsync();
+    var search = Model.Search;
+    var levels = new ViewDataDictionary<Guid?>(ViewData, search.Level) { ["programmes"] = Model.Programmes };
+    string PageUrl(int page) => Url.Action("Index", new
+    {
+        q = search.Q, year = search.Year, programme = search.Programme, level = search.Level, category = search.Category,
+        gender = search.Gender, status = search.Status, page
+    })!;
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">@Localizer["Students"]</h1>
+    @if (Model.CanOpen)
+    {
+        <a class="btn btn-primary" href="~/students/create">@Localizer["New admission"]</a>
+    }
+</div>
+<form method="get" action="~/students" class="card card-body mb-3">
+    <div class="row g-2">
+        <div class="col-12 col-md-6"><label class="form-label" for="q">@Localizer["Name or mobile number"]</label><input class="form-control" type="search" id="q" name="q" value="@search.Q" autocomplete="off" /></div>
+        <div class="col-6 col-md-3">
+            <label class="form-label" for="year">@Localizer["Academic year"]</label>
+            <select class="form-select" id="year" name="year">
+                @foreach (var year in Model.Years.Years)
+                {
+                    <option value="@year.Id" selected="@(year.Id == Model.YearId)">@year.Name</option>
+                }
+                <option value="all" selected="@(Model.YearId is null)">@Localizer["All years"]</option>
+            </select>
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label" for="status">@Localizer["Status"]</label>
+            <select class="form-select" id="status" name="status">
+                <option value="">@Localizer["All"]</option>
+                @foreach (var status in Enum.GetValues<StudentStatus>())
+                {
+                    <option value="@status" selected="@(status == search.Status)">@Localizer.NameOf(status)</option>
+                }
+            </select>
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label" for="programme">@words[Word.Programme]</label>
+            <select class="form-select" id="programme" name="programme">
+                <option value="">@Localizer["All"]</option>
+                @foreach (var programme in Model.Programmes)
+                {
+                    <option value="@programme.Id" selected="@(programme.Id == search.Programme)">@programme.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label" for="level">@words[Word.Level]</label>
+            <select class="form-select" id="level" name="level">
+                <option value="">@Localizer["All"]</option>
+                <partial name="_LevelSelect" view-data="levels" model="search.Level" />
+            </select>
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label" for="gender">@Localizer["Gender"]</label>
+            <select class="form-select" id="gender" name="gender">
+                <option value="">@Localizer["All"]</option>
+                @foreach (var gender in Enum.GetValues<Gender>())
+                {
+                    <option value="@gender" selected="@(gender == search.Gender)">@Localizer.NameOf(gender)</option>
+                }
+            </select>
+        </div>
+        @if (Model.CanOpen)
+        {
+            <div class="col-6 col-md-3">
+                <label class="form-label" for="category">@Localizer["Category"]</label>
+                <select class="form-select" id="category" name="category">
+                    <option value="">@Localizer["All"]</option>
+                    @foreach (var category in Model.Categories)
+                    {
+                        <option value="@category" selected="@(category == search.Category)">@category</option>
+                    }
+                </select>
+            </div>
+        }
+    </div>
+    <div class="mt-3">
+        <button class="btn btn-primary" type="submit">@Localizer["Search"]</button>
+        <a class="btn btn-link" href="~/students">@Localizer["Clear"]</a>
+    </div>
+</form>
+<p role="status">@Localizer["Students found: {0}", Model.Total]</p>
+@if (Model.Students.Count > 0)
+{
+    <div class="table-responsive card mb-3">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>@Localizer["Name"]</th><th>@Localizer["Date of birth"]</th><th>@Localizer["Mobile number"]</th><th>@words[Word.Level]</th><th>@Localizer["Academic year"]</th><th>@Localizer["Status"]</th></tr></thead>
+            <tbody>
+                @foreach (var student in Model.Students)
+                {
+                    <tr>
+                        <td>
+                            @if (Model.CanOpen) {<a href="~/students/@student.Id">@student.FullName</a>} else {@student.FullName}
+                            @if (student.RegionalName is not null) {<div class="text-muted small">@student.RegionalName</div>}
+                        </td>
+                        <td class="text-nowrap">@student.DateOfBirth?.ToString("dd MMM yyyy")</td>
+                        <td>@student.Mobile</td>
+                        <td>@student.Programme @student.Level</td>
+                        <td>@student.Year</td>
+                        <td><partial name="_Status" model="student.Status" /></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+@if (Model.Pages > 1)
+{
+    <nav aria-label="@Localizer["Pages"]" class="d-flex align-items-center gap-3">
+        @if (search.Page > 1) {<a class="btn btn-outline-secondary" href="@PageUrl(search.Page - 1)" rel="prev">@Localizer["Previous"]</a>}
+        <span>@Localizer["Page {0} of {1}", search.Page, Model.Pages]</span>
+        @if (search.Page < Model.Pages) {<a class="btn btn-outline-secondary" href="@PageUrl(search.Page + 1)" rel="next">@Localizer["Next"]</a>}
+    </nav>
+}

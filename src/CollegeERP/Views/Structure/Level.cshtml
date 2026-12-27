@@ -1,0 +1,23 @@
+@model LevelPage
+@{
+    ViewData["Title"] = Model.Level.Name;
+    var url = $"~/setup/levels/{Model.Level.Id}";
+}
+<div class="form-page">
+    <h1 class="h3">@Model.Level.Name @if (!Model.Level.IsActive) {<span class="badge bg-secondary fs-6">@Localizer["Inactive"]</span>}</h1>
+    <p class="text-muted">@Model.Level.Programme!.Name</p>
+    <form action="@Url.Content(url)" method="post" class="card card-body mb-3">
+        @Html.AntiForgeryToken()
+        <partial name="_LevelFields" for="Input" />
+        <div><button class="btn btn-primary" type="submit">@Localizer["Save"]</button></div>
+    </form>
+    <div class="d-flex flex-wrap gap-2">
+        <form action="@Url.Content(url + "/status")" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="active" value="@(Model.Level.IsActive ? "false" : "true")" />
+            <button class="btn btn-outline-secondary" type="submit">@(Model.Level.IsActive ? Localizer["Make inactive"] : Localizer["Make active"])</button>
+        </form>
+        <form action="@Url.Content(url + "/delete")" method="post">@Html.AntiForgeryToken()<button class="btn btn-outline-danger" type="submit">@Localizer["Delete"]</button></form>
+        <a class="btn btn-link" href="~/setup/programmes/@Model.Level.ProgrammeId">@Localizer["Back"]</a>
+    </div>
+</div>

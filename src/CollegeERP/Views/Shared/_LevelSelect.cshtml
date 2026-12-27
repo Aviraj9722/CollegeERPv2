@@ -1,0 +1,15 @@
+@model Guid?
+@* The options of a level select, grouped by programme. View data: programmes. An inactive level shows only when it is chosen. *@
+@foreach (var programme in (IReadOnlyList<Programme>)ViewData["programmes"]!)
+{
+    var levels = programme.Levels.Where(l => (l.IsActive && programme.IsActive) || l.Id == Model).ToList();
+    if (levels.Count > 0)
+    {
+        <optgroup label="@programme.Name">
+            @foreach (var level in levels)
+            {
+                <option value="@level.Id" selected="@(level.Id == Model)">@programme.Name – @level.Name</option>
+            }
+        </optgroup>
+    }
+}

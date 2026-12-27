@@ -17,7 +17,7 @@ public interface IUserService
     Task<ServiceResult<IssuedCredentials>> ResetPasswordAsync(string id);
 }
 
-public sealed class UserService(AppDbContext db, UserManager<AppUser> userManager, ICurrentInstitution current) : IUserService
+public sealed class UserService(AppDbContext db, UserManager<AppUser> userManager, ICurrentInstitution current, IModuleService modules) : IUserService
 {
     public Task<IReadOnlyList<UserListItem>> GetAllAsync() => db.GetUserListAsync(current.Id);
 
@@ -34,7 +34,8 @@ public sealed class UserService(AppDbContext db, UserManager<AppUser> userManage
             new UserListItem(user.Id, user.LoginName!, user.FullName, [.. roles], user.IsActive, user.MustChangePassword),
             new UserEditInput
             {
-                FullName = user.FullName, Email = user.Email, PhoneNumber = user.PhoneNumber, Roles = [.. roles]
+                FullName = user.FullName, Email = user.Email, PhoneNumber = user.PhoneNumber, Roles = [.. roles],
+                Modules = await db.UserModules.Where(m => m.UserId == id).Select(m => m.Module).ToListAsync()
             });
     }
 
@@ -56,10 +57,16 @@ public sealed class UserService(AppDbContext db, UserManager<AppUser> userManage
             return ServiceResult<IssuedCredentials>.Fail("The login name {0} is already in use.", user.LoginName);
         }
 
+        if (await HasUnavailableModuleAsync(input))
+        {
+            return ServiceResult<IssuedCredentials>.Fail(ValidationMessages.ChooseModules);
+        }
+
         await using var transaction = await db.Database.BeginTransactionAsync();
         var password = Passwords.CreateTemporary();
         (await userManager.CreateAsync(user, password)).ThrowIfFailed();
         (await userManager.AddToRolesAsync(user, input.Roles.Distinct())).ThrowIfFailed();
+        await SetModulesAsync(user.Id, input);
         await transaction.CommitAsync();
 
         return ServiceResult<IssuedCredentials>.Ok(new IssuedCredentials(
@@ -81,6 +88,11 @@ public sealed class UserService(AppDbContext db, UserManager<AppUser> userManage
             return LastAdministrator();
         }
 
+        if (await HasUnavailableModuleAsync(input))
+        {
+            return ServiceResult<AppUser>.Fail(ValidationMessages.ChooseModules);
+        }
+
         user.FullName = input.FullName.Trim();
         user.Email = input.Email?.Trim();
         user.PhoneNumber = input.PhoneNumber?.Trim();
@@ -89,6 +101,7 @@ public sealed class UserService(AppDbContext db, UserManager<AppUser> userManage
         var existing = await userManager.GetRolesAsync(user);
         (await userManager.RemoveFromRolesAsync(user, existing.Except(input.Roles))).ThrowIfFailed();
         (await userManager.AddToRolesAsync(user, input.Roles.Distinct().Except(existing))).ThrowIfFailed();
+        await SetModulesAsync(user.Id, input);
         await transaction.CommitAsync();
         return ServiceResult<AppUser>.Ok(user);
     }
@@ -124,6 +137,20 @@ public sealed class UserService(AppDbContext db, UserManager<AppUser> userManage
         var password = await userManager.IssueTemporaryPasswordAsync(user);
         return ServiceResult<IssuedCredentials>.Ok(new IssuedCredentials(
             user.FullName, user.Institution!.Code, user.LoginName!, password, "/institution/users"));
+    }
+
+    private async Task<bool> HasUnavailableModuleAsync(UserEditInput input) =>
+        input.Modules.Except(await modules.GetEnabledAsync(current.Id)).Any();
+
+    // Ticks for modules that are off for the institution are kept, because the form does not show them.
+    private async Task SetModulesAsync(string userId, UserEditInput input)
+    {
+        var enabled = await modules.GetEnabledAsync(current.Id);
+        var ticked = await db.UserModules.Where(m => m.UserId == userId).ToListAsync();
+        db.UserModules.RemoveRange(ticked.Where(m => enabled.Contains(m.Module) && !input.Modules.Contains(m.Module)));
+        db.UserModules.AddRange(input.Modules.Distinct().Where(m => ticked.All(t => t.Module != m))
+            .Select(m => new UserModule { UserId = userId, Module = m }));
+        await db.SaveChangesAsync();
     }
 
     private static ServiceResult<AppUser> LastAdministrator() => ServiceResult<AppUser>.Fail(

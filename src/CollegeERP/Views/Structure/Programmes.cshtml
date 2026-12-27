@@ -1,0 +1,64 @@
+@model StructurePage
+@inject IInstitutionSettings Settings
+@{
+    var words = await Settings.GetWordsAsync();
+    ViewData["Title"] = Localizer["{0} and {1}", words[Word.Programme], words[Word.Level]].Value;
+    var fields = new ViewDataDictionary(ViewData) { ["patterns"] = Model.Patterns };
+}
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+<div class="row g-4">
+    <div class="col-lg-6">
+        <h2 class="h5">@words[Word.Programme]</h2>
+        @if (Model.Programmes.Count > 0)
+        {
+            <div class="list-group mb-3">
+                @foreach (var programme in Model.Programmes)
+                {
+                    <a class="list-group-item list-group-item-action" href="~/setup/programmes/@programme.Id">
+                        <strong>@programme.Name</strong> (@programme.Code) – @programme.TermPattern!.Name
+                        @if (!programme.IsActive) {<span class="badge bg-secondary">@Localizer["Inactive"]</span>}
+                        <div class="text-muted small">@string.Join(", ", programme.Levels.Select(l => l.Name))</div>
+                    </a>
+                }
+            </div>
+        }
+        @if (Model.Patterns.Count == 0)
+        {
+            <div class="alert alert-info">@Localizer["First add a term pattern, for example Semester with 2 terms."]</div>
+        }
+        else
+        {
+            <form action="~/setup/programmes" method="post" class="card card-body">
+                @Html.AntiForgeryToken()
+                <partial name="_ProgrammeFields" for="NewProgramme" view-data="fields" />
+                <div><button class="btn btn-primary" type="submit">@Localizer["Add"]</button></div>
+            </form>
+        }
+    </div>
+    <div class="col-lg-6">
+        <h2 class="h5">@Localizer["Term patterns"]</h2>
+        <p class="text-muted">@Localizer["How the academic year is divided, for example Annual with 1 term or Semester with 2."]</p>
+        @if (Model.Patterns.Count > 0)
+        {
+            <ul class="list-group mb-3">
+                @foreach (var pattern in Model.Patterns)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span>@pattern.Name – @Localizer["Number of terms"]: @pattern.TermCount</span>
+                        <form action="~/setup/term-patterns/@pattern.Id/delete" method="post">
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn-sm btn-outline-danger" type="submit" aria-label="@Localizer["Delete {0}", pattern.Name]">@Localizer["Delete"]</button>
+                        </form>
+                    </li>
+                }
+            </ul>
+        }
+        <form action="~/setup/term-patterns" method="post" class="card card-body">
+            @Html.AntiForgeryToken()
+            @Html.EditorFor(m => m.NewPattern.Name, "Field")
+            @Html.EditorFor(m => m.NewPattern.TermCount, "Field")
+            <div><button class="btn btn-primary" type="submit">@Localizer["Add"]</button></div>
+        </form>
+    </div>
+</div>
+<a class="btn btn-link mt-3" href="~/setup">@Localizer["Back"]</a>

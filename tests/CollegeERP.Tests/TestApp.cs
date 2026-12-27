@@ -2,6 +2,7 @@ using System.Net;
 using System.Text.RegularExpressions;
 using CollegeERP.Data;
 using CollegeERP.Models;
+using CollegeERP.Services;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -26,6 +27,9 @@ public sealed class TestApp : WebApplicationFactory<Program>
 
     private readonly SqliteConnection _connection = new("Data Source=:memory:");
 
+    // Created with the first upload.
+    public string Files { get; } = Path.Combine(Path.GetTempPath(), "CollegeERP.Tests", Guid.NewGuid().ToString("N"));
+
     public MovableClock Clock { get; } = new();
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -33,6 +37,8 @@ public sealed class TestApp : WebApplicationFactory<Program>
         _connection.Open();
         builder.UseEnvironment("Development");
         builder.UseSetting("ConnectionStrings:DefaultConnection", "replaced below");
+        builder.UseSetting(IdentityNumberProtector.Setting, Convert.ToBase64String(new byte[32]));
+        builder.UseSetting(FileStorageFolder.Setting, Files);
         builder.ConfigureServices(services =>
         {
             services.RemoveAll<DbContextOptions<AppDbContext>>();
@@ -57,6 +63,57 @@ public sealed class TestApp : WebApplicationFactory<Program>
     {
         using var scope = Services.CreateScope();
         return await action(scope.ServiceProvider.GetRequiredService<AppDbContext>());
+    }
+
+    // The records of one institution, as its users see them.
+    public async Task<T> InInstitutionAsync<T>(string code, Func<AppDbContext, Task<T>> action)
+    {
+        using var scope = Services.CreateScope();
+        var id = await scope.ServiceProvider.GetRequiredService<AppDbContext>().Institutions.Where(i => i.Code == code).Select(i => i.Id).SingleAsync();
+        var current = new FixedInstitution(id);
+        await using var db = new AppDbContext(scope.ServiceProvider.GetRequiredService<DbContextOptions<AppDbContext>>(), current, current);
+        return await action(db);
+    }
+
+    // An institution with the Students module, the year 2026-27, and one programme with one level. Returns its administrator.
+    public async Task<Browser> SchoolAsync(string code, string programme = "Primary", string level = "Class 1")
+    {
+        var admin = await InstitutionAdminAsync(code);
+        await SetStudentsModuleAsync(code, true);
+        await admin.PostAsync("/setup/years", "/setup/years", ("New.Name", "2026-27"), ("New.StartDate", "2026-06-01"), ("New.EndDate", "2027-05-31"));
+        await admin.PostAsync("/setup/programmes", "/setup/term-patterns", ("NewPattern.Name", "Annual"), ("NewPattern.TermCount", "1"));
+        var pattern = await InInstitutionAsync(code, db => db.TermPatterns.Select(p => p.Id).SingleAsync());
+        await admin.PostAsync("/setup/programmes", "/setup/programmes",
+            ("NewProgramme.Name", programme), ("NewProgramme.Code", "P1"), ("NewProgramme.TermPatternId", pattern.ToString()));
+        var id = await InInstitutionAsync(code, db => db.Programmes.Select(p => p.Id).SingleAsync());
+        await admin.PostAsync($"/setup/programmes/{id}", $"/setup/programmes/{id}/levels", ("NewLevel.Name", level), ("NewLevel.Order", "1"));
+        return admin;
+    }
+
+    public async Task SetStudentsModuleAsync(string code, bool enabled)
+    {
+        var id = await WithDbAsync(db => db.Institutions.Where(i => i.Code == code).Select(i => i.Id).SingleAsync());
+        var owner = await PlatformAdminAsync();
+        var page = $"/admin/institutions/{id}";
+        (await owner.PostAsync(page, page + "/modules", enabled ? [("enabled", "Students")] : [])).ShouldRedirectTo(page);
+    }
+
+    // The fields every submission needs, for the only year and level of the institution.
+    public Task<(string Name, string Value)[]> StudentFieldsAsync(string code, string firstName, params (string Name, string Value)[] more) =>
+        InInstitutionAsync(code, async db => new[]
+        {
+            ("Input.FirstName", firstName), ("Input.DateOfBirth", "2020-04-05"), ("Input.Gender", "Female"),
+            ("Input.AdmissionYearId", (await db.AcademicYears.SingleAsync(y => y.IsCurrent)).Id.ToString()),
+            ("Input.LevelId", (await db.Levels.SingleAsync()).Id.ToString())
+        }.Where(f => more.All(m => m.Name != f.Item1)).Concat(more).ToArray());
+
+    // Submits a complete admission and returns the ID of the student.
+    public async Task<string> AdmitAsync(Browser browser, string code, string firstName, params (string Name, string Value)[] more)
+    {
+        var fields = await StudentFieldsAsync(code, firstName, more);
+        var response = await browser.PostAsync("/students/create", "/students/create", [.. fields, ("send", "true")]);
+        response.ShouldRedirectTo("/students/");
+        return response.Headers.Location!.OriginalString.Split('/')[2];
     }
 
     public Browser NewBrowser() => new(CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false }));
@@ -99,6 +156,10 @@ public sealed class TestApp : WebApplicationFactory<Program>
     {
         base.Dispose(disposing);
         _connection.Dispose();
+        if (Directory.Exists(Files))
+        {
+            Directory.Delete(Files, true);
+        }
     }
 }
 
@@ -120,6 +181,25 @@ public sealed class Browser(HttpClient client)
         var token = Regex.Match(html, "name=\"__RequestVerificationToken\" type=\"hidden\" value=\"([^\"]+)\"").Groups[1].Value;
         var form = fields.Append(("__RequestVerificationToken", token)).Select(f => KeyValuePair.Create(f.Item1, f.Item2));
         return await client.PostAsync(path, new FormUrlEncodedContent(form));
+    }
+
+    // The same with files, like a form with a file box.
+    public async Task<HttpResponseMessage> UploadAsync(
+        string formPage, string path, (string Name, string Value)[] fields, params (string Name, string FileName, byte[] Content)[] files)
+    {
+        var token = Regex.Match(await ReadAsync(formPage), "name=\"__RequestVerificationToken\" type=\"hidden\" value=\"([^\"]+)\"").Groups[1].Value;
+        var form = new MultipartFormDataContent { { new StringContent(token), "__RequestVerificationToken" } };
+        foreach (var (name, value) in fields)
+        {
+            form.Add(new StringContent(value), name);
+        }
+
+        foreach (var (name, fileName, content) in files)
+        {
+            form.Add(new ByteArrayContent(content), name, fileName);
+        }
+
+        return await client.PostAsync(path, form);
     }
 
     public Task<HttpResponseMessage> LoginAsync(string code, string login, string password) =>

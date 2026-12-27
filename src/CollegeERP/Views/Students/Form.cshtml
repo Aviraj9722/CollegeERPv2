@@ -1,0 +1,274 @@
+@model StudentFormPage
+@inject IInstitutionSettings Settings
+@{
+    var words = await Settings.GetWordsAsync();
+    var form = Model.Form;
+    var isSubmitted = Model.Student?.Status == StudentStatus.Submitted;
+    ViewData["Title"] = Model.Student is null ? Localizer["New admission"].Value : Localizer["Edit {0}", Model.Student.FullName].Value;
+    var levels = new ViewDataDictionary<Guid?>(ViewData, Model.Input.LevelId) { ["programmes"] = Model.Programmes };
+    var action = Model.Student is null ? "~/students/create" : $"~/students/{Model.Student.Id}/edit";
+    var errors = ViewData.ModelState.ErrorCount;
+    object Rule(AdmissionField field) => new { required = form.Requires(field) };
+    object Pick(AdmissionField field, LookupList list) => new { required = form.Requires(field), choices = Model.Choices[list] };
+    bool Any(params AdmissionField[] fields) => fields.Any(form.Shows);
+}
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+@if (Model.Student is null && Model.Input.CopiedFromId is null)
+{
+    <p>@Localizer["Has the student been here before? Find the earlier record in the list and choose “Copy to a new admission”."] <a href="~/students?year=all">@Localizer["Students"]</a></p>
+}
+@if (errors > 0)
+{
+    <div class="alert alert-danger" role="alert">@Localizer["Some fields need attention. They are marked below."]</div>
+}
+<form action="@Url.Content(action)" method="post" enctype="multipart/form-data" novalidate>
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Input.CopiedFromId" />
+    @if (Model.Matches.Count > 0)
+    {
+        <div class="alert alert-warning" role="alert">
+            <p><strong>@Localizer["This student may already be here."]</strong></p>
+            <ul>
+                @foreach (var match in Model.Matches)
+                {
+                    <li><a href="~/students/@match.Id" target="_blank" rel="noopener">@match.FullName</a>, @match.DateOfBirth?.ToString("dd MMM yyyy") @match.Mobile (@Localizer.NameOf(match.Status))</li>
+                }
+            </ul>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="confirm" name="Input.ConfirmDuplicate" value="true" />
+                <label class="form-check-label" for="confirm">@Localizer["I have checked. Save this admission anyway."]</label>
+            </div>
+            @if (Model.Input.Photo is not null || Model.Input.Signature is not null)
+            {
+                <p class="mb-0 mt-2">@Localizer["Choose the photo and the signature again before saving."]</p>
+            }
+        </div>
+    }
+
+    <fieldset class="card card-body mb-3">
+        <legend class="h5">@Localizer["Admission"]</legend>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="Input.AdmissionYearId" class="form-label">@Localizer["Academic year"]<span class="text-danger" aria-hidden="true"> *</span></label>
+                <select asp-for="Input.AdmissionYearId" class="form-select">
+                    <option value="">@Localizer["Choose"]</option>
+                    @foreach (var year in Model.Years)
+                    {
+                        <option value="@year.Id">@year.Name</option>
+                    }
+                </select>
+                <span asp-validation-for="Input.AdmissionYearId"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="Input.LevelId" class="form-label">@words[Word.Level]<span class="text-danger" aria-hidden="true"> *</span></label>
+                <select id="Input_LevelId" name="Input.LevelId" class="form-select">
+                    <option value="">@Localizer["Choose"]</option>
+                    <partial name="_LevelSelect" view-data="levels" model="Model.Input.LevelId" />
+                </select>
+                <span asp-validation-for="Input.LevelId"></span>
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset class="card card-body mb-3">
+        <legend class="h5">@Localizer["Personal details"]</legend>
+        <div class="row">
+            <div class="col-md-4">@Html.EditorFor(m => m.Input.FirstName, "Field", new { required = true })</div>
+            @if (form.Shows(AdmissionField.MiddleName)) {<div class="col-md-4">@Html.EditorFor(m => m.Input.MiddleName, "Field", Rule(AdmissionField.MiddleName))</div>}
+            @if (form.Shows(AdmissionField.LastName)) {<div class="col-md-4">@Html.EditorFor(m => m.Input.LastName, "Field", Rule(AdmissionField.LastName))</div>}
+            @if (form.Shows(AdmissionField.RegionalName)) {<div class="col-md-6">@Html.EditorFor(m => m.Input.RegionalName, "Field", Rule(AdmissionField.RegionalName))</div>}
+            @if (form.Shows(AdmissionField.HusbandName)) {<div class="col-md-6">@Html.EditorFor(m => m.Input.HusbandName, "Field", Rule(AdmissionField.HusbandName))</div>}
+        </div>
+        <div class="row">
+            <div class="col-6 col-md-3">@Html.EditorFor(m => m.Input.DateOfBirth, "Field", new { required = true })</div>
+            <div class="col-6 col-md-3 mb-3">
+                <label asp-for="Input.Gender" class="form-label">@Localizer["Gender"]<span class="text-danger" aria-hidden="true"> *</span></label>
+                <select asp-for="Input.Gender" asp-items="Html.GetEnumSelectList<Gender>()" class="form-select"><option value="">@Localizer["Choose"]</option></select>
+                <span asp-validation-for="Input.Gender"></span>
+            </div>
+            @if (form.Shows(AdmissionField.Mobile)) {<div class="col-6 col-md-3">@Html.EditorFor(m => m.Input.Mobile, "Field", Rule(AdmissionField.Mobile))</div>}
+            @if (form.Shows(AdmissionField.BloodGroup)) {<div class="col-6 col-md-3">@Html.EditorFor(m => m.Input.BloodGroup, "Choice", Pick(AdmissionField.BloodGroup, LookupList.BloodGroup))</div>}
+        </div>
+        @if (form.Shows(AdmissionField.IdentityNumber))
+        {
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.EditorFor(m => m.Input.IdentityNumber, "Field", new
+                    {
+                        required = form.Requires(AdmissionField.IdentityNumber),
+                        help = Model.MaskedIdentityNumber is null
+                            ? Localizer["Aadhaar or another identity number. Only its last four digits are shown after saving."].Value
+                            : Localizer["Saved number: {0}. Leave this empty to keep it.", Model.MaskedIdentityNumber].Value
+                    })
+                    @if (Model.MaskedIdentityNumber is not null)
+                    {
+                        <div class="form-check mb-3"><input asp-for="Input.RemoveIdentityNumber" class="form-check-input" /><label asp-for="Input.RemoveIdentityNumber" class="form-check-label">@Localizer["Remove the saved number"]</label></div>
+                    }
+                </div>
+            </div>
+        }
+    </fieldset>
+
+    @if (form.Shows(AdmissionField.PermanentAddress))
+    {
+        <fieldset class="card card-body mb-3">
+            <legend class="h5">@Localizer["Permanent address"]@if (form.Requires(AdmissionField.PermanentAddress)) {<span class="text-danger" aria-hidden="true"> *</span>}</legend>
+            <partial name="_Address" for="Input.PermanentAddress" />
+        </fieldset>
+    }
+    @if (form.Shows(AdmissionField.CurrentAddress))
+    {
+        <fieldset class="card card-body mb-3">
+            <legend class="h5">@Localizer["Current address"]@if (form.Requires(AdmissionField.CurrentAddress)) {<span class="text-danger" aria-hidden="true"> *</span>}</legend>
+            <p class="form-text mt-0">@Localizer["Only if it is different from the permanent address."]</p>
+            <partial name="_Address" for="Input.CurrentAddress" />
+        </fieldset>
+    }
+
+    @if (Any(AdmissionField.Category, AdmissionField.Religion, AdmissionField.Caste, AdmissionField.SocialReservation))
+    {
+        <fieldset class="card card-body mb-3">
+            <legend class="h5">@Localizer["Reservation"]</legend>
+            <div class="row">
+                @if (form.Shows(AdmissionField.Category)) {<div class="col-md-4">@Html.EditorFor(m => m.Input.Category, "Choice", Pick(AdmissionField.Category, LookupList.Category))</div>}
+                @if (form.Shows(AdmissionField.Religion)) {<div class="col-md-4">@Html.EditorFor(m => m.Input.Religion, "Choice", Pick(AdmissionField.Religion, LookupList.Religion))</div>}
+                @if (form.Shows(AdmissionField.Caste)) {<div class="col-md-4">@Html.EditorFor(m => m.Input.Caste, "Choice", Pick(AdmissionField.Caste, LookupList.Caste))</div>}
+            </div>
+            @if (form.Shows(AdmissionField.SocialReservation))
+            {
+                <fieldset>
+                    <legend class="fs-6">@Localizer["Social reservation"]@if (form.Requires(AdmissionField.SocialReservation)) {<span class="text-danger" aria-hidden="true"> *</span>}</legend>
+                    @foreach (var (value, i) in Model.Choices[LookupList.SocialReservation].Union(Model.Input.Reservations).Select((v, i) => (v, i)))
+                    {
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" id="reservation-@i" name="Input.Reservations" value="@value" checked="@Model.Input.Reservations.Contains(value)" />
+                            <label class="form-check-label" for="reservation-@i">@value</label>
+                        </div>
+                    }
+                    <span asp-validation-for="Input.Reservations"></span>
+                </fieldset>
+            }
+        </fieldset>
+    }
+
+    @if (form.Shows(AdmissionField.Guardians))
+    {
+        <fieldset class="card card-body mb-3">
+            <legend class="h5">@words[Word.Guardian]@if (form.Requires(AdmissionField.Guardians)) {<span class="text-danger" aria-hidden="true"> *</span>}</legend>
+            @for (var i = 0; i < Model.Input.Guardians.Count; i++)
+            {
+                <div class="row border-bottom mb-3" role="group" aria-label="@words[Word.Guardian] @(i + 1)">
+                    <input type="hidden" asp-for="Input.Guardians[i].Id" />
+                    <div class="col-md-4">@Html.EditorFor(m => m.Input.Guardians[i].Name, "Field")</div>
+                    <div class="col-6 col-md-2">@Html.EditorFor(m => m.Input.Guardians[i].Relation, "Choice", new { choices = Model.Choices[LookupList.Relation] })</div>
+                    <div class="col-6 col-md-2">@Html.EditorFor(m => m.Input.Guardians[i].Mobile, "Field")</div>
+                    <div class="col-6 col-md-2">@Html.EditorFor(m => m.Input.Guardians[i].Occupation, "Field")</div>
+                    <div class="col-6 col-md-2">@Html.EditorFor(m => m.Input.Guardians[i].AnnualIncome, "Field")</div>
+                    <div class="col-12"><div class="form-check mb-3"><input class="form-check-input" type="radio" id="main-@i" name="Input.MainContact" value="@i" checked="@(i == Model.Input.MainContact)" /><label class="form-check-label" for="main-@i">@Localizer["Main contact"]</label></div></div>
+                </div>
+            }
+            <p class="form-text mb-0">@Localizer["Leave a row empty if you do not need it. Save a draft to get another empty row."]</p>
+        </fieldset>
+    }
+
+    @if (form.Shows(AdmissionField.PastEducation))
+    {
+        <fieldset class="card card-body mb-3">
+            <legend class="h5">@Localizer["Past education"]@if (form.Requires(AdmissionField.PastEducation)) {<span class="text-danger" aria-hidden="true"> *</span>}</legend>
+            @for (var i = 0; i < Model.Input.PastEducation.Count; i++)
+            {
+                <div class="row border-bottom mb-3" role="group" aria-label="@Localizer["Past education"] @(i + 1)">
+                    <input type="hidden" asp-for="Input.PastEducation[i].Id" />
+                    <div class="col-md-4">@Html.EditorFor(m => m.Input.PastEducation[i].Exam, "Field", new { help = Localizer["For example 10th or 12th"].Value })</div>
+                    <div class="col-md-4">@Html.EditorFor(m => m.Input.PastEducation[i].BoardOrUniversity, "Field")</div>
+                    <div class="col-md-4">@Html.EditorFor(m => m.Input.PastEducation[i].PreviousInstitution, "Field")</div>
+                    <div class="col-6 col-md-2">@Html.EditorFor(m => m.Input.PastEducation[i].PassingMonth, "Field", new { help = "1–12" })</div>
+                    <div class="col-6 col-md-2">@Html.EditorFor(m => m.Input.PastEducation[i].PassingYear, "Field")</div>
+                    <div class="col-6 col-md-2">@Html.EditorFor(m => m.Input.PastEducation[i].SeatNumber, "Field")</div>
+                    <div class="col-6 col-md-2">@Html.EditorFor(m => m.Input.PastEducation[i].Marks, "Field")</div>
+                    <div class="col-6 col-md-2">@Html.EditorFor(m => m.Input.PastEducation[i].MaximumMarks, "Field")</div>
+                    <div class="col-6 col-md-2">@Html.EditorFor(m => m.Input.PastEducation[i].Grade, "Field")</div>
+                </div>
+            }
+            <p class="form-text mb-0">@Localizer["The percentage is calculated from the marks."] @Localizer["Leave a row empty if you do not need it. Save a draft to get another empty row."]</p>
+        </fieldset>
+    }
+
+    @if (form.CustomFields.Count > 0)
+    {
+        <fieldset class="card card-body mb-3">
+            <legend class="h5">@Localizer["More details"]</legend>
+            <div class="row">
+                @foreach (var field in form.CustomFields)
+                {
+                    var name = $"Input.Extra[{field.Id}]";
+                    var id = $"extra-{field.Id}";
+                    var value = Model.Input.Extra.GetValueOrDefault(field.Id.ToString());
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="@id">@field.Label@if (field.IsRequired) {<span class="text-danger" aria-hidden="true"> *</span>}</label>
+                        @if (field.Kind is CustomFieldKind.List or CustomFieldKind.YesNo)
+                        {
+                            var isList = field.Kind == CustomFieldKind.List;
+                            var choices = isList ? field.Choices : [StudentService.Yes, StudentService.No];
+                            <select class="form-select" id="@id" name="@name">
+                                <option value="">@Localizer["Choose"]</option>
+                                @foreach (var choice in string.IsNullOrEmpty(value) ? choices : choices.Union([value]))
+                                {
+                                    <option value="@choice" selected="@(choice == value)">@(isList ? choice : choice == StudentService.Yes ? Localizer["Yes"] : Localizer["No"])</option>
+                                }
+                            </select>
+                        }
+                        else
+                        {
+                            <input class="form-control" id="@id" name="@name" value="@value" maxlength="500" autocomplete="off"
+                                   type="@(field.Kind == CustomFieldKind.Date ? "date" : "text")" inputmode="@(field.Kind == CustomFieldKind.Number ? "decimal" : null)" />
+                        }
+                        @Html.ValidationMessage(name)
+                    </div>
+                }
+            </div>
+        </fieldset>
+    }
+
+    @if (Any(AdmissionField.Photo, AdmissionField.Signature))
+    {
+        <fieldset class="card card-body mb-3">
+            <legend class="h5">@Localizer["Photo and signature"]</legend>
+            <div class="row">
+                @if (form.Shows(AdmissionField.Photo))
+                {
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Input.Photo" class="form-label">@Localizer["Photo"]@if (form.Requires(AdmissionField.Photo)) {<span class="text-danger" aria-hidden="true"> *</span>}</label>
+                        @if (Model.Student?.PhotoFileId is not null) {<div><img class="student-photo mb-2" src="~/students/@Model.Student.Id/photo" alt="@Localizer["Photo of {0}", Model.Student.FullName]" /></div>}
+                        <input asp-for="Input.Photo" class="form-control" accept="image/jpeg,image/png" aria-describedby="photo-help" />
+                        <div id="photo-help" class="form-text">@Localizer["JPG or PNG, at most {0} MB.", FileStorage.MaxMegabytes]</div>
+                        <span asp-validation-for="Input.Photo"></span>
+                    </div>
+                }
+                @if (form.Shows(AdmissionField.Signature))
+                {
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Input.Signature" class="form-label">@Localizer["Signature"]@if (form.Requires(AdmissionField.Signature)) {<span class="text-danger" aria-hidden="true"> *</span>}</label>
+                        @if (Model.Student?.SignatureFileId is not null) {<div><img class="student-signature mb-2" src="~/students/@Model.Student.Id/signature" alt="@Localizer["Signature of {0}", Model.Student.FullName]" /></div>}
+                        <input asp-for="Input.Signature" class="form-control" accept="image/jpeg,image/png" aria-describedby="signature-help" />
+                        <div id="signature-help" class="form-text">@Localizer["JPG or PNG, at most {0} MB.", FileStorage.MaxMegabytes]</div>
+                        <span asp-validation-for="Input.Signature"></span>
+                    </div>
+                }
+            </div>
+        </fieldset>
+    }
+
+    <div class="d-flex flex-wrap gap-2">
+        @if (isSubmitted)
+        {
+            <button class="btn btn-primary" type="submit" name="send" value="true">@Localizer["Save"]</button>
+        }
+        else
+        {
+            <button class="btn btn-outline-primary" type="submit" name="send" value="false">@Localizer["Save draft"]</button>
+            <button class="btn btn-primary" type="submit" name="send" value="true">@Localizer["Submit admission"]</button>
+        }
+        <a class="btn btn-link" href="@Url.Content(Model.Student is null ? "~/students" : $"~/students/{Model.Student.Id}")">@Localizer["Cancel"]</a>
+    </div>
+</form>

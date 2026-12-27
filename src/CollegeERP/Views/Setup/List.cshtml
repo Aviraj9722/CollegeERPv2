@@ -1,0 +1,43 @@
+@model LookupPage
+@{ ViewData["Title"] = Localizer.NameOf(Model.List); }
+<div class="form-page">
+    <h1 class="h3 mb-3">@Localizer.NameOf(Model.List)</h1>
+    @if (Model.Values.Count == 0)
+    {
+        <p>@Localizer["This list is empty."]</p>
+    }
+    else
+    {
+        <ul class="list-group mb-4">
+            @foreach (var value in Model.Values)
+            {
+                <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span>@value.Value @if (!value.IsActive) {<span class="badge bg-secondary">@Localizer["Not offered"]</span>}</span>
+                    <span class="d-flex gap-1">
+                        <form action="~/setup/list-values/@value.Id/move" method="post">
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn-sm btn-outline-secondary" name="up" value="true" type="submit" aria-label="@Localizer["Move {0} up", value.Value]">↑</button>
+                            <button class="btn btn-sm btn-outline-secondary" name="up" value="false" type="submit" aria-label="@Localizer["Move {0} down", value.Value]">↓</button>
+                        </form>
+                        <form action="~/setup/list-values/@value.Id/status" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="active" value="@(value.IsActive ? "false" : "true")" />
+                            <button class="btn btn-sm btn-outline-secondary" type="submit" aria-label="@(value.IsActive ? Localizer["Stop offering {0}", value.Value] : Localizer["Offer {0} again", value.Value])">@(value.IsActive ? Localizer["Stop offering"] : Localizer["Offer again"])</button>
+                        </form>
+                    </span>
+                </li>
+            }
+        </ul>
+    }
+    <form action="~/setup/lists/@Model.List" method="post" class="card card-body">
+        @Html.AntiForgeryToken()
+        <div class="mb-3">
+            <label asp-for="New.Values" class="form-label"></label>
+            <textarea asp-for="New.Values" class="form-control" rows="5"></textarea>
+        </div>
+        <div>
+            <button class="btn btn-primary" type="submit">@Localizer["Add"]</button>
+            <a class="btn btn-link" href="~/setup">@Localizer["Back"]</a>
+        </div>
+    </form>
+</div>

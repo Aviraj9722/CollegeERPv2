@@ -1,0 +1,20 @@
+@model YearSwitcher
+@if (Model.Viewed is { } viewed)
+{
+    <form class="d-flex flex-wrap align-items-center gap-2 mb-3" action="~/academic-year" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="returnUrl" value="@(Context.Request.PathBase + Context.Request.Path)" />
+        <label for="viewed-year">@Localizer["Academic year"]</label>
+        <select id="viewed-year" name="year" class="form-select form-select-sm w-auto">
+            @foreach (var year in Model.Years)
+            {
+                <option value="@year.Id" selected="@(year.Id == viewed.Id)">@year.Name@(year.IsCurrent ? " (" + Localizer["Current year"] + ")" : "")@(year.IsClosed ? " (" + Localizer["Closed"] + ")" : "")</option>
+            }
+        </select>
+        <button class="btn btn-sm btn-outline-secondary" type="submit">@Localizer["Show"]</button>
+    </form>
+    @if (!viewed.IsCurrent)
+    {
+        <div class="alert alert-warning py-2" role="status">@Localizer["You are looking at {0}, which is not the current year.", viewed.Name]</div>
+    }
+}

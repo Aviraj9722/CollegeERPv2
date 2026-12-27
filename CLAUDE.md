@@ -4,7 +4,7 @@ Always follow this guide. If a request conflicts with it, say so and ask before 
 
 ## Project overview
 
-College ERP v2 is an office system for schools and colleges. Many institutions share one application, and each sees only its own data. Built so far: sign-in, institutions and user management, in English, Hindi and Marathi. See `README.md` for setup, roles and what is not built yet.
+College ERP v2 is an office system for schools and colleges. Many institutions share one application, and each sees only its own data. Built so far: sign-in, institutions, user management, academic setup and student admission, in English, Hindi and Marathi. See `README.md` for setup, roles and what is not built yet.
 
 ## Required workflow: OpenSpec first
 
@@ -65,8 +65,12 @@ When a new skill is added to `.claude/skills/`, add it to this list.
 
 The institution is the tenant.
 
-- Every institution-owned entity must include an `InstitutionId`.
-- Every institution-owned query, insert, update, and delete must be scoped to the current institution.
+- Every institution-owned entity must implement `IInstitutionOwned`. `AppDbContext` then limits every query, insert, update, and delete to the current institution. Never use `IgnoreQueryFilters` in application code.
+- `AppUser` is the exception, because sign-in must find users first. Scope every query on users by hand, as `UserService` does.
+- `InstitutionModule` is not `IInstitutionOwned` either, because the platform admin writes it. Read it only through `IModuleService`.
+- Link institution-owned entities with the `Refers` helper in `AppDbContext`, so the database refuses a link to another institution's record.
+- Put `[RequiresModule(Module.X)]` on every controller of a module. Add the module to `Modules.Built` only when it is finished.
+- Test every new institution-owned entity with `InstitutionIsolation.VerifyAsync`. Give it a context signed in as each institution, a function that creates a valid record, and one that edits it.
 - Take the institution from `ICurrentInstitution`, never from a form or URL. Do not duplicate this logic in controllers.
 - Only platform admin features under `/admin` may take an institution ID from the URL, and they must require the `PlatformAdmin` role.
 - Answer "not found" for another institution's record, exactly as for a missing one.
@@ -83,6 +87,13 @@ The institution is the tenant.
 - Keep connection strings and passwords in .NET user secrets for local development, never in `appsettings.json` or anywhere else in this repository. Never commit credentials.
 - Use `TrustServerCertificate=True` only for local development; use proper certificate validation in production.
 
+## Audit trail
+
+- `AppDbContext` records every create, update, and delete of institutions, users, and `IInstitutionOwned` entities. Do not write audit entries by hand.
+- Save with `SaveChangesAsync`. `ExecuteUpdateAsync` and `ExecuteDeleteAsync` skip the audit trail, so do not use them on these entities.
+- Add every secret or full identity number to `Masked` in `Data/AuditTrail.cs` before storing it, and give every new field a name in `Labels`.
+- Show the history of a record with the shared `History` view, after checking that the record belongs to the current institution.
+
 ## MVC and UI conventions
 
 - Keep shared navigation and application chrome in `Views/Shared/_Layout.cshtml`.
@@ -98,6 +109,8 @@ The institution is the tenant.
 - Every page requires a signed-in user by default. Restrict each controller to its roles with `[Authorize(Roles = ...)]` and the constants in `RoleNames`; use `[AllowAnonymous]` only for pages that must be public.
 - Put `[ValidateAntiForgeryToken]` on every POST action.
 - Deactivate users instead of deleting them, so later records can still show who made them.
+- Save and open uploaded files only through `IFileStorage`, behind a page that first finds the record they belong to. Never put them in `wwwroot`.
+- Keep identity numbers encrypted with `IIdentityNumberProtector` and show them masked.
 - Do not log passwords, connection strings, tokens, or sensitive student, staff, or institution information.
 - Use parameterized EF Core queries; never concatenate user input into SQL.
 - Add audit fields to important business records where practical (`CreatedUtc`, `UpdatedUtc`, `CreatedBy`, `UpdatedBy`).
@@ -109,7 +122,7 @@ Before considering a change complete:
 1. Run `dotnet build`. A running copy of the application locks its files, so stop it first, or ask the user to if they started it.
 2. Run relevant tests with `dotnet test`. Add tests for new behavior in `tests/CollegeERP.Tests`.
 3. Check the changed files for compile/lint problems.
-4. For database changes, create and review an EF migration before applying it.
+4. For database changes, create and review an EF migration, and run `scripts/check-migrations.ps1`, before applying it.
 5. Verify institution isolation for institution-owned data, with a test that tries to reach another institution's record.
 6. Check the affected Razor views at desktop and mobile widths.
 
@@ -121,7 +134,7 @@ In `src/CollegeERP/`:
 - `Models/`: entities, form inputs, and view models.
 - `Data/`: `AppDbContext` and `Migrations/`.
 - `Services/`: service contracts and implementations, sign-in, and the `setup` command.
-- `Services/Interfaces/`: contracts for new services (created with the first one).
+- `Services/Interfaces/`: contracts for new services.
 - `Views/`: Razor views and shared layout.
 - `Resources/`: the English, Hindi and Marathi texts.
 - `wwwroot/`: CSS, JavaScript, and static assets.
@@ -129,4 +142,5 @@ In `src/CollegeERP/`:
 Elsewhere:
 
 - `tests/CollegeERP.Tests/`: tests that run the real application on an in-memory SQLite database.
+- `scripts/`: checks to run by hand.
 - `openspec/`: specs and changes.

@@ -9,7 +9,7 @@ namespace CollegeERP.Controllers;
 [Authorize(Roles = RoleNames.PlatformAdmin)]
 [Route("/admin/institutions")]
 public sealed class InstitutionsController(
-    IInstitutionService institutions, IStringLocalizer<SharedResource> localizer) : Controller
+    IInstitutionService institutions, IModuleService modules, IStringLocalizer<SharedResource> localizer) : Controller
 {
     [HttpGet("")]
     public async Task<IActionResult> Index() => View(await institutions.GetAllAsync());
@@ -86,6 +86,27 @@ public sealed class InstitutionsController(
         return RedirectToAction(nameof(Index));
     }
 
+    [HttpPost("{id:guid}/modules"), ValidateAntiForgeryToken]
+    public async Task<IActionResult> SetModules(Guid id, List<Module> enabled)
+    {
+        var result = await modules.SetEnabledAsync(id, enabled);
+        if (result.IsNotFound)
+        {
+            return NotFound();
+        }
+
+        if (result.Succeeded)
+        {
+            TempData["Status"] = localizer["The modules of {0} were saved.", result.Value!.Name].Value;
+        }
+        else
+        {
+            TempData["Error"] = localizer[result.Error!, result.ErrorValues].Value;
+        }
+
+        return RedirectToAction(nameof(Edit), new { id });
+    }
+
     [HttpPost("{id:guid}/administrators/{userId}/reset-password"), ValidateAntiForgeryToken]
     public async Task<IActionResult> ResetPassword(Guid id, string userId)
     {
@@ -94,5 +115,6 @@ public sealed class InstitutionsController(
     }
 
     private async Task<IActionResult> EditViewAsync(Institution institution, InstitutionEditInput input) =>
-        View("Edit", new InstitutionEditPage(institution, input, await institutions.GetAdministratorsAsync(institution.Id)));
+        View("Edit", new InstitutionEditPage(institution, input,
+            await institutions.GetAdministratorsAsync(institution.Id), await modules.GetEnabledAsync(institution.Id)));
 }

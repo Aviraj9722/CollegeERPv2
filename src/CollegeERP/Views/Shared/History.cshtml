@@ -1,0 +1,69 @@
+@using CollegeERP.Data
+@model HistoryPage
+@{
+    ViewData["Title"] = Localizer["History"].Value;
+    string Label(Enum value) => Localizer.NameOf(value);
+    string Words<TEnum>(string value) where TEnum : struct, Enum => string.Join(", ", value.Split(',').Select(v => Label(Enum.Parse<TEnum>(v))));
+    // StudentGuardian.Name is the name of a guardian of the student.
+    string FieldName(string field)
+    {
+        var parts = field.Split('.');
+        var name = Localizer[AuditTrail.Labels.GetValueOrDefault(parts[^1], parts[^1])].Value;
+        return parts.Length == 1 ? name : $"{Localizer[AuditTrail.Parts[parts[0]]]} – {name}";
+    }
+    string Show(string path, string? value) => (path.Split('.')[^1], value) switch
+    {
+        (_, null) => "–",
+        (AuditTrail.Modules, _) => Words<Module>(value),
+        (nameof(Student.Gender), _) => Words<Gender>(value),
+        (nameof(StudentAddress.AddressKind), _) => Words<AddressKind>(value),
+        (nameof(Student.Status), _) => Words<StudentStatus>(value),
+        (nameof(StudentGuardian.IsMainContact), _) => value == bool.TrueString ? Localizer["Yes"] : Localizer["No"],
+        (nameof(Student.DateOfBirth), _) => DateOnly.ParseExact(value, "yyyy-MM-dd").ToString("dd MMM yyyy"),
+        (nameof(Student.PhotoFileId) or nameof(Student.SignatureFileId) or nameof(StudentDocument.FileId), _) => Localizer["Uploaded"],
+        (nameof(StudentDocument.VerifiedUtc) or nameof(StudentDocument.ReplacedUtc), _) =>
+            AuditService.ToIndia(DateTime.Parse(value, CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal)).ToString("dd MMM yyyy, hh:mm tt"),
+        (_, AuditTrail.Hidden) => Localizer["Hidden"],
+        (nameof(AppUser.IsActive), _) => value == bool.TrueString ? Localizer["Active"] : Localizer["Deactivated"],
+        (nameof(AppUser.MustChangePassword), _) => value == bool.TrueString ? Localizer["Yes"] : Localizer["No"],
+        (AuditTrail.Roles, _) => string.Join(", ", value.Split(',').Select(role => Localizer[role].Value)),
+        (nameof(Institution.Type), _) => Label(Enum.Parse<InstitutionType>(value)),
+        _ => value
+    };
+}
+<h1 class="h3 mb-3">@Localizer["History of {0}", Model.Name]</h1>
+@if (Model.Items.Count == 0)
+{
+    <p>@Localizer["No changes have been recorded yet."]</p>
+}
+else
+{
+    <div class="table-responsive card mb-3">
+        <table class="table mb-0">
+            <thead><tr><th>@Localizer["Date and time"]</th><th>@Localizer["Changed by"]</th><th>@Localizer["Action"]</th><th>@Localizer["Old value"]</th><th>@Localizer["New value"]</th></tr></thead>
+            <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td>@item.Time.ToString("dd MMM yyyy, hh:mm tt")</td>
+                        <td>@(item.Actor ?? Localizer["System"])</td>
+                        <td>@Label(item.Action)</td>
+                        <td>
+                            @foreach (var (field, change) in item.Changes)
+                            {
+                                <div>@FieldName(field): @Show(field, change.Old)</div>
+                            }
+                        </td>
+                        <td>
+                            @foreach (var (field, change) in item.Changes)
+                            {
+                                <div>@FieldName(field): @Show(field, change.New)</div>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+<a class="btn btn-outline-secondary" href="@Url.Content("~" + Model.BackUrl)">@Localizer["Back"]</a>

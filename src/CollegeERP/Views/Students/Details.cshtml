@@ -1,0 +1,217 @@
+@model StudentPage
+@inject IInstitutionSettings Settings
+@{
+    var student = Model.Student;
+    ViewData["Title"] = student.FullName;
+    var words = await Settings.GetWordsAsync();
+    var url = $"~/students/{student.Id}";
+    var isOpen = student.Status != StudentStatus.Cancelled;
+    (string Label, string? Value)[] personal =
+    [
+        (words[Word.Level], student.Level is null ? null : $"{student.Level.Programme!.Name} – {student.Level.Name}"),
+        (Localizer["Academic year"], student.AdmissionYear?.Name),
+        (Localizer["Name in regional language"], student.RegionalName),
+        (Localizer["Husband's name"], student.HusbandName),
+        (Localizer["Date of birth"], student.DateOfBirth?.ToString("dd MMM yyyy")),
+        (Localizer["Gender"], student.Gender is { } gender ? Localizer.NameOf(gender) : null),
+        (Localizer["Mobile number"], student.Mobile),
+        (Localizer["Blood group"], student.BloodGroup),
+        (Localizer["Category"], student.Category),
+        (Localizer["Religion"], student.Religion),
+        (Localizer["Caste"], student.Caste),
+        (Localizer["Social reservation"], string.Join(", ", student.Reservations.Select(r => r.Reservation)))
+    ];
+    string? Extra(StudentCustomValue v) => v.CustomField!.Kind switch
+    {
+        CustomFieldKind.YesNo => v.Value == StudentService.Yes ? Localizer["Yes"] : Localizer["No"],
+        CustomFieldKind.Date => DateOnly.ParseExact(v.Value, "yyyy-MM-dd").ToString("dd MMM yyyy"),
+        _ => v.Value
+    };
+    var current = Model.Documents.Where(d => d.Document.ReplacedUtc is null).ToList();
+    var earlier = Model.Documents.Except(current).ToList();
+}
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+    <div>
+        <h1 class="h3 mb-1">@student.FullName</h1>
+        <partial name="_Status" model="student.Status" />
+        @if (student.CancelReason is not null) {<p class="mt-2 mb-0">@Localizer["Reason for cancelling"]: @student.CancelReason</p>}
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        @if (isOpen) {<a class="btn btn-primary" href="@Url.Content(url + "/edit")">@Localizer["Edit"]</a>}
+        <a class="btn btn-outline-secondary" href="~/students/create?copyFrom=@student.Id">@Localizer["Copy to a new admission"]</a>
+        @if (User.IsInRole(RoleNames.Administrator)) {<a class="btn btn-outline-secondary" href="@Url.Content(url + "/history")">@Localizer["History"]</a>}
+    </div>
+</div>
+<div class="row g-3">
+    <div class="col-lg-7">
+        <section class="card card-body mb-3" aria-labelledby="personal">
+            <h2 class="h5" id="personal">@Localizer["Personal details"]</h2>
+            @if (student.PhotoFileId is not null) {<img class="student-photo mb-3" src="@Url.Content(url + "/photo")" alt="@Localizer["Photo of {0}", student.FullName]" />}
+            <dl class="row mb-0">
+                @foreach (var (label, value) in personal.Where(p => !string.IsNullOrEmpty(p.Value)).Concat(student.CustomValues.OrderBy(v => v.CustomField!.Order).Select(v => (v.CustomField!.Label, Extra(v)))))
+                {
+                    <dt class="col-sm-5">@label</dt><dd class="col-sm-7">@value</dd>
+                }
+                @if (Model.MaskedIdentityNumber is not null)
+                {
+                    <dt class="col-sm-5">@Localizer["Identity number"]</dt>
+                    <dd class="col-sm-7">
+                        @Model.MaskedIdentityNumber
+                        @if (User.IsInRole(RoleNames.Administrator))
+                        {
+                            <form class="d-inline" action="@Url.Content(url + "/identity-number")" method="post">
+                                @Html.AntiForgeryToken()
+                                <button class="btn btn-sm btn-link p-0 ms-2 align-baseline" type="submit">@Localizer["Show the full number"]</button>
+                            </form>
+                        }
+                    </dd>
+                }
+            </dl>
+            @if (student.SignatureFileId is not null) {<div class="mt-2"><img class="student-signature" src="@Url.Content(url + "/signature")" alt="@Localizer["Signature of {0}", student.FullName]" /></div>}
+        </section>
+        @if (student.Addresses.Count > 0)
+        {
+            <section class="card card-body mb-3" aria-labelledby="address">
+                <h2 class="h5" id="address">@Localizer["Address"]</h2>
+                <dl class="mb-0">
+                    @foreach (var a in student.Addresses.OrderBy(a => a.AddressKind))
+                    {
+                        <dt>@Localizer.NameOf(a.AddressKind)</dt>
+                        <dd>@string.Join(", ", new[] { a.AddressLines, a.VillageOrCity, a.Taluka, a.District, a.State, a.PinCode }.Where(p => p is not null))</dd>
+                    }
+                </dl>
+            </section>
+        }
+        @if (student.Guardians.Count > 0)
+        {
+            <section class="card card-body mb-3" aria-labelledby="guardians">
+                <h2 class="h5" id="guardians">@words[Word.Guardian]</h2>
+                <ul class="list-unstyled mb-0">
+                    @foreach (var g in student.Guardians.OrderByDescending(g => g.IsMainContact).ThenBy(g => g.Name))
+                    {
+                        <li class="mb-2">
+                            <strong>@g.Name</strong>@(g.Relation is null ? "" : $" ({g.Relation})") @if (g.IsMainContact) {<span class="badge bg-primary">@Localizer["Main contact"]</span>}
+                            <div>@string.Join(", ", new[] { g.Mobile, g.Occupation, g.AnnualIncome is { } income ? Localizer["Annual income"] + ": " + income.ToString("C0") : null }.Where(p => p is not null))</div>
+                        </li>
+                    }
+                </ul>
+            </section>
+        }
+        @if (student.PastEducation.Count > 0)
+        {
+            <section class="card card-body mb-3" aria-labelledby="education">
+                <h2 class="h5" id="education">@Localizer["Past education"]</h2>
+                <div class="table-responsive">
+                    <table class="table mb-0">
+                        <thead><tr><th>@Localizer["Exam"]</th><th>@Localizer["Board or university"]</th><th>@Localizer["Year of passing"]</th><th>@Localizer["Marks"]</th><th>@Localizer["Percentage"]</th><th>@Localizer["Grade"]</th></tr></thead>
+                        <tbody>
+                            @foreach (var e in student.PastEducation.OrderBy(e => e.PassingYear).ThenBy(e => e.Exam))
+                            {
+                                <tr>
+                                    <td>@e.Exam</td>
+                                    <td>@e.BoardOrUniversity@if (e.PreviousInstitution is not null) {<div class="small text-muted">@e.PreviousInstitution</div>}</td>
+                                    <td>@(e.PassingMonth is null ? "" : e.PassingMonth + "/")@e.PassingYear</td>
+                                    <td>@e.Marks?.ToString("0.##")@(e.MaximumMarks is null ? "" : " / " + e.MaximumMarks.Value.ToString("0.##"))</td>
+                                    <td>@(e.Percentage is null ? "" : e.Percentage.Value.ToString("0.##") + "%")</td>
+                                    <td>@e.Grade</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        }
+    </div>
+    <div class="col-lg-5">
+        <section class="card card-body mb-3" id="documents" aria-labelledby="documents-title">
+            <h2 class="h5" id="documents-title">@Localizer["Documents"]</h2>
+            @if (Model.Checklist.Count > 0)
+            {
+                <h3 class="h6">@Localizer["Required documents"]</h3>
+                <ul class="list-unstyled">
+                    @foreach (var item in Model.Checklist)
+                    {
+                        <li>@item.DocumentType: <span class="badge @(item.IsVerified ? "bg-success" : item.IsUploaded ? "bg-info text-dark" : "bg-danger")">@(item.IsVerified ? Localizer["Verified"] : item.IsUploaded ? Localizer["Not verified yet"] : Localizer["Missing"])</span></li>
+                    }
+                </ul>
+            }
+            @foreach (var (document, uploadedBy, verifiedBy) in current)
+            {
+                <div class="border-top py-2">
+                    <a href="@Url.Content($"{url}/documents/{document.Id}")" target="_blank" rel="noopener">@document.DocumentType</a>
+                    <div class="small text-muted">@document.File!.FileName, @AuditService.ToIndia(document.File.CreatedUtc).ToString("dd MMM yyyy"), @uploadedBy</div>
+                    @if (document.VerifiedUtc is { } verified)
+                    {
+                        <div class="small text-success">@Localizer["Verified by {0} on {1}", verifiedBy ?? "–", AuditService.ToIndia(verified).ToString("dd MMM yyyy")]</div>
+                    }
+                    @if (isOpen)
+                    {
+                        <div class="d-flex flex-wrap gap-2 mt-1">
+                            @if (document.VerifiedUtc is null)
+                            {
+                                <form action="@Url.Content($"{url}/documents/{document.Id}/verify")" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <button class="btn btn-sm btn-outline-success" type="submit" aria-label="@Localizer["Mark {0} as verified", document.DocumentType]">@Localizer["Mark as verified"]</button>
+                                </form>
+                            }
+                            <details>
+                                <summary class="btn btn-sm btn-outline-secondary">@Localizer["Replace"]</summary>
+                                <form action="@Url.Content($"{url}/documents/{document.Id}/replace")" method="post" enctype="multipart/form-data" class="mt-2">
+                                    @Html.AntiForgeryToken()
+                                    <label class="form-label" for="replace-@document.Id">@Localizer["New file for {0}", document.DocumentType]</label>
+                                    <input class="form-control form-control-sm mb-2" type="file" id="replace-@document.Id" name="file" accept=".pdf,.jpg,.jpeg,.png" required />
+                                    <button class="btn btn-sm btn-primary" type="submit">@Localizer["Replace"]</button>
+                                </form>
+                            </details>
+                        </div>
+                    }
+                </div>
+            }
+            @if (earlier.Count > 0)
+            {
+                <details class="border-top py-2">
+                    <summary>@Localizer["Earlier versions"]</summary>
+                    <ul class="mb-0">
+                        @foreach (var (document, uploadedBy, _) in earlier)
+                        {
+                            <li><a href="@Url.Content($"{url}/documents/{document.Id}")" target="_blank" rel="noopener">@document.DocumentType</a> <span class="small text-muted">@document.File!.FileName, @AuditService.ToIndia(document.File.CreatedUtc).ToString("dd MMM yyyy"), @uploadedBy</span></li>
+                        }
+                    </ul>
+                </details>
+            }
+            @if (isOpen)
+            {
+                <form action="@Url.Content(url + "/documents")" method="post" enctype="multipart/form-data" class="border-top pt-3">
+                    @Html.AntiForgeryToken()
+                    <label class="form-label" for="document-type">@Localizer["Document type"]</label>
+                    <select class="form-select mb-2" id="document-type" name="documentType" required>
+                        <option value="">@Localizer["Choose"]</option>
+                        @foreach (var type in Model.DocumentTypes)
+                        {
+                            <option value="@type">@type</option>
+                        }
+                    </select>
+                    @if (Model.DocumentTypes.Count == 0) {<div class="form-text mb-2">@Localizer["This list is empty. An administrator can fill it under Setup."]</div>}
+                    <label class="form-label" for="document-file">@Localizer["File"]</label>
+                    <input class="form-control" type="file" id="document-file" name="file" accept=".pdf,.jpg,.jpeg,.png" required aria-describedby="file-help" />
+                    <div id="file-help" class="form-text mb-2">@Localizer["PDF, JPG or PNG, at most {0} MB.", FileStorage.MaxMegabytes]</div>
+                    <button class="btn btn-primary" type="submit">@Localizer["Upload"]</button>
+                </form>
+            }
+        </section>
+        @if (isOpen)
+        {
+            <details class="card card-body">
+                <summary>@Localizer["Cancel this admission"]</summary>
+                <form action="@Url.Content(url + "/cancel")" method="post" class="mt-3">
+                    @Html.AntiForgeryToken()
+                    <p>@Localizer["The record stays and can still be found, but it can no longer be changed."]</p>
+                    <label class="form-label" for="reason">@Localizer["Reason for cancelling"]</label>
+                    <input class="form-control mb-2" id="reason" name="Reason" maxlength="500" required autocomplete="off" />
+                    <button class="btn btn-danger" type="submit">@Localizer["Cancel this admission"]</button>
+                </form>
+            </details>
+        }
+    </div>
+</div>
+<a class="btn btn-link" href="~/students">@Localizer["Back"]</a>

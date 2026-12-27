@@ -9,4 +9,13 @@ public static class ValidationMessages
     public const string Email = "The {0} field is not a valid email address.";
     public const string Phone = "The {0} field is not a valid phone number.";
     public const string Url = "The {0} field must be a full web address that starts with http:// or https://.";
+    public const string Range = "{0} must be between {1} and {2}.";
+    public const string Unreadable = "The value is not valid for {0}.";
+    public const string ChooseFromList = "Choose a value for {0} from the list.";
+
+    // For services. {0} is the name of the record.
+    public const string AlreadyExists = "{0} already exists.";
+    public const string InUse = "{0} is in use, so it cannot be deleted. Make it inactive instead.";
+    public const string ChooseModules = "Choose modules from the list.";
+    public const string YearClosed = "The academic year {0} is closed. Reopen it before making changes.";
 }

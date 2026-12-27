@@ -22,10 +22,10 @@
 - [x] 3.1 Check the role on the server, and verify by test that a direct address is refused for each role
 - [x] 3.2 Build add, edit, deactivate and reactivate users, and verify the last-administrator rule by test
 - [x] 3.3 Build own-profile editing, and verify that role changes in the request are refused
-- [ ] 3.4 Add the module list and tables, and the module switches on the platform admin's institution page, and verify by test that a new institution has every module off, that a module that is not built cannot be switched on, and that switching off and on keeps the settings
-- [ ] 3.5 Add module ticks to the user form, limited to the institution's modules, and verify by test that a tampered request cannot tick another module
-- [ ] 3.6 Build the server-side module check, and verify by test a staff user with and without the tick, an administrator without a tick, and a module that is off for the institution
-- [ ] 3.7 Build the menu from role and modules, and verify that each user sees only what they can open
+- [x] 3.4 Add the module list and tables, and the module switches on the platform admin's institution page, and verify by test that a new institution has every module off, that a module that is not built cannot be switched on, and that switching off and on keeps the settings
+- [x] 3.5 Add module ticks to the user form, limited to the institution's modules, and verify by test that a tampered request cannot tick another module
+- [x] 3.6 Build the server-side module check, and verify by test a staff user with and without the tick, an administrator without a tick, and a module that is off for the institution
+- [x] 3.7 Build the menu from role and modules, and verify that each user sees only what they can open
 
 ## 4. Staff
 

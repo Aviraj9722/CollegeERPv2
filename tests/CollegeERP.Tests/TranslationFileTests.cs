@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
+using CollegeERP.Data;
 using CollegeERP.Models;
 using CollegeERP.Services;
 
@@ -20,6 +21,10 @@ public sealed partial class TranslationFileTests
             .Where(f => !Path.GetRelativePath(Project, f).StartsWith("obj") && !Path.GetRelativePath(Project, f).StartsWith("bin"))
             .SelectMany(f => TextInCode().Matches(File.ReadAllText(f)).Select(m => m.Groups[1].Value))
             .Concat(RoleNames.Institution)
+            .Concat(AuditTrail.Labels.Values)
+            .Concat(AuditTrail.Parts.Values)
+            .Concat(UsualWords.For.Values.SelectMany(words => words.Values))
+            .Concat(typeof(ValidationMessages).GetFields().Select(f => (string)f.GetValue(null)!))
             .Concat(ModelTexts())
             .ToHashSet();
         var listed = Read("").Keys.ToHashSet();
@@ -60,7 +65,7 @@ public sealed partial class TranslationFileTests
 
     private static IEnumerable<string> ModelTexts() =>
         InputProperties().SelectMany(p => Rules(p).Select(r => r.ErrorMessage).Append(p.GetCustomAttribute<DisplayAttribute>()?.Name))
-            .Concat(typeof(InstitutionType).GetFields(BindingFlags.Public | BindingFlags.Static)
+            .Concat(typeof(InstitutionType).Assembly.GetTypes().Where(t => t.IsEnum && t.Namespace == "CollegeERP.Models").SelectMany(t => t.GetFields(BindingFlags.Public | BindingFlags.Static))
                 .Select(f => f.GetCustomAttribute<DisplayAttribute>()?.Name ?? f.Name))
             .OfType<string>();
 

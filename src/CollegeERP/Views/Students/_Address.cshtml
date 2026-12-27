@@ -1,0 +1,9 @@
+@model AddressInput
+<div class="row">
+    <div class="col-md-8">@Html.EditorFor(m => m.AddressLines, "Field")</div>
+    <div class="col-md-4">@Html.EditorFor(m => m.VillageOrCity, "Field")</div>
+    <div class="col-6 col-md-3">@Html.EditorFor(m => m.Taluka, "Field")</div>
+    <div class="col-6 col-md-3">@Html.EditorFor(m => m.District, "Field")</div>
+    <div class="col-6 col-md-3">@Html.EditorFor(m => m.State, "Field")</div>
+    <div class="col-6 col-md-3">@Html.EditorFor(m => m.PinCode, "Field")</div>
+</div>

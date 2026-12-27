@@ -1,0 +1,13 @@
+@model ProgrammeInput
+@{ var patterns = (IReadOnlyList<TermPattern>)ViewData["patterns"]!; }
+@Html.EditorFor(m => m.Name, "Field")
+@Html.EditorFor(m => m.Code, "Field")
+<div class="mb-3">
+    <label asp-for="TermPatternId" class="form-label"></label>
+    <select asp-for="TermPatternId" class="form-select">
+        @foreach (var pattern in patterns)
+        {
+            <option value="@pattern.Id">@pattern.Name</option>
+        }
+    </select>
+</div>

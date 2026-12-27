@@ -1,0 +1,11 @@
+# Used by .github/workflows/secret-scan.yml.
+[extend]
+useDefault = true
+
+# The default rules miss passwords in SQL Server connection strings.
+[[rules]]
+id = "connection-string-password"
+description = "Password in a connection string"
+regex = '''(?i)(?:server|data source|user id|uid)\s*=[^"'\n]*;\s*(?:password|pwd)\s*=\s*([^;"'\s]+)'''
+secretGroup = 1
+keywords = ["password", "pwd"]

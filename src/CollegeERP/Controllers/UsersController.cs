@@ -8,27 +8,28 @@ namespace CollegeERP.Controllers;
 
 [Authorize(Roles = RoleNames.Administrator)]
 [Route("/institution/users")]
-public sealed class UsersController(IUserService users, IStringLocalizer<SharedResource> localizer) : Controller
+public sealed class UsersController(
+    IUserService users, IModuleService modules, ICurrentInstitution current, IAuditService audit, IStringLocalizer<SharedResource> localizer) : Controller
 {
     [HttpGet("")]
     public async Task<IActionResult> Index() => View(await users.GetAllAsync());
 
     [HttpGet("create")]
-    public IActionResult Create() => View(new UserCreateInput());
+    public async Task<IActionResult> Create() => View(await WithModulesAsync(new UserCreateInput()));
 
     [HttpPost("create"), ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(UserCreateInput input)
     {
         if (!ModelState.IsValid)
         {
-            return View(input);
+            return View(await WithModulesAsync(input));
         }
 
         var result = await users.CreateAsync(input);
         if (!result.Succeeded)
         {
             ModelState.AddModelError(nameof(input.LoginName), localizer[result.Error!, result.ErrorValues]);
-            return View(input);
+            return View(await WithModulesAsync(input));
         }
 
         return CredentialsController.Show(this, result.Value!);
@@ -36,7 +37,9 @@ public sealed class UsersController(IUserService users, IStringLocalizer<SharedR
 
     [HttpGet("{id}")]
     public async Task<IActionResult> Edit(string id) =>
-        await users.GetForEditAsync(id) is { } page ? View(page) : NotFound();
+        await users.GetForEditAsync(id) is { } page
+            ? View(page with { Input = await WithModulesAsync(page.Input) })
+            : NotFound();
 
     [HttpPost("{id}"), ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(string id, [Bind(Prefix = "Input")] UserEditInput input)
@@ -60,8 +63,14 @@ public sealed class UsersController(IUserService users, IStringLocalizer<SharedR
                 : localizer[result.Error!, result.ErrorValues]);
         }
 
-        return View(page with { Input = input });
+        return View(page with { Input = await WithModulesAsync(input) });
     }
+
+    [HttpGet("{id}/history")]
+    public async Task<IActionResult> History(string id) =>
+        await users.GetForEditAsync(id) is { } page
+            ? View("History", new HistoryPage(page.User.FullName, $"/institution/users/{id}", await audit.GetHistoryAsync<AppUser>(id)))
+            : NotFound();
 
     [HttpPost("{id}/status"), ValidateAntiForgeryToken]
     public async Task<IActionResult> SetStatus(string id, bool active)
@@ -90,5 +99,11 @@ public sealed class UsersController(IUserService users, IStringLocalizer<SharedR
     {
         var result = await users.ResetPasswordAsync(id);
         return result.Succeeded ? CredentialsController.Show(this, result.Value!) : NotFound();
+    }
+
+    private async Task<T> WithModulesAsync<T>(T input) where T : UserEditInput
+    {
+        input.AvailableModules = await modules.GetEnabledAsync(current.Id);
+        return input;
     }
 }

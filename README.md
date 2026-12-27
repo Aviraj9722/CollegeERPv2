@@ -2,7 +2,7 @@
 
 An office system for schools and colleges. Many institutions share one application, and each sees only its own data.
 
-This is the starting point: sign-in, institutions and user management. It uses .NET 8, ASP.NET Core MVC, Entity Framework Core and SQL Server.
+Built so far: sign-in, institutions, user management, academic setup and student admission. It uses .NET 8, ASP.NET Core MVC, Entity Framework Core and SQL Server.
 
 ## Run it on your computer
 
@@ -21,7 +21,23 @@ You need the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) and 
    dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=localhost;Database=CollegeERPv2;Trusted_Connection=True;TrustServerCertificate=True" --project src/CollegeERP
    ```
 
-3. Create the tables and the first platform admin. The command asks for a name, an email and a password:
+3. Create the key that encrypts Aadhaar and other identity numbers. Run this in PowerShell, once per database:
+
+   ```
+   $key = New-Object byte[] 32
+   [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($key)
+   dotnet user-secrets set "IdentityNumbers:Key" ([Convert]::ToBase64String($key)) --project src/CollegeERP
+   ```
+
+   Keep a copy in a safe place, apart from the database backups. Without this key, saved identity numbers cannot be read again.
+
+4. Choose a folder for photos and documents. It must be a full path outside this project's `wwwroot`, and it needs a backup together with the database:
+
+   ```
+   dotnet user-secrets set "FileStorage:Folder" "C:\CollegeERPFiles" --project src/CollegeERP
+   ```
+
+5. Create the tables and the first platform admin. The command asks for a name, an email and a password:
 
    ```
    dotnet run --project src/CollegeERP -- setup
@@ -29,7 +45,7 @@ You need the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) and 
 
    It shows the database it will use, and stops without changes if that database holds another application's tables.
 
-4. Start the application, then open http://localhost:5291/admin/login:
+6. Start the application, then open http://localhost:5291/admin/login:
 
    ```
    dotnet run --project src/CollegeERP
@@ -40,12 +56,14 @@ You need the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) and 
 1. Sign in as platform admin and add an institution with its first administrator. Copy the temporary password, which is shown once.
 2. Sign out, open `/login`, and sign in with the institution code, login name and temporary password.
 3. Choose a new password, then add users under **Users**.
+4. To admit students, switch on **Students** on the institution's page as platform admin. Then follow the [admission guide](docs/admission-guide.md).
 
 | Who | Can do |
 | --- | --- |
-| Platform admin | Add, edit, suspend and activate institutions; reset an administrator's password |
-| Administrator | Edit the institution profile; add, edit, deactivate and reactivate users; reset passwords |
-| Accountant, Staff | Edit their own profile and password. Their modules come later |
+| Platform admin | Add, edit, suspend and activate institutions; switch their modules on and off; reset an administrator's password |
+| Administrator | Edit the institution profile; add, edit, deactivate and reactivate users; reset passwords; set up years, programmes, lists and the admission form; open every module of the institution |
+| Staff | Edit their own profile and password; open the modules that are ticked for them |
+| Accountant | Edit their own profile and password; see the student list without caste, religion or income |
 
 Users are deactivated, not deleted, so later records can still show who made them.
 
@@ -74,8 +92,15 @@ After changing a class in `Models`, create a migration and apply it:
 ```
 dotnet tool restore
 dotnet ef migrations add DescribeTheChange --project src/CollegeERP -o Data/Migrations
+powershell -ExecutionPolicy Bypass -File scripts/check-migrations.ps1
 dotnet run --project src/CollegeERP -- setup
 ```
+
+The script applies and undoes all migrations on a new test database and then removes it. It never touches `CollegeERPv2`.
+
+## Secret scan
+
+GitHub looks for passwords and keys in every push and pull request, and marks it as failed when it finds one. The rules are in `.gitleaks.toml`.
 
 ## Rules for new code
 
@@ -86,4 +111,4 @@ dotnet run --project src/CollegeERP -- setup
 
 ## Not built yet
 
-Module switches per institution and user, logo and other file uploads, staff profiles and documents, and the audit trail.
+Enrolment numbers and placing students in sections, subjects, copying a setup to a new year, holidays, starting setups, institution logos, and staff profiles and documents. Attendance, fees and the other modules are planned in `openspec/changes/`.

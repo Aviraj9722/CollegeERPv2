@@ -1,0 +1,21 @@
+@model string
+@* A choice from a list of the institution. View data: choices, and optionally required. A saved value that is no longer offered stays. *@
+@{
+    var choices = ((IEnumerable<string>)ViewData["choices"]!).ToList();
+    var offered = string.IsNullOrEmpty(Model) || choices.Contains(Model) ? choices : choices.Append(Model).ToList();
+}
+<div class="mb-3">
+    <label asp-for="@Model" class="form-label">@ViewData.ModelMetadata.GetDisplayName()@if (ViewData["required"] is true) {<span class="text-danger" aria-hidden="true"> *</span><span class="visually-hidden"> (@Localizer["Required"])</span>}</label>
+    <select asp-for="@Model" class="form-select">
+        <option value="">@Localizer["Choose"]</option>
+        @foreach (var choice in offered)
+        {
+            <option value="@choice">@choice</option>
+        }
+    </select>
+    @if (choices.Count == 0)
+    {
+        <div class="form-text">@Localizer["This list is empty. An administrator can fill it under Setup."]</div>
+    }
+    <span asp-validation-for="@Model"></span>
+</div>

@@ -1,0 +1,58 @@
+@model SectionsPage
+@inject IInstitutionSettings Settings
+@inject IAcademicYearService Years
+@{
+    var words = await Settings.GetWordsAsync();
+    ViewData["Title"] = words[Word.Section];
+    var levels = new ViewDataDictionary<Guid?>(ViewData, Model.New.LevelId) { ["programmes"] = Model.Programmes };
+}
+<div class="form-page">
+    <h1 class="h3 mb-3">@words[Word.Section]</h1>
+    <partial name="_YearSwitcher" model="await Years.GetSwitcherAsync()" />
+    @if (Model.Year is null)
+    {
+        <div class="alert alert-info">@Localizer["First add an academic year."] <a href="~/setup/years">@Localizer["Academic years"]</a></div>
+    }
+    else
+    {
+        @if (Model.Sections.Count > 0)
+        {
+            <ul class="list-group mb-3">
+                @foreach (var item in Model.Sections)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+                        <span>@item.Level!.Programme!.Name – @item.Level!.Name – <strong>@item.Name</strong>@if (item.Capacity is not null) {<span class="text-muted"> (@Localizer["Capacity"]: @item.Capacity)</span>}</span>
+                        @if (!Model.Year.IsClosed)
+                        {
+                            <form action="~/setup/sections/@item.Id/delete" method="post">
+                                @Html.AntiForgeryToken()
+                                <button class="btn btn-sm btn-outline-danger" type="submit" aria-label="@Localizer["Delete {0}", item.Level!.Name + " " + item.Name]">@Localizer["Delete"]</button>
+                            </form>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+        @if (Model.Year.IsClosed)
+        {
+            <p>@Localizer["This year is closed, so its records cannot be changed."]</p>
+        }
+        else
+        {
+            <form action="~/setup/years/@Model.Year.Id/sections" method="post" class="card card-body mb-3">
+                @Html.AntiForgeryToken()
+                <div class="mb-3">
+                    <label asp-for="New.LevelId" class="form-label">@words[Word.Level]</label>
+                    <select id="New_LevelId" name="New.LevelId" class="form-select" required>
+                        <option value="">@Localizer["Choose"]</option>
+                        <partial name="_LevelSelect" view-data="levels" model="Model.New.LevelId" />
+                    </select>
+                </div>
+                @Html.EditorFor(m => m.New.Name, "Field")
+                @Html.EditorFor(m => m.New.Capacity, "Field")
+                <div><button class="btn btn-primary" type="submit">@Localizer["Add"]</button></div>
+            </form>
+        }
+    }
+    <a class="btn btn-link" href="~/setup">@Localizer["Back"]</a>
+</div>

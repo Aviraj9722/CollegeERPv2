@@ -9,7 +9,8 @@ namespace CollegeERP.Controllers;
 [Authorize(Roles = RoleNames.Administrator)]
 [Route("/institution/profile")]
 public sealed class InstitutionProfileController(
-    IInstitutionService institutions, ICurrentInstitution current, IStringLocalizer<SharedResource> localizer) : Controller
+    IInstitutionService institutions, ICurrentInstitution current, IAuditService audit,
+    IStringLocalizer<SharedResource> localizer) : Controller
 {
     [HttpGet("")]
     public async Task<IActionResult> Index()
@@ -24,6 +25,14 @@ public sealed class InstitutionProfileController(
             Website = institution.Website,
             Affiliation = institution.Affiliation
         });
+    }
+
+    [HttpGet("history")]
+    public async Task<IActionResult> History()
+    {
+        var institution = (await institutions.GetAsync(current.Id))!;
+        return View("History", new HistoryPage(
+            institution.Name, "/institution/profile", await audit.GetHistoryAsync<Institution>(institution.Id.ToString())));
     }
 
     [HttpPost(""), ValidateAntiForgeryToken]

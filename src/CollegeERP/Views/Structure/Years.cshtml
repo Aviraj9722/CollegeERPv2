@@ -1,0 +1,31 @@
+@model YearsPage
+@{ ViewData["Title"] = Localizer["Academic years"].Value; }
+<div class="form-page">
+    <h1 class="h3 mb-3">@Localizer["Academic years"]</h1>
+    @if (Model.Years.Count > 0)
+    {
+        <div class="list-group mb-4">
+            @foreach (var year in Model.Years)
+            {
+                <a class="list-group-item list-group-item-action d-flex flex-wrap justify-content-between gap-2" href="~/setup/years/@year.Id">
+                    <span><strong>@year.Name</strong> <span class="text-muted">@year.StartDate.ToString("dd MMM yyyy") – @year.EndDate.ToString("dd MMM yyyy")</span></span>
+                    <span>
+                        @if (year.IsCurrent) {<span class="badge bg-success">@Localizer["Current year"]</span>}
+                        @if (year.IsClosed) {<span class="badge bg-secondary">@Localizer["Closed"]</span>}
+                    </span>
+                </a>
+            }
+        </div>
+    }
+    <h2 class="h5">@Localizer["Add academic year"]</h2>
+    <form action="~/setup/years" method="post" class="card card-body">
+        @Html.AntiForgeryToken()
+        @Html.EditorFor(m => m.New.Name, "Field", new { help = Localizer["For example 2026-27"].Value })
+        @Html.EditorFor(m => m.New.StartDate, "Field")
+        @Html.EditorFor(m => m.New.EndDate, "Field")
+        <div>
+            <button class="btn btn-primary" type="submit">@Localizer["Add"]</button>
+            <a class="btn btn-link" href="~/setup">@Localizer["Back"]</a>
+        </div>
+    </form>
+</div>

@@ -1,8 +1,15 @@
+@inject IModuleService Modules
+@inject ICurrentInstitution Institution
 @{
     var signedIn = User.Identity?.IsAuthenticated == true;
     var mustChange = User.HasClaim(AppClaims.MustChangePassword, "true");
     var path = Context.Request.Path;
     var showLanguage = ViewData["HideLanguage"] is null;
+    // An error page must not depend on the database, which may be the cause of the error.
+    var hasFailed = Context.Features.Get<Microsoft.AspNetCore.Diagnostics.IExceptionHandlerFeature>() is not null;
+    var showStudents = signedIn && !mustChange && !hasFailed && Institution.IdOrNull is { } institutionId &&
+        ((await Modules.GetOpenAsync()).Contains(Module.Students) ||
+         (User.IsInRole(RoleNames.Accountant) && (await Modules.GetEnabledAsync(institutionId)).Contains(Module.Students)));
     string Active(string prefix) => path.StartsWithSegments(prefix) ? "active" : "";
 }
 <!DOCTYPE html>
@@ -30,8 +37,13 @@
                         {
                             <li class="nav-item"><a class="nav-link @Active("/admin/institutions")" href="~/admin/institutions">@Localizer["Institutions"]</a></li>
                         }
+                        @if (showStudents)
+                        {
+                            <li class="nav-item"><a class="nav-link @Active("/students")" href="~/students">@Localizer["Students"]</a></li>
+                        }
                         @if (!mustChange && User.IsInRole(RoleNames.Administrator))
                         {
+                            <li class="nav-item"><a class="nav-link @Active("/setup")" href="~/setup">@Localizer["Setup"]</a></li>
                             <li class="nav-item"><a class="nav-link @Active("/institution/users")" href="~/institution/users">@Localizer["Users"]</a></li>
                             <li class="nav-item"><a class="nav-link @Active("/institution/profile")" href="~/institution/profile">@Localizer["Institution profile"]</a></li>
                         }

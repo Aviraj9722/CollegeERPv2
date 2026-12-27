@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.Extensions.Localization;
 
 namespace CollegeERP.Models;
@@ -21,6 +22,12 @@ public class UserEditInput : IValidatableObject
     public string? PhoneNumber { get; set; }
 
     public List<string> Roles { get; set; } = [];
+
+    // What a staff user may open. Administrators open everything the institution has.
+    public List<Module> Modules { get; set; } = [];
+
+    // The modules that can be ticked. Set by the controller, never by the browser.
+    [BindNever] public IReadOnlyList<Module> AvailableModules { get; set; } = [];
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
