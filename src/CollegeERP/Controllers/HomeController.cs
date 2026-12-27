@@ -4,10 +4,12 @@ using CollegeERP.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace CollegeERP.Controllers;
 
-public sealed class HomeController(ILogger<HomeController> logger) : Controller
+public sealed class HomeController(
+    ILogger<HomeController> logger, IStringLocalizer<SharedResource> localizer) : Controller
 {
     [HttpGet("/")]
     public async Task<IActionResult> Index(
@@ -20,7 +22,7 @@ public sealed class HomeController(ILogger<HomeController> logger) : Controller
     public IActionResult AccessDenied()
     {
         Response.StatusCode = StatusCodes.Status403Forbidden;
-        return View("Message", "You do not have access to this page.");
+        return View("Message", localizer["You do not have access to this page."].Value);
     }
 
     [Route("/error/{status:int?}"), AllowAnonymous, IgnoreAntiforgeryToken]
@@ -29,16 +31,16 @@ public sealed class HomeController(ILogger<HomeController> logger) : Controller
     {
         if (status == StatusCodes.Status404NotFound)
         {
-            return View("Message", "This page or record was not found.");
+            return View("Message", localizer["This page or record was not found."].Value);
         }
 
         if (status is not null)
         {
-            return View("Message", "The request could not be completed. Go back, reload the page and try again.");
+            return View("Message", localizer["The request could not be completed. Go back, reload the page and try again."].Value);
         }
 
         var reference = Activity.Current?.TraceId.ToString() ?? HttpContext.TraceIdentifier;
         logger.LogError(HttpContext.Features.Get<IExceptionHandlerFeature>()?.Error, "Error reference {Reference}", reference);
-        return View("Message", $"Something went wrong on our side. Reference: {reference}");
+        return View("Message", localizer["Something went wrong on our side. Reference: {0}", reference].Value);
     }
 }

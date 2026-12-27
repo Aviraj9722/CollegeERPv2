@@ -2,12 +2,14 @@ using CollegeERP.Models;
 using CollegeERP.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace CollegeERP.Controllers;
 
 [Authorize(Roles = RoleNames.PlatformAdmin)]
 [Route("/admin/institutions")]
-public sealed class InstitutionsController(IInstitutionService institutions) : Controller
+public sealed class InstitutionsController(
+    IInstitutionService institutions, IStringLocalizer<SharedResource> localizer) : Controller
 {
     [HttpGet("")]
     public async Task<IActionResult> Index() => View(await institutions.GetAllAsync());
@@ -26,7 +28,7 @@ public sealed class InstitutionsController(IInstitutionService institutions) : C
         var result = await institutions.CreateAsync(input);
         if (!result.Succeeded)
         {
-            ModelState.AddModelError(nameof(input.Code), result.Error!);
+            ModelState.AddModelError(nameof(input.Code), localizer[result.Error!, result.ErrorValues]);
             return View(input);
         }
 
@@ -66,7 +68,7 @@ public sealed class InstitutionsController(IInstitutionService institutions) : C
             return NotFound();
         }
 
-        TempData["Status"] = $"{result.Value!.Name} was saved.";
+        TempData["Status"] = localizer["{0} was saved.", result.Value!.Name].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -79,7 +81,8 @@ public sealed class InstitutionsController(IInstitutionService institutions) : C
             return NotFound();
         }
 
-        TempData["Status"] = $"{result.Value!.Name} was {(active ? "activated" : "suspended")}.";
+        var name = result.Value!.Name;
+        TempData["Status"] = (active ? localizer["{0} was activated.", name] : localizer["{0} was suspended.", name]).Value;
         return RedirectToAction(nameof(Index));
     }
 

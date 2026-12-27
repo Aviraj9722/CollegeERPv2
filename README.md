@@ -49,6 +49,16 @@ You need the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) and 
 
 Users are deactivated, not deleted, so later records can still show who made them.
 
+## Languages
+
+The pages are in English, Hindi and Marathi. People choose a language at the top of the page, and the browser remembers it. What people type is never translated.
+
+To correct a translation, edit the `<value>` in `SharedResource.hi.resx` (Hindi) or `SharedResource.mr.resx` (Marathi) in `src/CollegeERP/Resources`. Leave the `name` and any `{0}` as they are, then check the files:
+
+```
+dotnet test --filter "FullyQualifiedName~TranslationFileTests"
+```
+
 ## Tests
 
 ```
@@ -71,6 +81,7 @@ dotnet run --project src/CollegeERP -- setup
 
 - Take the institution from `ICurrentInstitution`, never from a form or an address.
 - Answer "not found" for another institution's record.
+- Give every text on a page a Hindi and a Marathi translation.
 - Keep passwords and connection strings out of this repository.
 
 ## Not built yet

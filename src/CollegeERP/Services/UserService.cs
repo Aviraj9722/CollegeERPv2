@@ -19,9 +19,6 @@ public interface IUserService
 
 public sealed class UserService(AppDbContext db, UserManager<AppUser> userManager, ICurrentInstitution current) : IUserService
 {
-    private const string LastAdministrator =
-        "This is the only active administrator. Make another user an administrator first.";
-
     public Task<IReadOnlyList<UserListItem>> GetAllAsync() => db.GetUserListAsync(current.Id);
 
     public async Task<UserEditPage?> GetForEditAsync(string id)
@@ -56,7 +53,7 @@ public sealed class UserService(AppDbContext db, UserManager<AppUser> userManage
         };
         if (await userManager.FindByNameAsync(user.UserName) is not null)
         {
-            return ServiceResult<IssuedCredentials>.Fail($"The login name {user.LoginName} is already in use.");
+            return ServiceResult<IssuedCredentials>.Fail("The login name {0} is already in use.", user.LoginName);
         }
 
         await using var transaction = await db.Database.BeginTransactionAsync();
@@ -81,7 +78,7 @@ public sealed class UserService(AppDbContext db, UserManager<AppUser> userManage
 
         if (!input.Roles.Contains(RoleNames.Administrator) && await IsLastActiveAdministratorAsync(user))
         {
-            return ServiceResult<AppUser>.Fail(LastAdministrator);
+            return LastAdministrator();
         }
 
         user.FullName = input.FullName.Trim();
@@ -107,7 +104,7 @@ public sealed class UserService(AppDbContext db, UserManager<AppUser> userManage
 
         if (!isActive && await IsLastActiveAdministratorAsync(user))
         {
-            return ServiceResult<AppUser>.Fail(LastAdministrator);
+            return LastAdministrator();
         }
 
         user.IsActive = isActive;
@@ -128,6 +125,9 @@ public sealed class UserService(AppDbContext db, UserManager<AppUser> userManage
         return ServiceResult<IssuedCredentials>.Ok(new IssuedCredentials(
             user.FullName, user.Institution!.Code, user.LoginName!, password, "/institution/users"));
     }
+
+    private static ServiceResult<AppUser> LastAdministrator() => ServiceResult<AppUser>.Fail(
+        "This is the only active administrator. Make another user an administrator first.");
 
     private Task<AppUser?> FindAsync(string id)
     {

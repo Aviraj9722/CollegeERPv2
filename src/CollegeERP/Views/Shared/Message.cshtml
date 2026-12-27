@@ -1,4 +1,4 @@
 @model string
-@{ ViewData["Title"] = "Message"; }
+@{ ViewData["Title"] = Localizer["Message"].Value; ViewData["HideLanguage"] = true; }
 <h1 class="h3">@Model</h1>
-<a href="~/">Go to the home page</a>
+<a href="~/">@Localizer["Go to the home page"]</a>

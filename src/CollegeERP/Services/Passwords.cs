@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using CollegeERP.Models;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Localization;
 
 namespace CollegeERP.Services;
 
@@ -32,7 +33,7 @@ public static class Passwords
     }
 }
 
-public sealed class NotLoginNameValidator : IPasswordValidator<AppUser>
+public sealed class NotLoginNameValidator(IStringLocalizer<SharedResource> localizer) : IPasswordValidator<AppUser>
 {
     public Task<IdentityResult> ValidateAsync(UserManager<AppUser> manager, AppUser user, string? password)
     {
@@ -41,7 +42,7 @@ public sealed class NotLoginNameValidator : IPasswordValidator<AppUser>
             ? IdentityResult.Failed(new IdentityError
             {
                 Code = "PasswordIsLoginName",
-                Description = "The password cannot be the same as the login name."
+                Description = localizer["The password cannot be the same as the login name."]
             })
             : IdentityResult.Success);
     }

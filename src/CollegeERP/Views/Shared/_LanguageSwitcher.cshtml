@@ -1,0 +1,11 @@
+<form class="d-flex gap-1 my-2 my-md-0" asp-controller="Language" asp-action="Change" method="post">
+    <input type="hidden" name="returnUrl" value="@(Context.Request.PathBase + Context.Request.Path + Context.Request.QueryString)" />
+    <label for="language" class="visually-hidden">@Localizer["Language"]</label>
+    <select id="language" name="culture" class="form-select form-select-sm w-auto">
+        @foreach (var language in SupportedLanguages.All)
+        {
+            <option value="@language.Code" lang="@language.Code" selected="@(language.Code == CultureInfo.CurrentUICulture.Name)">@language.NativeName</option>
+        }
+    </select>
+    <button class="btn btn-outline-light btn-sm" type="submit">@Localizer["Change"]</button>
+</form>

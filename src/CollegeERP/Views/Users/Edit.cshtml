@@ -1,13 +1,13 @@
 @model UserEditPage
-@{ ViewData["Title"] = "Edit user"; }
+@{ ViewData["Title"] = Localizer["Edit user"].Value; }
 <div class="form-page">
     <h1 class="h3">@Model.User.FullName</h1>
-    <p class="text-muted">Login name: @Model.User.LoginName</p>
+    <p class="text-muted">@Localizer["Login name: {0}", Model.User.LoginName]</p>
     <form asp-action="Edit" asp-route-id="@Model.User.Id" method="post" class="card card-body">
         <partial name="_UserFields" for="Input" />
         <div>
-            <button class="btn btn-primary" type="submit">Save</button>
-            <a class="btn btn-link" asp-action="Index">Cancel</a>
+            <button class="btn btn-primary" type="submit">@Localizer["Save"]</button>
+            <a class="btn btn-link" asp-action="Index">@Localizer["Cancel"]</a>
         </div>
     </form>
 </div>

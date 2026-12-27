@@ -2,12 +2,13 @@ using CollegeERP.Models;
 using CollegeERP.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace CollegeERP.Controllers;
 
 [Authorize(Roles = RoleNames.Administrator)]
 [Route("/institution/users")]
-public sealed class UsersController(IUserService users) : Controller
+public sealed class UsersController(IUserService users, IStringLocalizer<SharedResource> localizer) : Controller
 {
     [HttpGet("")]
     public async Task<IActionResult> Index() => View(await users.GetAllAsync());
@@ -26,7 +27,7 @@ public sealed class UsersController(IUserService users) : Controller
         var result = await users.CreateAsync(input);
         if (!result.Succeeded)
         {
-            ModelState.AddModelError(nameof(input.LoginName), result.Error!);
+            ModelState.AddModelError(nameof(input.LoginName), localizer[result.Error!, result.ErrorValues]);
             return View(input);
         }
 
@@ -50,11 +51,13 @@ public sealed class UsersController(IUserService users) : Controller
             var result = await users.UpdateAsync(id, input);
             if (result.Succeeded)
             {
-                TempData["Status"] = $"{result.Value!.FullName} was saved.";
+                TempData["Status"] = localizer["{0} was saved.", result.Value!.FullName].Value;
                 return RedirectToAction(nameof(Index));
             }
 
-            ModelState.AddModelError("Input.Roles", result.Error ?? "This user was not found.");
+            ModelState.AddModelError("Input.Roles", result.IsNotFound
+                ? localizer["This user was not found."]
+                : localizer[result.Error!, result.ErrorValues]);
         }
 
         return View(page with { Input = input });
@@ -71,11 +74,12 @@ public sealed class UsersController(IUserService users) : Controller
 
         if (result.Succeeded)
         {
-            TempData["Status"] = $"{result.Value!.FullName} was {(active ? "reactivated" : "deactivated")}.";
+            var name = result.Value!.FullName;
+            TempData["Status"] = (active ? localizer["{0} was reactivated.", name] : localizer["{0} was deactivated.", name]).Value;
         }
         else
         {
-            TempData["Error"] = result.Error;
+            TempData["Error"] = localizer[result.Error!, result.ErrorValues].Value;
         }
 
         return RedirectToAction(nameof(Index));

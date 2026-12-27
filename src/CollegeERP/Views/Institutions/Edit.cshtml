@@ -1,8 +1,8 @@
 @model InstitutionEditPage
-@{ ViewData["Title"] = "Edit institution"; }
+@{ ViewData["Title"] = Localizer["Edit institution"].Value; }
 <div class="form-page">
     <h1 class="h3">@Model.Institution.Name</h1>
-    <p class="text-muted">Institution code: @Model.Institution.Code</p>
+    <p class="text-muted">@Localizer["Institution code: {0}", Model.Institution.Code]</p>
     <form asp-action="Edit" asp-route-id="@Model.Institution.Id" method="post" class="card card-body mb-4">
         <div class="mb-3">
             <label asp-for="Input.Type" class="form-label"></label>
@@ -11,18 +11,18 @@
         </div>
         <partial name="_InstitutionFields" for="Input" />
         <div>
-            <button class="btn btn-primary" type="submit">Save</button>
-            <a class="btn btn-link" asp-action="Index">Cancel</a>
+            <button class="btn btn-primary" type="submit">@Localizer["Save"]</button>
+            <a class="btn btn-link" asp-action="Index">@Localizer["Cancel"]</a>
         </div>
     </form>
-    <h2 class="h5">Administrators</h2>
+    <h2 class="h5">@Localizer["Administrators"]</h2>
     <ul class="list-group">
         @foreach (var user in Model.Administrators)
         {
             <li class="list-group-item d-flex justify-content-between align-items-center">
-                <span>@user.FullName (<code>@user.LoginName</code>)@(user.IsActive ? "" : ", deactivated")</span>
+                <span>@user.FullName (<code>@user.LoginName</code>)@(user.IsActive ? "" : ", " + Localizer["Deactivated"])</span>
                 <form asp-action="ResetPassword" asp-route-id="@Model.Institution.Id" asp-route-userId="@user.Id" method="post">
-                    <button class="btn btn-sm btn-outline-secondary" type="submit" aria-label="Reset password of @user.FullName">Reset password</button>
+                    <button class="btn btn-sm btn-outline-secondary" type="submit" aria-label="@Localizer["Reset password of {0}", user.FullName]">@Localizer["Reset password"]</button>
                 </form>
             </li>
         }

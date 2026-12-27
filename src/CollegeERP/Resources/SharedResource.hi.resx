@@ -1,0 +1,417 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Language" xml:space="preserve">
+    <value>भाषा</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>बदलें</value>
+  </data>
+  <data name="Main menu" xml:space="preserve">
+    <value>मुख्य मेनू</value>
+  </data>
+  <data name="Open menu" xml:space="preserve">
+    <value>मेनू खोलें</value>
+  </data>
+  <data name="Institutions" xml:space="preserve">
+    <value>संस्थाएँ</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>उपयोगकर्ता</value>
+  </data>
+  <data name="Institution profile" xml:space="preserve">
+    <value>संस्था की जानकारी</value>
+  </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>साइन आउट करें</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>साइन इन करें</value>
+  </data>
+  <data name="Platform admin sign in" xml:space="preserve">
+    <value>प्लेटफ़ॉर्म एडमिन साइन इन</value>
+  </data>
+  <data name="Forgot your password? Ask your institution's administrator for a new one." xml:space="preserve">
+    <value>पासवर्ड भूल गए? अपनी संस्था के प्रशासक से नया पासवर्ड माँगें।</value>
+  </data>
+  <data name="Change password" xml:space="preserve">
+    <value>पासवर्ड बदलें</value>
+  </data>
+  <data name="You signed in with a temporary password. Choose your own password to continue." xml:space="preserve">
+    <value>आपने अस्थायी पासवर्ड से साइन इन किया है। आगे बढ़ने के लिए अपना नया पासवर्ड चुनें।</value>
+  </data>
+  <data name="At least 8 characters, and not your login name." xml:space="preserve">
+    <value>कम से कम 8 अक्षर, और यह आपका लॉगिन नाम न हो।</value>
+  </data>
+  <data name="My profile" xml:space="preserve">
+    <value>मेरी जानकारी</value>
+  </data>
+  <data name="For contact only. It does not change how you sign in." xml:space="preserve">
+    <value>केवल संपर्क के लिए। इससे साइन इन करने का तरीका नहीं बदलता।</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>सहेजें</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>रद्द करें</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>हो गया</value>
+  </data>
+  <data name="Sign-in details" xml:space="preserve">
+    <value>साइन इन विवरण</value>
+  </data>
+  <data name="Sign-in details for {0}" xml:space="preserve">
+    <value>{0} के साइन इन विवरण</value>
+  </data>
+  <data name="Copy these now. The temporary password is not shown again." xml:space="preserve">
+    <value>इन्हें अभी कॉपी कर लें। अस्थायी पासवर्ड दोबारा नहीं दिखाया जाएगा।</value>
+  </data>
+  <data name="Sign-in page" xml:space="preserve">
+    <value>साइन इन पेज</value>
+  </data>
+  <data name="Institution code" xml:space="preserve">
+    <value>संस्था कोड</value>
+  </data>
+  <data name="Institution code: {0}" xml:space="preserve">
+    <value>संस्था कोड: {0}</value>
+  </data>
+  <data name="Login name" xml:space="preserve">
+    <value>लॉगिन नाम</value>
+  </data>
+  <data name="Login name: {0}" xml:space="preserve">
+    <value>लॉगिन नाम: {0}</value>
+  </data>
+  <data name="Temporary password" xml:space="preserve">
+    <value>अस्थायी पासवर्ड</value>
+  </data>
+  <data name="The user must choose a new password at the first sign-in." xml:space="preserve">
+    <value>पहली बार साइन इन करने पर उपयोगकर्ता को नया पासवर्ड चुनना होगा।</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>होम</value>
+  </data>
+  <data name="Welcome, {0}." xml:space="preserve">
+    <value>स्वागत है, {0}।</value>
+  </data>
+  <data name="Manage users" xml:space="preserve">
+    <value>उपयोगकर्ता प्रबंधन</value>
+  </data>
+  <data name="Add institution" xml:space="preserve">
+    <value>संस्था जोड़ें</value>
+  </data>
+  <data name="Edit institution" xml:space="preserve">
+    <value>संस्था संपादित करें</value>
+  </data>
+  <data name="Create institution" xml:space="preserve">
+    <value>संस्था बनाएँ</value>
+  </data>
+  <data name="Users type this to sign in. It cannot be changed later." xml:space="preserve">
+    <value>उपयोगकर्ता साइन इन करने के लिए इसे टाइप करते हैं। इसे बाद में बदला नहीं जा सकता।</value>
+  </data>
+  <data name="First administrator" xml:space="preserve">
+    <value>पहला प्रशासक</value>
+  </data>
+  <data name="A temporary password is created for this login." xml:space="preserve">
+    <value>इस लॉगिन के लिए एक अस्थायी पासवर्ड बनाया जाता है।</value>
+  </data>
+  <data name="Administrators" xml:space="preserve">
+    <value>प्रशासक</value>
+  </data>
+  <data name="Reset password" xml:space="preserve">
+    <value>पासवर्ड रीसेट करें</value>
+  </data>
+  <data name="Reset password of {0}" xml:space="preserve">
+    <value>{0} का पासवर्ड रीसेट करें</value>
+  </data>
+  <data name="No institutions yet. Add the first school or college." xml:space="preserve">
+    <value>अभी कोई संस्था नहीं है। पहला स्कूल या कॉलेज जोड़ें।</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>नाम</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>कोड</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>प्रकार</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>स्थिति</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>कार्रवाई</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>सक्रिय</value>
+  </data>
+  <data name="Suspended" xml:space="preserve">
+    <value>निलंबित</value>
+  </data>
+  <data name="Deactivated" xml:space="preserve">
+    <value>निष्क्रिय</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>संपादित करें</value>
+  </data>
+  <data name="Edit {0}" xml:space="preserve">
+    <value>{0} को संपादित करें</value>
+  </data>
+  <data name="Suspend" xml:space="preserve">
+    <value>निलंबित करें</value>
+  </data>
+  <data name="Suspend {0}" xml:space="preserve">
+    <value>{0} को निलंबित करें</value>
+  </data>
+  <data name="Activate" xml:space="preserve">
+    <value>सक्रिय करें</value>
+  </data>
+  <data name="Activate {0}" xml:space="preserve">
+    <value>{0} को सक्रिय करें</value>
+  </data>
+  <data name="Deactivate" xml:space="preserve">
+    <value>निष्क्रिय करें</value>
+  </data>
+  <data name="Deactivate {0}" xml:space="preserve">
+    <value>{0} को निष्क्रिय करें</value>
+  </data>
+  <data name="Reactivate" xml:space="preserve">
+    <value>फिर सक्रिय करें</value>
+  </data>
+  <data name="Reactivate {0}" xml:space="preserve">
+    <value>{0} को फिर सक्रिय करें</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>संदेश</value>
+  </data>
+  <data name="Go to the home page" xml:space="preserve">
+    <value>होम पेज पर जाएँ</value>
+  </data>
+  <data name="For example https://www.example.edu" xml:space="preserve">
+    <value>उदाहरण: https://www.example.edu</value>
+  </data>
+  <data name="Board or university, and the affiliation number." xml:space="preserve">
+    <value>बोर्ड या विश्वविद्यालय, और संबद्धता क्रमांक।</value>
+  </data>
+  <data name="Add user" xml:space="preserve">
+    <value>उपयोगकर्ता जोड़ें</value>
+  </data>
+  <data name="Edit user" xml:space="preserve">
+    <value>उपयोगकर्ता संपादित करें</value>
+  </data>
+  <data name="Create user" xml:space="preserve">
+    <value>उपयोगकर्ता बनाएँ</value>
+  </data>
+  <data name="The user types this to sign in. It cannot be changed later." xml:space="preserve">
+    <value>उपयोगकर्ता साइन इन करने के लिए इसे टाइप करता है। इसे बाद में बदला नहीं जा सकता।</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>भूमिकाएँ</value>
+  </data>
+  <data name="Administrator" xml:space="preserve">
+    <value>प्रशासक</value>
+  </data>
+  <data name="Accountant" xml:space="preserve">
+    <value>लेखापाल</value>
+  </data>
+  <data name="Staff" xml:space="preserve">
+    <value>कर्मचारी</value>
+  </data>
+  <data name="School" xml:space="preserve">
+    <value>स्कूल</value>
+  </data>
+  <data name="Junior college" xml:space="preserve">
+    <value>जूनियर कॉलेज</value>
+  </data>
+  <data name="College" xml:space="preserve">
+    <value>कॉलेज</value>
+  </data>
+  <data name="Institute" xml:space="preserve">
+    <value>संस्थान</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>अन्य</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>पासवर्ड</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>ईमेल</value>
+  </data>
+  <data name="Current password" xml:space="preserve">
+    <value>वर्तमान पासवर्ड</value>
+  </data>
+  <data name="New password" xml:space="preserve">
+    <value>नया पासवर्ड</value>
+  </data>
+  <data name="Repeat new password" xml:space="preserve">
+    <value>नया पासवर्ड दोबारा लिखें</value>
+  </data>
+  <data name="Full name" xml:space="preserve">
+    <value>पूरा नाम</value>
+  </data>
+  <data name="Contact email" xml:space="preserve">
+    <value>संपर्क ईमेल</value>
+  </data>
+  <data name="Contact number" xml:space="preserve">
+    <value>संपर्क नंबर</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>पता</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>फ़ोन</value>
+  </data>
+  <data name="Website" xml:space="preserve">
+    <value>वेबसाइट</value>
+  </data>
+  <data name="Affiliation details" xml:space="preserve">
+    <value>संबद्धता विवरण</value>
+  </data>
+  <data name="Administrator's full name" xml:space="preserve">
+    <value>प्रशासक का पूरा नाम</value>
+  </data>
+  <data name="Administrator's login name" xml:space="preserve">
+    <value>प्रशासक का लॉगिन नाम</value>
+  </data>
+  <data name="The {0} field is required." xml:space="preserve">
+    <value>{0} भरना आवश्यक है।</value>
+  </data>
+  <data name="The {0} field must have at most {1} characters." xml:space="preserve">
+    <value>{0} में अधिकतम {1} अक्षर हो सकते हैं।</value>
+  </data>
+  <data name="The {0} field is not a valid email address." xml:space="preserve">
+    <value>{0} में सही ईमेल पता लिखें।</value>
+  </data>
+  <data name="The {0} field is not a valid phone number." xml:space="preserve">
+    <value>{0} में सही फ़ोन नंबर लिखें।</value>
+  </data>
+  <data name="The {0} field must be a full web address that starts with http:// or https://." xml:space="preserve">
+    <value>{0} में http:// या https:// से शुरू होने वाला पूरा वेब पता लिखें।</value>
+  </data>
+  <data name="The new password must have at least 8 characters." xml:space="preserve">
+    <value>नए पासवर्ड में कम से कम 8 अक्षर होने चाहिए।</value>
+  </data>
+  <data name="The two new passwords are different." xml:space="preserve">
+    <value>दोनों नए पासवर्ड अलग-अलग हैं।</value>
+  </data>
+  <data name="Choose a type from the list." xml:space="preserve">
+    <value>सूची में से प्रकार चुनें।</value>
+  </data>
+  <data name="Use 2 to 20 letters, digits or hyphens." xml:space="preserve">
+    <value>2 से 20 अंग्रेज़ी अक्षर, अंक या हाइफ़न का उपयोग करें।</value>
+  </data>
+  <data name="Use 3 to 50 letters, digits, dots, hyphens or underscores." xml:space="preserve">
+    <value>3 से 50 अंग्रेज़ी अक्षर, अंक, बिंदु, हाइफ़न या अंडरस्कोर का उपयोग करें।</value>
+  </data>
+  <data name="Choose at least one role." xml:space="preserve">
+    <value>कम से कम एक भूमिका चुनें।</value>
+  </data>
+  <data name="Choose roles from the list." xml:space="preserve">
+    <value>सूची में से भूमिकाएँ चुनें।</value>
+  </data>
+  <data name="The code {0} is already taken." xml:space="preserve">
+    <value>कोड {0} पहले से उपयोग में है।</value>
+  </data>
+  <data name="The login name {0} is already in use." xml:space="preserve">
+    <value>लॉगिन नाम {0} पहले से उपयोग में है।</value>
+  </data>
+  <data name="This is the only active administrator. Make another user an administrator first." xml:space="preserve">
+    <value>यह एकमात्र सक्रिय प्रशासक है। पहले किसी और उपयोगकर्ता को प्रशासक बनाएँ।</value>
+  </data>
+  <data name="This user was not found." xml:space="preserve">
+    <value>यह उपयोगकर्ता नहीं मिला।</value>
+  </data>
+  <data name="Your institution is suspended. Contact the platform administrator." xml:space="preserve">
+    <value>आपकी संस्था निलंबित है। प्लेटफ़ॉर्म एडमिन से संपर्क करें।</value>
+  </data>
+  <data name="Sign-in failed. Check your details and try again." xml:space="preserve">
+    <value>साइन इन नहीं हो सका। अपना विवरण जाँचकर फिर से कोशिश करें।</value>
+  </data>
+  <data name="Choose a password that differs from the current one." xml:space="preserve">
+    <value>ऐसा पासवर्ड चुनें जो वर्तमान पासवर्ड से अलग हो।</value>
+  </data>
+  <data name="The password cannot be the same as the login name." xml:space="preserve">
+    <value>पासवर्ड और लॉगिन नाम एक जैसे नहीं हो सकते।</value>
+  </data>
+  <data name="Incorrect password." xml:space="preserve">
+    <value>पासवर्ड गलत है।</value>
+  </data>
+  <data name="Passwords must be at least {0} characters." xml:space="preserve">
+    <value>पासवर्ड में कम से कम {0} अक्षर होने चाहिए।</value>
+  </data>
+  <data name="This record was changed by someone else. Try again." xml:space="preserve">
+    <value>इस रिकॉर्ड को किसी और ने बदल दिया है। फिर से कोशिश करें।</value>
+  </data>
+  <data name="Your password was changed." xml:space="preserve">
+    <value>आपका पासवर्ड बदल दिया गया।</value>
+  </data>
+  <data name="Your profile was saved." xml:space="preserve">
+    <value>आपकी जानकारी सहेजी गई।</value>
+  </data>
+  <data name="The institution profile was saved." xml:space="preserve">
+    <value>संस्था की जानकारी सहेजी गई।</value>
+  </data>
+  <data name="{0} was saved." xml:space="preserve">
+    <value>{0}: जानकारी सहेजी गई।</value>
+  </data>
+  <data name="{0} was activated." xml:space="preserve">
+    <value>{0} को सक्रिय किया गया।</value>
+  </data>
+  <data name="{0} was suspended." xml:space="preserve">
+    <value>{0} को निलंबित किया गया।</value>
+  </data>
+  <data name="{0} was reactivated." xml:space="preserve">
+    <value>{0} को फिर सक्रिय किया गया।</value>
+  </data>
+  <data name="{0} was deactivated." xml:space="preserve">
+    <value>{0} को निष्क्रिय किया गया।</value>
+  </data>
+  <data name="You do not have access to this page." xml:space="preserve">
+    <value>आपको इस पेज को देखने की अनुमति नहीं है।</value>
+  </data>
+  <data name="This page or record was not found." xml:space="preserve">
+    <value>यह पेज या रिकॉर्ड नहीं मिला।</value>
+  </data>
+  <data name="The request could not be completed. Go back, reload the page and try again." xml:space="preserve">
+    <value>अनुरोध पूरा नहीं हो सका। पिछले पेज पर जाएँ, उसे रीलोड करें और फिर से कोशिश करें।</value>
+  </data>
+  <data name="Something went wrong on our side. Reference: {0}" xml:space="preserve">
+    <value>हमारी ओर से कोई गड़बड़ी हुई है। संदर्भ: {0}</value>
+  </data>
+  <data name="The value '{0}' is not valid for {1}." xml:space="preserve">
+    <value>{1} के लिए '{0}' सही मान नहीं है।</value>
+  </data>
+  <data name="The value '{0}' is not valid." xml:space="preserve">
+    <value>'{0}' सही मान नहीं है।</value>
+  </data>
+  <data name="The value is not valid." xml:space="preserve">
+    <value>यह मान सही नहीं है।</value>
+  </data>
+  <data name="The value is not valid for {0}." xml:space="preserve">
+    <value>{0} के लिए यह मान सही नहीं है।</value>
+  </data>
+  <data name="A value for {0} is missing." xml:space="preserve">
+    <value>{0} का मान नहीं दिया गया है।</value>
+  </data>
+  <data name="A value is required." xml:space="preserve">
+    <value>मान देना आवश्यक है।</value>
+  </data>
+  <data name="The value must be a number." xml:space="preserve">
+    <value>मान एक संख्या होना चाहिए।</value>
+  </data>
+  <data name="{0} must be a number." xml:space="preserve">
+    <value>{0} एक संख्या होनी चाहिए।</value>
+  </data>
+</root>

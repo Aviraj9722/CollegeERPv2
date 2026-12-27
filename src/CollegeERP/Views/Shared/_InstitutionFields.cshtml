@@ -3,5 +3,5 @@
 @Html.EditorFor(m => m.Address, "Field")
 @Html.EditorFor(m => m.Phone, "Field")
 @Html.EditorFor(m => m.Email, "Field")
-@Html.EditorFor(m => m.Website, "Field", new { help = "For example https://www.example.edu" })
-@Html.EditorFor(m => m.Affiliation, "Field", new { help = "Board or university, and the affiliation number." })
+@Html.EditorFor(m => m.Website, "Field", new { help = Localizer["For example https://www.example.edu"].Value })
+@Html.EditorFor(m => m.Affiliation, "Field", new { help = Localizer["Board or university, and the affiliation number."].Value })

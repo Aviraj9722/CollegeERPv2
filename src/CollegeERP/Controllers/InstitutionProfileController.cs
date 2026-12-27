@@ -2,12 +2,14 @@ using CollegeERP.Models;
 using CollegeERP.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace CollegeERP.Controllers;
 
 [Authorize(Roles = RoleNames.Administrator)]
 [Route("/institution/profile")]
-public sealed class InstitutionProfileController(IInstitutionService institutions, ICurrentInstitution current) : Controller
+public sealed class InstitutionProfileController(
+    IInstitutionService institutions, ICurrentInstitution current, IStringLocalizer<SharedResource> localizer) : Controller
 {
     [HttpGet("")]
     public async Task<IActionResult> Index()
@@ -33,7 +35,7 @@ public sealed class InstitutionProfileController(IInstitutionService institution
         }
 
         await institutions.UpdateAsync(current.Id, input);
-        TempData["Status"] = "The institution profile was saved.";
+        TempData["Status"] = localizer["The institution profile was saved."].Value;
         return RedirectToAction(nameof(Index));
     }
 }

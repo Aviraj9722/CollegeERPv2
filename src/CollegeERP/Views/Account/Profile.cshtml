@@ -1,14 +1,14 @@
 @model OwnProfileInput
-@{ ViewData["Title"] = "My profile"; }
+@{ ViewData["Title"] = Localizer["My profile"].Value; }
 <div class="form-page">
-    <h1 class="h3 mb-3">My profile</h1>
+    <h1 class="h3 mb-3">@Localizer["My profile"]</h1>
     <form asp-action="Profile" method="post" class="card card-body">
         @Html.EditorFor(m => m.FullName, "Field", new { autocomplete = "name" })
-        @Html.EditorFor(m => m.Email, "Field", new { autocomplete = "email", help = "For contact only. It does not change how you sign in." })
+        @Html.EditorFor(m => m.Email, "Field", new { autocomplete = "email", help = Localizer["For contact only. It does not change how you sign in."].Value })
         @Html.EditorFor(m => m.PhoneNumber, "Field", new { autocomplete = "tel" })
         <div>
-            <button class="btn btn-primary" type="submit">Save</button>
-            <a class="btn btn-outline-secondary" asp-action="ChangePassword">Change password</a>
+            <button class="btn btn-primary" type="submit">@Localizer["Save"]</button>
+            <a class="btn btn-outline-secondary" asp-action="ChangePassword">@Localizer["Change password"]</a>
         </div>
     </form>
 </div>

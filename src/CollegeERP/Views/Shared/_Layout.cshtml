@@ -2,10 +2,11 @@
     var signedIn = User.Identity?.IsAuthenticated == true;
     var mustChange = User.HasClaim(AppClaims.MustChangePassword, "true");
     var path = Context.Request.Path;
+    var showLanguage = ViewData["HideLanguage"] is null;
     string Active(string prefix) => path.StartsWithSegments(prefix) ? "active" : "";
 }
 <!DOCTYPE html>
-<html lang="en">
+<html lang="@CultureInfo.CurrentUICulture.Name">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,39 +15,47 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body class="bg-light">
-    <nav class="navbar navbar-expand-md navbar-dark bg-primary mb-4" aria-label="Main">
+    <nav class="navbar navbar-expand-md navbar-dark bg-primary mb-4" aria-label="@Localizer["Main menu"]">
         <div class="container">
             <a class="navbar-brand" href="~/">College ERP</a>
             @if (signedIn)
             {
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
-                        aria-controls="menu" aria-expanded="false" aria-label="Open menu">
+                        aria-controls="menu" aria-expanded="false" aria-label="@Localizer["Open menu"]">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="menu">
                     <ul class="navbar-nav me-auto">
                         @if (!mustChange && User.IsInRole(RoleNames.PlatformAdmin))
                         {
-                            <li class="nav-item"><a class="nav-link @Active("/admin/institutions")" href="~/admin/institutions">Institutions</a></li>
+                            <li class="nav-item"><a class="nav-link @Active("/admin/institutions")" href="~/admin/institutions">@Localizer["Institutions"]</a></li>
                         }
                         @if (!mustChange && User.IsInRole(RoleNames.Administrator))
                         {
-                            <li class="nav-item"><a class="nav-link @Active("/institution/users")" href="~/institution/users">Users</a></li>
-                            <li class="nav-item"><a class="nav-link @Active("/institution/profile")" href="~/institution/profile">Institution profile</a></li>
+                            <li class="nav-item"><a class="nav-link @Active("/institution/users")" href="~/institution/users">@Localizer["Users"]</a></li>
+                            <li class="nav-item"><a class="nav-link @Active("/institution/profile")" href="~/institution/profile">@Localizer["Institution profile"]</a></li>
                         }
                     </ul>
-                    <ul class="navbar-nav align-items-md-center">
+                    @if (showLanguage)
+                    {
+                        <partial name="_LanguageSwitcher" />
+                    }
+                    <ul class="navbar-nav align-items-md-center ms-md-3">
                         @if (!mustChange)
                         {
                             <li class="nav-item"><a class="nav-link @Active("/account/profile")" href="~/account/profile">@User.FindFirst(AppClaims.FullName)?.Value</a></li>
                         }
                         <li class="nav-item">
                             <form asp-controller="Account" asp-action="Logout" method="post">
-                                <button class="btn btn-outline-light btn-sm" type="submit">Sign out</button>
+                                <button class="btn btn-outline-light btn-sm" type="submit">@Localizer["Sign out"]</button>
                             </form>
                         </li>
                     </ul>
                 </div>
+            }
+            else if (showLanguage)
+            {
+                <partial name="_LanguageSwitcher" />
             }
         </div>
     </nav>

@@ -5,11 +5,11 @@ namespace CollegeERP.Models;
 // A label only. No feature may behave differently because of the type.
 public enum InstitutionType
 {
-    School,
+    [Display(Name = "School")] School,
     [Display(Name = "Junior college")] JuniorCollege,
-    College,
-    Institute,
-    Other
+    [Display(Name = "College")] College,
+    [Display(Name = "Institute")] Institute,
+    [Display(Name = "Other")] Other
 }
 
 public sealed class Institution

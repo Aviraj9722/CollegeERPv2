@@ -5,21 +5,20 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace CollegeERP.Controllers;
 
 public sealed class AccountController(
-    AppDbContext db, UserManager<AppUser> userManager, SignInManager<AppUser> signInManager) : Controller
+    AppDbContext db, UserManager<AppUser> userManager, SignInManager<AppUser> signInManager,
+    IStringLocalizer<SharedResource> localizer) : Controller
 {
-    // One message for every failure, so nobody can find out which value was wrong.
-    private const string SignInFailed = "Sign-in failed. Check your details and try again.";
-
     [HttpGet("/login"), AllowAnonymous]
     public IActionResult Login(string? returnUrl, bool suspended = false)
     {
         if (suspended)
         {
-            ModelState.AddModelError("", "Your institution is suspended. Contact the platform administrator.");
+            ModelState.AddModelError("", localizer["Your institution is suspended. Contact the platform administrator."]);
         }
 
         return View(new LoginInput { ReturnUrl = returnUrl });
@@ -75,7 +74,7 @@ public sealed class AccountController(
     {
         if (ModelState.IsValid && input.NewPassword == input.CurrentPassword)
         {
-            ModelState.AddModelError(nameof(input.NewPassword), "Choose a password that differs from the current one.");
+            ModelState.AddModelError(nameof(input.NewPassword), localizer["Choose a password that differs from the current one."]);
         }
 
         if (!ModelState.IsValid)
@@ -97,7 +96,7 @@ public sealed class AccountController(
         }
 
         await signInManager.RefreshSignInAsync(user);
-        TempData["Status"] = "Your password was changed.";
+        TempData["Status"] = localizer["Your password was changed."].Value;
         return LocalRedirect("/");
     }
 
@@ -121,7 +120,7 @@ public sealed class AccountController(
         user.Email = input.Email?.Trim();
         user.PhoneNumber = input.PhoneNumber?.Trim();
         (await userManager.UpdateAsync(user)).ThrowIfFailed();
-        TempData["Status"] = "Your profile was saved.";
+        TempData["Status"] = localizer["Your profile was saved."].Value;
         return RedirectToAction(nameof(Profile));
     }
 
@@ -151,7 +150,8 @@ public sealed class AccountController(
 
     private IActionResult Failed(object input)
     {
-        ModelState.AddModelError("", SignInFailed);
+        // One message for every failure, so nobody can find out which value was wrong.
+        ModelState.AddModelError("", localizer["Sign-in failed. Check your details and try again."]);
         return View(input);
     }
 }

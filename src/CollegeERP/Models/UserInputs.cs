@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.Extensions.Localization;
 
 namespace CollegeERP.Models;
 
@@ -7,33 +8,38 @@ public class UserEditInput : IValidatableObject
     public const string LoginNamePattern = "^[A-Za-z0-9._-]{3,50}$";
     public const string LoginNameHelp = "Use 3 to 50 letters, digits, dots, hyphens or underscores.";
 
-    [Required, StringLength(150), Display(Name = "Full name")]
+    [Required(ErrorMessage = ValidationMessages.Required), StringLength(150, ErrorMessage = ValidationMessages.MaxLength)]
+    [Display(Name = "Full name")]
     public string FullName { get; set; } = "";
 
-    [EmailAddress, StringLength(256), Display(Name = "Contact email")]
+    [EmailAddress(ErrorMessage = ValidationMessages.Email), StringLength(256, ErrorMessage = ValidationMessages.MaxLength)]
+    [Display(Name = "Contact email")]
     public string? Email { get; set; }
 
-    [Phone, StringLength(30), Display(Name = "Contact number")]
+    [Phone(ErrorMessage = ValidationMessages.Phone), StringLength(30, ErrorMessage = ValidationMessages.MaxLength)]
+    [Display(Name = "Contact number")]
     public string? PhoneNumber { get; set; }
 
     public List<string> Roles { get; set; } = [];
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
+        var localizer = validationContext.GetRequiredService<IStringLocalizer<SharedResource>>();
         if (Roles.Count == 0)
         {
-            yield return new ValidationResult("Choose at least one role.", [nameof(Roles)]);
+            yield return new ValidationResult(localizer["Choose at least one role."], [nameof(Roles)]);
         }
         else if (Roles.Except(RoleNames.Institution).Any())
         {
-            yield return new ValidationResult("Choose roles from the list.", [nameof(Roles)]);
+            yield return new ValidationResult(localizer["Choose roles from the list."], [nameof(Roles)]);
         }
     }
 }
 
 public sealed class UserCreateInput : UserEditInput
 {
-    [Required, RegularExpression(LoginNamePattern, ErrorMessage = LoginNameHelp), Display(Name = "Login name")]
+    [Required(ErrorMessage = ValidationMessages.Required), RegularExpression(LoginNamePattern, ErrorMessage = LoginNameHelp)]
+    [Display(Name = "Login name")]
     public string LoginName { get; set; } = "";
 }
 

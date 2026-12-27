@@ -38,7 +38,7 @@ public sealed class InstitutionService(AppDbContext db, UserManager<AppUser> use
         var code = input.Code.Trim().ToUpperInvariant();
         if (await db.Institutions.AnyAsync(i => i.Code == code))
         {
-            return ServiceResult<IssuedCredentials>.Fail($"The code {code} is already taken.");
+            return ServiceResult<IssuedCredentials>.Fail("The code {0} is already taken.", code);
         }
 
         // Leaving this method without a commit undoes everything.

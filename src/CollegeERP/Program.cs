@@ -1,11 +1,16 @@
+using System.Globalization;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
+using CollegeERP;
 using CollegeERP.Data;
 using CollegeERP.Models;
 using CollegeERP.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using Microsoft.Extensions.WebEncoders;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -17,7 +22,19 @@ if (string.IsNullOrWhiteSpace(connectionString))
     return 1;
 }
 
-builder.Services.AddControllersWithViews();
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+builder.Services.AddControllersWithViews()
+    .AddDataAnnotationsLocalization(options =>
+        options.DataAnnotationLocalizerProvider = (_, factory) => factory.Create(typeof(SharedResource)));
+builder.Services.AddSingleton<IConfigureOptions<MvcOptions>, LocalizedModelBindingMessages>();
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    options.DefaultRequestCulture = new RequestCulture(SupportedLanguages.FormattingCulture, SupportedLanguages.Default);
+    options.SupportedCultures = [new CultureInfo(SupportedLanguages.FormattingCulture)];
+    options.SupportedUICultures = SupportedLanguages.UiCultures();
+    // Only the person's own choice counts, not the language of the browser.
+    options.RequestCultureProviders = [new CookieRequestCultureProvider()];
+});
 // Write Marathi, Hindi and other scripts as they are. HTML-sensitive characters are still escaped.
 builder.Services.Configure<WebEncoderOptions>(options =>
     options.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));
@@ -39,7 +56,8 @@ builder.Services
     .AddDefaultTokenProviders()
     .AddSignInManager<AppSignInManager>()
     .AddClaimsPrincipalFactory<AppClaimsPrincipalFactory>()
-    .AddPasswordValidator<NotLoginNameValidator>();
+    .AddPasswordValidator<NotLoginNameValidator>()
+    .AddErrorDescriber<LocalizedIdentityErrorDescriber>();
 
 // Check the user, the roles and the institution on every request, so removed access stops at once.
 builder.Services.Configure<SecurityStampValidatorOptions>(options => options.ValidationInterval = TimeSpan.Zero);
@@ -89,6 +107,8 @@ if (args.FirstOrDefault() == "setup")
     return await scope.ServiceProvider.GetRequiredService<SetupCommand>().RunAsync();
 }
 
+app.UseRequestLocalization();
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/error");
@@ -106,7 +126,8 @@ app.Use(async (context, next) =>
 {
     if (context.User.HasClaim(AppClaims.MustChangePassword, "true") &&
         !context.Request.Path.StartsWithSegments("/account/change-password") &&
-        !context.Request.Path.StartsWithSegments("/account/logout"))
+        !context.Request.Path.StartsWithSegments("/account/logout") &&
+        !context.Request.Path.StartsWithSegments("/language"))
     {
         context.Response.Redirect(context.Request.PathBase + "/account/change-password");
         return;

@@ -1,13 +1,13 @@
 @model UserCreateInput
-@{ ViewData["Title"] = "Add user"; }
+@{ ViewData["Title"] = Localizer["Add user"].Value; }
 <div class="form-page">
-    <h1 class="h3 mb-3">Add user</h1>
+    <h1 class="h3 mb-3">@Localizer["Add user"]</h1>
     <form asp-action="Create" method="post" class="card card-body">
-        @Html.EditorFor(m => m.LoginName, "Field", new { help = "The user types this to sign in. It cannot be changed later." })
+        @Html.EditorFor(m => m.LoginName, "Field", new { help = Localizer["The user types this to sign in. It cannot be changed later."].Value })
         <partial name="_UserFields" />
         <div>
-            <button class="btn btn-primary" type="submit">Create user</button>
-            <a class="btn btn-link" asp-action="Index">Cancel</a>
+            <button class="btn btn-primary" type="submit">@Localizer["Create user"]</button>
+            <a class="btn btn-link" asp-action="Index">@Localizer["Cancel"]</a>
         </div>
     </form>
 </div>
