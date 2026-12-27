@@ -1,0 +1,68 @@
+@{
+    var signedIn = User.Identity?.IsAuthenticated == true;
+    var mustChange = User.HasClaim(AppClaims.MustChangePassword, "true");
+    var path = Context.Request.Path;
+    string Active(string prefix) => path.StartsWithSegments(prefix) ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - College ERP</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-md navbar-dark bg-primary mb-4" aria-label="Main">
+        <div class="container">
+            <a class="navbar-brand" href="~/">College ERP</a>
+            @if (signedIn)
+            {
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                        aria-controls="menu" aria-expanded="false" aria-label="Open menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav me-auto">
+                        @if (!mustChange && User.IsInRole(RoleNames.PlatformAdmin))
+                        {
+                            <li class="nav-item"><a class="nav-link @Active("/admin/institutions")" href="~/admin/institutions">Institutions</a></li>
+                        }
+                        @if (!mustChange && User.IsInRole(RoleNames.Administrator))
+                        {
+                            <li class="nav-item"><a class="nav-link @Active("/institution/users")" href="~/institution/users">Users</a></li>
+                            <li class="nav-item"><a class="nav-link @Active("/institution/profile")" href="~/institution/profile">Institution profile</a></li>
+                        }
+                    </ul>
+                    <ul class="navbar-nav align-items-md-center">
+                        @if (!mustChange)
+                        {
+                            <li class="nav-item"><a class="nav-link @Active("/account/profile")" href="~/account/profile">@User.FindFirst(AppClaims.FullName)?.Value</a></li>
+                        }
+                        <li class="nav-item">
+                            <form asp-controller="Account" asp-action="Logout" method="post">
+                                <button class="btn btn-outline-light btn-sm" type="submit">Sign out</button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            }
+        </div>
+    </nav>
+    <main class="container pb-5">
+        @if (TempData["Status"] is string status)
+        {
+            <div class="alert alert-success" role="status">@status</div>
+        }
+        @if (TempData["Error"] is string error)
+        {
+            <div class="alert alert-danger" role="alert">@error</div>
+        }
+        @RenderBody()
+    </main>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+</body>
+</html>

@@ -1,0 +1,38 @@
+@model IReadOnlyList<UserListItem>
+@{ ViewData["Title"] = "Users"; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Users</h1>
+    <a class="btn btn-primary" asp-action="Create">Add user</a>
+</div>
+<div class="table-responsive card">
+    <table class="table align-middle mb-0">
+        <thead><tr><th>Name</th><th>Login name</th><th>Roles</th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.FullName</td>
+                    <td>@user.LoginName</td>
+                    <td>@string.Join(", ", user.Roles)</td>
+                    <td>
+                        <span class="badge @(user.IsActive ? "bg-success" : "bg-secondary")">@(user.IsActive ? "Active" : "Deactivated")</span>
+                        @if (user.IsActive && user.MustChangePassword)
+                        {
+                            <span class="badge bg-warning text-dark">Temporary password</span>
+                        }
+                    </td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@user.Id" aria-label="Edit @user.FullName">Edit</a>
+                        <form class="d-inline" asp-action="ResetPassword" asp-route-id="@user.Id" method="post">
+                            <button class="btn btn-sm btn-outline-secondary" type="submit" aria-label="Reset password of @user.FullName">Reset password</button>
+                        </form>
+                        <form class="d-inline" asp-action="SetStatus" asp-route-id="@user.Id" method="post">
+                            <input type="hidden" name="active" value="@(user.IsActive ? "false" : "true")" />
+                            <button class="btn btn-sm @(user.IsActive ? "btn-outline-danger" : "btn-outline-success")" type="submit" aria-label="@(user.IsActive ? "Deactivate" : "Reactivate") @user.FullName">@(user.IsActive ? "Deactivate" : "Reactivate")</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

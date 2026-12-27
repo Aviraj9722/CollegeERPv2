@@ -1,0 +1,14 @@
+@model LoginInput
+@{ ViewData["Title"] = "Sign in"; }
+<div class="sign-in card card-body">
+    <h1 class="h3 mb-3">Sign in</h1>
+    <form asp-action="Login" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+        <input type="hidden" asp-for="ReturnUrl" />
+        @Html.EditorFor(m => m.InstitutionCode, "Field", new { autocomplete = "organization" })
+        @Html.EditorFor(m => m.LoginName, "Field", new { autocomplete = "username" })
+        @Html.EditorFor(m => m.Password, "Field", new { autocomplete = "current-password" })
+        <button class="btn btn-primary w-100" type="submit">Sign in</button>
+    </form>
+    <p class="form-text mt-3 mb-0">Forgot your password? Ask your institution's administrator for a new one.</p>
+</div>

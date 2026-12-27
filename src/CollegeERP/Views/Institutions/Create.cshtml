@@ -1,0 +1,21 @@
+@model InstitutionCreateInput
+@{ ViewData["Title"] = "Add institution"; }
+<div class="form-page">
+    <h1 class="h3 mb-3">Add institution</h1>
+    <form asp-action="Create" method="post" class="card card-body">
+        @Html.EditorFor(m => m.Code, "Field", new { help = "Users type this to sign in. It cannot be changed later." })
+        <div class="mb-3">
+            <label asp-for="Type" class="form-label"></label>
+            <select asp-for="Type" asp-items="Html.GetEnumSelectList<InstitutionType>()" class="form-select"></select>
+            <span asp-validation-for="Type"></span>
+        </div>
+        <partial name="_InstitutionFields" />
+        <h2 class="h5 mt-2">First administrator</h2>
+        @Html.EditorFor(m => m.AdminFullName, "Field")
+        @Html.EditorFor(m => m.AdminLoginName, "Field", new { help = "A temporary password is created for this login." })
+        <div>
+            <button class="btn btn-primary" type="submit">Create institution</button>
+            <a class="btn btn-link" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</div>

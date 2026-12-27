@@ -1,0 +1,10 @@
+@model Institution
+@{ ViewData["Title"] = "Home"; }
+<h1 class="h3">@Model.Name</h1>
+<p class="text-muted">Institution code: @Model.Code</p>
+<p>Welcome, @User.FindFirst(AppClaims.FullName)?.Value.</p>
+@if (User.IsInRole(RoleNames.Administrator))
+{
+    <a class="btn btn-primary" href="~/institution/users">Manage users</a>
+}
+<a class="btn btn-outline-primary" href="~/account/profile">My profile</a>

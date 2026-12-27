@@ -1,0 +1,47 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace CollegeERP.Models;
+
+public class UserEditInput : IValidatableObject
+{
+    public const string LoginNamePattern = "^[A-Za-z0-9._-]{3,50}$";
+    public const string LoginNameHelp = "Use 3 to 50 letters, digits, dots, hyphens or underscores.";
+
+    [Required, StringLength(150), Display(Name = "Full name")]
+    public string FullName { get; set; } = "";
+
+    [EmailAddress, StringLength(256), Display(Name = "Contact email")]
+    public string? Email { get; set; }
+
+    [Phone, StringLength(30), Display(Name = "Contact number")]
+    public string? PhoneNumber { get; set; }
+
+    public List<string> Roles { get; set; } = [];
+
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        if (Roles.Count == 0)
+        {
+            yield return new ValidationResult("Choose at least one role.", [nameof(Roles)]);
+        }
+        else if (Roles.Except(RoleNames.Institution).Any())
+        {
+            yield return new ValidationResult("Choose roles from the list.", [nameof(Roles)]);
+        }
+    }
+}
+
+public sealed class UserCreateInput : UserEditInput
+{
+    [Required, RegularExpression(LoginNamePattern, ErrorMessage = LoginNameHelp), Display(Name = "Login name")]
+    public string LoginName { get; set; } = "";
+}
+
+public sealed record UserListItem(
+    string Id, string LoginName, string FullName, IReadOnlyList<string> Roles, bool IsActive, bool MustChangePassword);
+
+public sealed record UserEditPage(UserListItem User, UserEditInput Input);
+
+// Shown once, straight after a login is created or its password is reset.
+public sealed record IssuedCredentials(
+    string FullName, string InstitutionCode, string LoginName, string TemporaryPassword, string BackUrl);

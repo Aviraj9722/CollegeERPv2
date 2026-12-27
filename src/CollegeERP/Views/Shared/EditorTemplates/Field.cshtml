@@ -1,0 +1,15 @@
+@model string
+@* Label, input and error message for one text field. Optional view data: help, autocomplete. *@
+@{
+    var help = ViewData["help"] as string;
+    var helpId = help is null ? null : Html.IdForModel() + "-help";
+}
+<div class="mb-3">
+    <label asp-for="@Model" class="form-label"></label>
+    <input asp-for="@Model" class="form-control" autocomplete="@(ViewData["autocomplete"] ?? "off")" aria-describedby="@helpId" />
+    @if (help is not null)
+    {
+        <div id="@helpId" class="form-text">@help</div>
+    }
+    <span asp-validation-for="@Model"></span>
+</div>

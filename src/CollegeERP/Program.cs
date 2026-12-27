@@ -1,0 +1,123 @@
+using System.Text.Encodings.Web;
+using System.Text.Unicode;
+using CollegeERP.Data;
+using CollegeERP.Models;
+using CollegeERP.Services;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.WebEncoders;
+
+var builder = WebApplication.CreateBuilder(args);
+
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    Console.Error.WriteLine("The setting ConnectionStrings:DefaultConnection is missing. See README.md, \"Run it on your computer\".");
+    return 1;
+}
+
+builder.Services.AddControllersWithViews();
+// Write Marathi, Hindi and other scripts as they are. HTML-sensitive characters are still escaped.
+builder.Services.Configure<WebEncoderOptions>(options =>
+    options.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(connectionString));
+
+builder.Services
+    .AddIdentity<AppUser, IdentityRole>(options =>
+    {
+        options.Password.RequiredLength = 8;
+        options.Password.RequireDigit = false;
+        options.Password.RequireLowercase = false;
+        options.Password.RequireUppercase = false;
+        options.Password.RequireNonAlphanumeric = false;
+        options.Lockout.MaxFailedAccessAttempts = 5;
+        options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
+    })
+    .AddEntityFrameworkStores<AppDbContext>()
+    .AddDefaultTokenProviders()
+    .AddSignInManager<AppSignInManager>()
+    .AddClaimsPrincipalFactory<AppClaimsPrincipalFactory>()
+    .AddPasswordValidator<NotLoginNameValidator>();
+
+// Check the user, the roles and the institution on every request, so removed access stops at once.
+builder.Services.Configure<SecurityStampValidatorOptions>(options => options.ValidationInterval = TimeSpan.Zero);
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.Cookie.Name = "CollegeERP";
+    options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
+        ? CookieSecurePolicy.SameAsRequest
+        : CookieSecurePolicy.Always;
+    options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
+    options.SlidingExpiration = true;
+    options.AccessDeniedPath = "/access-denied";
+    options.Events.OnRedirectToLogin = context =>
+    {
+        var request = context.Request;
+        var query = QueryString.Empty;
+        if (context.HttpContext.Items.ContainsKey(AppSignInManager.SuspendedItem))
+        {
+            query = query.Add("suspended", "true");
+        }
+        else if (HttpMethods.IsGet(request.Method))
+        {
+            query = query.Add("returnUrl", request.PathBase + request.Path + request.QueryString);
+        }
+
+        var page = request.Path.StartsWithSegments("/admin") ? "/admin/login" : "/login";
+        context.Response.Redirect(request.PathBase + page + query);
+        return Task.CompletedTask;
+    };
+});
+
+// Every page needs a signed-in user unless it says [AllowAnonymous].
+builder.Services.AddAuthorizationBuilder()
+    .SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
+
+builder.Services.AddScoped<ICurrentInstitution, CurrentInstitution>();
+builder.Services.AddScoped<IInstitutionService, InstitutionService>();
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<SetupCommand>();
+
+var app = builder.Build();
+
+if (args.FirstOrDefault() == "setup")
+{
+    await using var scope = app.Services.CreateAsyncScope();
+    return await scope.ServiceProvider.GetRequiredService<SetupCommand>().RunAsync();
+}
+
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/error");
+    app.UseHsts();
+    app.UseHttpsRedirection();
+}
+
+app.UseStatusCodePagesWithReExecute("/error/{0}");
+app.UseStaticFiles();
+app.UseRouting();
+app.UseAuthentication();
+
+// A temporary password must be changed before anything else can be opened.
+app.Use(async (context, next) =>
+{
+    if (context.User.HasClaim(AppClaims.MustChangePassword, "true") &&
+        !context.Request.Path.StartsWithSegments("/account/change-password") &&
+        !context.Request.Path.StartsWithSegments("/account/logout"))
+    {
+        context.Response.Redirect(context.Request.PathBase + "/account/change-password");
+        return;
+    }
+
+    await next();
+});
+
+app.UseAuthorization();
+app.MapControllers();
+app.Run();
+return 0;
+
+public partial class Program;

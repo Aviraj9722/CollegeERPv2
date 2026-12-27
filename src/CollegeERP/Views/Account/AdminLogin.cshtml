@@ -1,0 +1,12 @@
+@model AdminLoginInput
+@{ ViewData["Title"] = "Platform admin sign in"; }
+<div class="sign-in card card-body">
+    <h1 class="h3 mb-3">Platform admin sign in</h1>
+    <form asp-action="AdminLogin" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+        <input type="hidden" asp-for="ReturnUrl" />
+        @Html.EditorFor(m => m.Email, "Field", new { autocomplete = "username" })
+        @Html.EditorFor(m => m.Password, "Field", new { autocomplete = "current-password" })
+        <button class="btn btn-primary w-100" type="submit">Sign in</button>
+    </form>
+</div>

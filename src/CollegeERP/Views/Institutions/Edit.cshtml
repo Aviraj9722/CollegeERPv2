@@ -1,0 +1,30 @@
+@model InstitutionEditPage
+@{ ViewData["Title"] = "Edit institution"; }
+<div class="form-page">
+    <h1 class="h3">@Model.Institution.Name</h1>
+    <p class="text-muted">Institution code: @Model.Institution.Code</p>
+    <form asp-action="Edit" asp-route-id="@Model.Institution.Id" method="post" class="card card-body mb-4">
+        <div class="mb-3">
+            <label asp-for="Input.Type" class="form-label"></label>
+            <select asp-for="Input.Type" asp-items="Html.GetEnumSelectList<InstitutionType>()" class="form-select"></select>
+            <span asp-validation-for="Input.Type"></span>
+        </div>
+        <partial name="_InstitutionFields" for="Input" />
+        <div>
+            <button class="btn btn-primary" type="submit">Save</button>
+            <a class="btn btn-link" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+    <h2 class="h5">Administrators</h2>
+    <ul class="list-group">
+        @foreach (var user in Model.Administrators)
+        {
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>@user.FullName (<code>@user.LoginName</code>)@(user.IsActive ? "" : ", deactivated")</span>
+                <form asp-action="ResetPassword" asp-route-id="@Model.Institution.Id" asp-route-userId="@user.Id" method="post">
+                    <button class="btn btn-sm btn-outline-secondary" type="submit" aria-label="Reset password of @user.FullName">Reset password</button>
+                </form>
+            </li>
+        }
+    </ul>
+</div>
