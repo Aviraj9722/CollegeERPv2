@@ -3,14 +3,14 @@
 ## 1. Stack and project
 
 - [x] 1.1 Agree the language, framework and database access, and verify that `CLAUDE.md` states each choice
-- [ ] 1.2 Choose the hosting with the owner, and verify that `README.md` states where the application, its settings and its uploaded files will live
+- [x] 1.2 Choose the hosting with the owner, and verify that `README.md` states where the application, its settings and its uploaded files will live
 - [x] 1.3 Create the application skeleton with build and test commands, and verify that both pass
 - [x] 1.4 Write `README.md` with setup steps, and verify that the application runs by following them
 
 ## 2. Configuration and database
 
 - [x] 2.1 Read the database connection from settings outside the repository, and stop startup with the name of a missing setting
-- [ ] 2.2 Create a database login limited to `CollegeERPv2` and use it instead of `sa`, and verify that it cannot read any other database on the server
+- [x] 2.2 Create a database login limited to `CollegeERPv2` and use it instead of `sa`, and verify that it cannot read any other database on the server
 - [x] 2.3 Set up versioned migrations, and verify that the first one is applied to `CollegeERPv2`
 - [x] 2.4 Verify by test that a missing database setting stops startup and that the message names it without any secret value
 - [x] 2.5 Add a script that applies and undoes all migrations on a separate SQL Server test database, and verify that both directions succeed and that it refuses to run on `CollegeERPv2`
@@ -32,7 +32,7 @@
 
 ## 5. Integration check
 
-- [ ] 5.1 Run the application on `CollegeERPv2` with the limited login, and verify that it starts, that sign-in works and that an edit appears in the history
+- [x] 5.1 Run the application on `CollegeERPv2` with the limited login, and verify that it starts, that sign-in works and that an edit appears in the history
 
 ## Workflow follow-up
 

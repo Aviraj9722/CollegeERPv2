@@ -54,6 +54,14 @@ Uploaded files get a random name in a private folder and are served only through
 
 The automated tests use an in-memory SQLite database, which is fast but does not run the migrations. A separate check applies and undoes the migrations on a SQL Server test database, never on `CollegeERPv2`.
 
+### 7. Hosted on one local computer for now
+
+The owner chose to run the application and SQL Server on the local computer, with the database `CollegeERPv2` only. Settings stay in .NET user secrets, and uploaded files in the folder of the `FileStorage:Folder` setting. Hosting on the internet is a later decision.
+
+### 8. One limited database login
+
+The login `CollegeERPv2App` may read, write and change tables in `CollegeERPv2`, because the setup command applies migrations with the same connection. It has no rights in any other database of an application.
+
 ## Data Model
 
 | Table | Key columns |

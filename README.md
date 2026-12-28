@@ -51,6 +51,27 @@ You need the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) and 
    dotnet run --project src/CollegeERP
    ```
 
+7. Give the application its own database login, so that it can reach only `CollegeERPv2` and no other database on the server. Then restart it:
+
+   ```
+   powershell -ExecutionPolicy Bypass -File scripts/create-database-login.ps1
+   ```
+
+   The script makes a random password and saves it in your user secrets. Never use `sa` for the application.
+
+## Where it runs
+
+For now the application runs on one office computer, and is not open to the internet:
+
+| Part | Where |
+| --- | --- |
+| Application | This folder, started with `dotnet run`, at http://localhost:5291 |
+| Database | `CollegeERPv2` on SQL Server on the same computer |
+| Settings and passwords | .NET user secrets of the Windows user who starts it |
+| Uploaded files | The folder in `FileStorage:Folder` |
+
+Back up the database, the uploaded files and the `IdentityNumbers:Key` setting. Before real schools use it over the internet, choose a server with HTTPS and a SQL Server edition licensed for that use. The Developer edition is only for development and testing.
+
 ## Try the flow
 
 1. Sign in as platform admin and add an institution with its first administrator. Copy the temporary password, which is shown once.
