@@ -16,14 +16,14 @@
 
 ## 3. Reports
 
-- [ ] 3.1 Build the shared report engine with screen, Excel and PDF output, and verify that totals match in all three
-- [ ] 3.2 Build the five standard student reports, and verify each against a prepared data set
-- [ ] 3.3 Check PDF output with Marathi and Hindi names, and verify that letters are joined correctly
-- [ ] 3.4 Write a year-end promotion guide, and verify it by promoting a test class
+- [x] 3.1 Build the shared report engine with screen, Excel and PDF output, and verify that totals match in all three
+- [x] 3.2 Build the five standard student reports, and verify each against a prepared data set
+- [x] 3.3 Check PDF output with Marathi and Hindi names, and verify that letters are joined correctly
+- [x] 3.4 Write a year-end promotion guide, and verify it by promoting a test class
 
 ## 4. Integration check
 
-- [ ] 4.1 Run one school and one college through two academic years, and verify enrolments, numbers and reports for both
+- [x] 4.1 Run one school and one college through two academic years, and verify enrolments, numbers and reports for both
 
 ## Workflow follow-up
 

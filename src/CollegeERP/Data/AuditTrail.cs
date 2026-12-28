@@ -146,7 +146,9 @@ public static class AuditTrail
         [nameof(NumberSeries.StartNumber)] = "First number",
         [nameof(NumberSeries.ResetRule)] = "Start again from the first number",
         [nameof(UserModule.UserId)] = "User",
-        [nameof(UserModule.Module)] = "Module"
+        [nameof(UserModule.Module)] = "Module",
+        [nameof(ExportFormat)] = "File type",
+        [nameof(CategoryGrouping)] = "Group by"
     };
 
     // Parts of a student are recorded in the history of the student, with the part before the field: StudentGuardian.Name.
@@ -268,6 +270,10 @@ public static class AuditTrail
 
     public static AuditEntry Viewed(Guid institutionId, string? actorId, string entity, string id, string field) =>
         Create(institutionId, actorId, AuditAction.Viewed, entity, id, new() { [field] = new(Hidden, Hidden) });
+
+    public static AuditEntry Exported(Guid institutionId, string? actorId, string report, string name, IReadOnlyDictionary<string, string?> filters) =>
+        Create(institutionId, actorId, AuditAction.Exported, report, name,
+            filters.Where(f => f.Value is not null).ToDictionary(f => f.Key, f => new AuditChange(null, f.Value)));
 
     // Roles are kept in a separate table, but belong to the history of the user.
     private static async Task<List<AuditEntry>> RoleEntriesAsync(

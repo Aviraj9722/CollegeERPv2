@@ -2,7 +2,7 @@
 
 An office system for schools and colleges. Many institutions share one application, and each sees only its own data.
 
-Built so far: sign-in, institutions, user management, academic setup, student admission, enrolment and moving to the next year. It uses .NET 8, ASP.NET Core MVC, Entity Framework Core and SQL Server.
+Built so far: sign-in, institutions, user management, academic setup, student admission, enrolment, moving to the next year and student reports. It uses .NET 8, ASP.NET Core MVC, Entity Framework Core and SQL Server.
 
 ## Run it on your computer
 
@@ -56,7 +56,7 @@ You need the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) and 
 1. Sign in as platform admin and add an institution with its first administrator. Copy the temporary password, which is shown once.
 2. Sign out, open `/login`, and sign in with the institution code, login name and temporary password.
 3. Choose a new password, then add users under **Users**.
-4. To admit students, switch on **Students** on the institution's page as platform admin. Then follow the [admission guide](docs/admission-guide.md).
+4. To admit students, switch on **Students** on the institution's page as platform admin. Then follow the [admission guide](docs/admission-guide.md), and at the end of the year the [year-end guide](docs/year-end-guide.md).
 
 | Who | Can do |
 | --- | --- |
@@ -111,4 +111,4 @@ GitHub looks for passwords and keys in every push and pull request, and marks it
 
 ## Not built yet
 
-Student reports, copying a setup to a new year, holidays, starting setups, institution logos, and staff profiles and documents. Attendance, fees and the other modules are planned in `openspec/changes/`.
+Copying a setup to a new year, holidays, starting setups, institution logos, and staff profiles and documents. Attendance, fees and the other modules are planned in `openspec/changes/`.

@@ -138,6 +138,8 @@ public sealed class TranslationTests
             (admin, "/students/promotions", "अगले वर्ष में ले जाना", "पुढील वर्षात नेणे"),
             (admin, $"/students/promotions/create?from={year}&level={level}", "Primary – Class 1 को अगले वर्ष में ले जाएँ", "Primary – Class 1 पुढील वर्षात न्या"),
             (admin, "/students", "नया प्रवेश", "नवीन प्रवेश"),
+            (admin, "/students/reports", "रिपोर्ट", "अहवाल"),
+            (admin, "/students/reports/Category", "समूह का आधार", "गटाचा आधार"),
             (admin, "/students/create", "व्यक्तिगत जानकारी", "वैयक्तिक माहिती"),
             (owner, "/admin/institutions", "संस्था जोड़ें", "संस्था जोडा"),
             (owner, "/admin/institutions/create", "जूनियर कॉलेज", "कनिष्ठ महाविद्यालय"),

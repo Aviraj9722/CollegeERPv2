@@ -1,0 +1,9 @@
+@{ ViewData["Title"] = Localizer["Reports"].Value; }
+<h1 class="h3 mb-3">@Localizer["Reports"]</h1>
+<div class="list-group mb-3 form-page">
+    @foreach (var kind in Enum.GetValues<StudentReport>())
+    {
+        <a class="list-group-item list-group-item-action" href="~/students/reports/@kind">@Localizer.NameOf(kind)</a>
+    }
+</div>
+<a class="btn btn-link" href="~/students">@Localizer["Back"]</a>

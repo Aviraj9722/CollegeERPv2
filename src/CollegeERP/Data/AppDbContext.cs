@@ -72,6 +72,10 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, ICurrentInstit
     public void RecordView(Student student, string field) =>
         AuditEntries.Add(AuditTrail.Viewed(student.InstitutionId, user.Id, nameof(Student), student.Id.ToString(), field));
 
+    // Records that somebody took a report out of the application, and with which filters. Saved with the next SaveChangesAsync.
+    public void RecordExport(string report, string name, IReadOnlyDictionary<string, string?> filters) =>
+        AuditEntries.Add(AuditTrail.Exported(institution.Id, user.Id, report, name, filters));
+
     // Would skip the checks above.
     public override int SaveChanges(bool acceptAllChangesOnSuccess) =>
         throw new NotSupportedException("Use SaveChangesAsync.");

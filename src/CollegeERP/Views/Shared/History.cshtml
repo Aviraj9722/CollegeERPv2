@@ -18,6 +18,8 @@
         (nameof(Student.Gender), _) => Words<Gender>(value),
         (nameof(StudentAddress.AddressKind), _) => Words<AddressKind>(value),
         (nameof(Student.Status), _) => Words<StudentStatus>(value),
+        (nameof(ExportFormat), _) => Words<ExportFormat>(value),
+        (nameof(CategoryGrouping), _) => Words<CategoryGrouping>(value),
         (nameof(Enrolment.Outcome), _) => Words<EnrolmentOutcome>(value),
         (nameof(StudentGuardian.IsMainContact) or nameof(EnrolmentSubject.IsOptional), _) => value == bool.TrueString ? Localizer["Yes"] : Localizer["No"],
         (nameof(Student.DateOfBirth) or nameof(Enrolment.AdmissionDate) or nameof(Student.LeavingDate), _) => DateOnly.ParseExact(value, "yyyy-MM-dd").ToString("dd MMM yyyy"),

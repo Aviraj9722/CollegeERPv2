@@ -1680,4 +1680,52 @@
   <data name="The student is no longer counted in the class. All records stay." xml:space="preserve">
     <value>विद्यार्थी अब कक्षा में नहीं गिना जाता। सभी रिकॉर्ड बने रहते हैं।</value>
   </data>
+  <data name="Reports" xml:space="preserve">
+    <value>रिपोर्ट</value>
+  </data>
+  <data name="Class list by roll number" xml:space="preserve">
+    <value>रोल नंबर के अनुसार कक्षा सूची</value>
+  </data>
+  <data name="Students by subject" xml:space="preserve">
+    <value>विषय के अनुसार विद्यार्थी</value>
+  </data>
+  <data name="Students by category, caste and religion" xml:space="preserve">
+    <value>श्रेणी, जाति और धर्म के अनुसार विद्यार्थी</value>
+  </data>
+  <data name="Students by social reservation" xml:space="preserve">
+    <value>सामाजिक आरक्षण के अनुसार विद्यार्थी</value>
+  </data>
+  <data name="Students by gender" xml:space="preserve">
+    <value>लिंग के अनुसार विद्यार्थी</value>
+  </data>
+  <data name="Excel file" xml:space="preserve">
+    <value>एक्सेल फ़ाइल</value>
+  </data>
+  <data name="PDF file" xml:space="preserve">
+    <value>पीडीएफ़ फ़ाइल</value>
+  </data>
+  <data name="Group by" xml:space="preserve">
+    <value>समूह का आधार</value>
+  </data>
+  <data name="Exported" xml:space="preserve">
+    <value>एक्सपोर्ट किया गया</value>
+  </data>
+  <data name="Not filled in" xml:space="preserve">
+    <value>भरा नहीं गया</value>
+  </data>
+  <data name="Total: {0}" xml:space="preserve">
+    <value>कुल: {0}</value>
+  </data>
+  <data name="Grand total: {0}" xml:space="preserve">
+    <value>कुल योग: {0}</value>
+  </data>
+  <data name="Some students are in more than one group. The grand total counts each student once." xml:space="preserve">
+    <value>कुछ विद्यार्थी एक से अधिक समूहों में हैं। कुल योग में हर विद्यार्थी एक ही बार गिना जाता है।</value>
+  </data>
+  <data name="No enrolled students match these choices." xml:space="preserve">
+    <value>इन विकल्पों से मेल खाने वाला कोई नामांकित विद्यार्थी नहीं है।</value>
+  </data>
+  <data name="Who exported this report" xml:space="preserve">
+    <value>यह रिपोर्ट किसने एक्सपोर्ट की</value>
+  </data>
 </root>

@@ -1680,4 +1680,52 @@
   <data name="The student is no longer counted in the class. All records stay." xml:space="preserve">
     <value>विद्यार्थी आता वर्गात मोजला जात नाही. सर्व नोंदी राहतात.</value>
   </data>
+  <data name="Reports" xml:space="preserve">
+    <value>अहवाल</value>
+  </data>
+  <data name="Class list by roll number" xml:space="preserve">
+    <value>हजेरी क्रमांकानुसार वर्ग यादी</value>
+  </data>
+  <data name="Students by subject" xml:space="preserve">
+    <value>विषयानुसार विद्यार्थी</value>
+  </data>
+  <data name="Students by category, caste and religion" xml:space="preserve">
+    <value>प्रवर्ग, जात आणि धर्मानुसार विद्यार्थी</value>
+  </data>
+  <data name="Students by social reservation" xml:space="preserve">
+    <value>सामाजिक आरक्षणानुसार विद्यार्थी</value>
+  </data>
+  <data name="Students by gender" xml:space="preserve">
+    <value>लिंगानुसार विद्यार्थी</value>
+  </data>
+  <data name="Excel file" xml:space="preserve">
+    <value>एक्सेल फाइल</value>
+  </data>
+  <data name="PDF file" xml:space="preserve">
+    <value>पीडीएफ फाइल</value>
+  </data>
+  <data name="Group by" xml:space="preserve">
+    <value>गटाचा आधार</value>
+  </data>
+  <data name="Exported" xml:space="preserve">
+    <value>एक्सपोर्ट केले</value>
+  </data>
+  <data name="Not filled in" xml:space="preserve">
+    <value>भरलेले नाही</value>
+  </data>
+  <data name="Total: {0}" xml:space="preserve">
+    <value>एकूण: {0}</value>
+  </data>
+  <data name="Grand total: {0}" xml:space="preserve">
+    <value>एकूण बेरीज: {0}</value>
+  </data>
+  <data name="Some students are in more than one group. The grand total counts each student once." xml:space="preserve">
+    <value>काही विद्यार्थी एकापेक्षा जास्त गटांत आहेत. एकूण बेरजेत प्रत्येक विद्यार्थी एकदाच मोजला जातो.</value>
+  </data>
+  <data name="No enrolled students match these choices." xml:space="preserve">
+    <value>या निवडींशी जुळणारा कोणीही नोंदणी केलेला विद्यार्थी नाही.</value>
+  </data>
+  <data name="Who exported this report" xml:space="preserve">
+    <value>हा अहवाल कोणी एक्सपोर्ट केला</value>
+  </data>
 </root>

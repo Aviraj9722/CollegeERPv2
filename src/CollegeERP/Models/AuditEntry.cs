@@ -10,7 +10,8 @@ public enum AuditAction
     [Display(Name = "Deactivated")] Deactivated,
     [Display(Name = "Password changed")] PasswordChanged,
     [Display(Name = "Viewed")] Viewed,
-    [Display(Name = "Deleted")] Deleted
+    [Display(Name = "Deleted")] Deleted,
+    [Display(Name = "Exported")] Exported
 }
 
 // Written by AppDbContext in the same save as the change. Never edited or deleted.
