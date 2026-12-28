@@ -69,7 +69,7 @@ public sealed class StudentReportService(
             return null;
         }
 
-        var file = files.Create(report, format);
+        var file = await files.CreateAsync(report, format);
         db.RecordExport(nameof(StudentReport), kind.ToString(), new Dictionary<string, string?>
         {
             [nameof(ExportFormat)] = format.ToString(),

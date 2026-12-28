@@ -1,5 +1,10 @@
+using System.Net;
 using CollegeERP.Models;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace CollegeERP.Tests;
 
@@ -96,6 +101,66 @@ public sealed class SignInTests
         await app.WithDbAsync(db => db.Users.Where(u => u.LoginName == "office")
             .ExecuteUpdateAsync(s => s.SetProperty(u => u.LockoutEnd, past)));
         (await app.NewBrowser().LoginAsync("AAA", "office", TestApp.Password)).ShouldRedirectTo("/");
+    }
+
+    [Fact]
+    public async Task Thirty_first_attempt_in_a_minute_from_one_address_is_refused()
+    {
+        using var app = await TestApp.StartAsync();
+        await app.InstitutionAdminAsync("AAA");
+        await using var server = app.WithWebHostBuilder(builder => builder.ConfigureServices(services => services.AddSingleton<IStartupFilter, AddressFromHeader>()));
+        Browser From(string address)
+        {
+            var client = server.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+            client.DefaultRequestHeaders.Add(AddressFromHeader.Name, address);
+            return new Browser(client);
+        }
+
+        Task<int> FailuresAsync() => app.WithDbAsync(db => db.Users.Where(u => u.LoginName == "office").Select(u => u.AccessFailedCount).SingleAsync());
+
+        // Many accounts, and both pages.
+        var guesser = From("10.0.0.1");
+        for (var i = 0; i < 15; i++)
+        {
+            await (await guesser.LoginAsync("AAA", "user" + i, "Password1")).ShouldShowAsync(Failed);
+            await (await guesser.PostAsync("/admin/login", "/admin/login", ("Email", $"a{i}@example.com"), ("Password", "Password1"))).ShouldShowAsync(Failed);
+        }
+
+        foreach (var (language, message) in new[]
+        {
+            ("en", "There were too many sign-in attempts from this network. Wait one minute and try again."),
+            ("hi", "एक मिनट रुककर फिर से कोशिश करें।"), ("mr", "एक मिनिट थांबून पुन्हा प्रयत्न करा.")
+        })
+        {
+            await guesser.ChooseAsync(language);
+            var refused = await guesser.LoginAsync("AAA", "office", "wrong password");
+            Assert.Equal(HttpStatusCode.TooManyRequests, refused.StatusCode);
+            Assert.Contains(message, WebUtility.HtmlDecode(await refused.Content.ReadAsStringAsync()));
+        }
+
+        // The password was not checked: a wrong one is not counted, and the right one does not help.
+        Assert.Equal(0, await FailuresAsync());
+        Assert.Equal(HttpStatusCode.TooManyRequests, (await guesser.LoginAsync("AAA", "office", TestApp.Password)).StatusCode);
+        Assert.Equal(HttpStatusCode.TooManyRequests,
+            (await guesser.PostAsync("/admin/login", "/admin/login", ("Email", TestApp.AdminEmail), ("Password", TestApp.Password))).StatusCode);
+
+        (await From("10.0.0.2").LoginAsync("AAA", "office", TestApp.Password)).ShouldRedirectTo("/");
+    }
+
+    // The test server has no network, so a header stands in for the address.
+    private sealed class AddressFromHeader : IStartupFilter
+    {
+        public const string Name = "Test-Address";
+
+        public Action<IApplicationBuilder> Configure(Action<IApplicationBuilder> next) => app =>
+        {
+            app.Use((context, following) =>
+            {
+                context.Connection.RemoteIpAddress = IPAddress.Parse(context.Request.Headers[Name].ToString());
+                return following();
+            });
+            next(app);
+        };
     }
 
     [Fact]

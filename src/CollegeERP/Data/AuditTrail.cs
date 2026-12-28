@@ -147,6 +147,11 @@ public static class AuditTrail
         [nameof(NumberSeries.ResetRule)] = "Start again from the first number",
         [nameof(UserModule.UserId)] = "User",
         [nameof(UserModule.Module)] = "Module",
+        [nameof(Institution.LogoFileId)] = "Logo",
+        [nameof(Institution.StampFileId)] = "Stamp",
+        [nameof(StaffProfile.EmployeeNo)] = "Employee number",
+        [nameof(StaffProfile.Designation)] = "Designation",
+        [nameof(StaffDocument.StaffProfileId)] = "Staff member",
         [nameof(ExportFormat)] = "File type",
         [nameof(CategoryGrouping)] = "Group by"
     };

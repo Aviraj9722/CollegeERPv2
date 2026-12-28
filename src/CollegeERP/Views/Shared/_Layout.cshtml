@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body class="bg-light">
-    <nav class="navbar navbar-expand-md navbar-dark bg-primary mb-4" aria-label="@Localizer["Main menu"]">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4" aria-label="@Localizer["Main menu"]">
         <div class="container">
             <a class="navbar-brand" href="~/">College ERP</a>
             @if (signedIn)
@@ -45,6 +45,7 @@
                         {
                             <li class="nav-item"><a class="nav-link @Active("/setup")" href="~/setup">@Localizer["Setup"]</a></li>
                             <li class="nav-item"><a class="nav-link @Active("/institution/users")" href="~/institution/users">@Localizer["Users"]</a></li>
+                            <li class="nav-item"><a class="nav-link @Active("/institution/staff")" href="~/institution/staff">@Localizer["Staff"]</a></li>
                             <li class="nav-item"><a class="nav-link @Active("/institution/profile")" href="~/institution/profile">@Localizer["Institution profile"]</a></li>
                         }
                     </ul>
@@ -52,7 +53,7 @@
                     {
                         <partial name="_LanguageSwitcher" />
                     }
-                    <ul class="navbar-nav align-items-md-center ms-md-3">
+                    <ul class="navbar-nav align-items-lg-center ms-lg-3">
                         @if (!mustChange)
                         {
                             <li class="nav-item"><a class="nav-link @Active("/account/profile")" href="~/account/profile">@User.FindFirst(AppClaims.FullName)?.Value</a></li>

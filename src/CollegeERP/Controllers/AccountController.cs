@@ -4,6 +4,7 @@ using CollegeERP.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 
@@ -13,6 +14,9 @@ public sealed class AccountController(
     AppDbContext db, UserManager<AppUser> userManager, SignInManager<AppUser> signInManager,
     IStringLocalizer<SharedResource> localizer) : Controller
 {
+    // Shared by both sign-in pages. See Program.cs.
+    public const string SignInLimit = "sign-in";
+
     [HttpGet("/login"), AllowAnonymous]
     public IActionResult Login(string? returnUrl, bool suspended = false)
     {
@@ -24,7 +28,7 @@ public sealed class AccountController(
         return View(new LoginInput { ReturnUrl = returnUrl });
     }
 
-    [HttpPost("/login"), AllowAnonymous, ValidateAntiForgeryToken]
+    [HttpPost("/login"), AllowAnonymous, ValidateAntiForgeryToken, EnableRateLimiting(SignInLimit)]
     public async Task<IActionResult> Login(LoginInput input)
     {
         if (!ModelState.IsValid)
@@ -41,7 +45,7 @@ public sealed class AccountController(
     [HttpGet("/admin/login"), AllowAnonymous]
     public IActionResult AdminLogin(string? returnUrl) => View(new AdminLoginInput { ReturnUrl = returnUrl });
 
-    [HttpPost("/admin/login"), AllowAnonymous, ValidateAntiForgeryToken]
+    [HttpPost("/admin/login"), AllowAnonymous, ValidateAntiForgeryToken, EnableRateLimiting(SignInLimit)]
     public async Task<IActionResult> AdminLogin(AdminLoginInput input)
     {
         if (!ModelState.IsValid)

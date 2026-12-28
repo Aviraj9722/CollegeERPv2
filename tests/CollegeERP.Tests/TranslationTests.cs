@@ -109,6 +109,8 @@ public sealed class TranslationTests
         var institution = await app.WithDbAsync(db => db.Institutions.Select(i => i.Id).SingleAsync());
         var student = await app.AdmitAsync(admin, "AAA", "Asha");
         var (year, level) = await app.InInstitutionAsync("AAA", async db => (await db.AcademicYears.Select(y => y.Id).SingleAsync(), await db.Levels.Select(l => l.Id).SingleAsync()));
+        await admin.PostAsync("/institution/staff/create", "/institution/staff/create", ("Name", "Usha"));
+        var person = await app.InInstitutionAsync("AAA", db => db.StaffProfiles.Select(s => s.Id).SingleAsync());
         (Browser Browser, string Page, string Hindi, string Marathi)[] pages =
         [
             (app.NewBrowser(), "/login", "साइन इन करें", "साइन इन करा"),
@@ -117,10 +119,15 @@ public sealed class TranslationTests
             (admin, "/account/profile", "मेरी जानकारी", "माझी माहिती"),
             (admin, "/account/change-password", "पासवर्ड बदलें", "पासवर्ड बदला"),
             (admin, "/institution/profile", "संस्था की जानकारी", "संस्थेची माहिती"),
+            (admin, "/institution/profile", "मुहर", "शिक्का"),
             (admin, "/institution/users", "उपयोगकर्ता जोड़ें", "वापरकर्ता जोडा"),
             (admin, "/institution/users/create", "लेखापाल", "लेखापाल"),
             (admin, $"/institution/users/{clerk}", "लॉगिन नाम: clerk", "लॉगिन नाव: clerk"),
             (admin, $"/institution/users/{clerk}/history", "User clerk का इतिहास", "User clerk: इतिहास"),
+            (admin, "/institution/staff", "कर्मचारी जोड़ें", "कर्मचारी जोडा"),
+            (admin, "/institution/staff/create", "इस व्यक्ति का लॉगिन", "या व्यक्तीचे लॉगिन"),
+            (admin, $"/institution/staff/{person}", "ये दस्तावेज़ केवल प्रशासक खोल सकते हैं।", "ही कागदपत्रे फक्त प्रशासक उघडू शकतात."),
+            (admin, $"/institution/staff/{person}/edit", "कर्मचारी की जानकारी संपादित करें", "कर्मचाऱ्याची माहिती संपादित करा"),
             (admin, "/setup", "शैक्षणिक संरचना", "शैक्षणिक रचना"),
             (admin, "/setup/years", "शैक्षणिक वर्ष जोड़ें", "शैक्षणिक वर्ष जोडा"),
             (admin, "/setup/programmes", "सत्र पद्धतियाँ", "सत्र पद्धती"),

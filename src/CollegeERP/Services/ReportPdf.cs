@@ -8,9 +8,9 @@ using SkiaSharp.HarfBuzz;
 namespace CollegeERP.Services;
 
 // Draws one report on A4 pages. The font comes with the application, so Hindi and Marathi do not depend on the server.
-public sealed class ReportPdf(Report report, IStringLocalizer localizer)
+public sealed class ReportPdf(Report report, byte[]? logo, IStringLocalizer localizer)
 {
-    private const float Margin = 36, TextSize = 9, LineHeight = 13, CellPadding = 3;
+    private const float Margin = 36, TextSize = 9, LineHeight = 13, CellPadding = 3, LogoHeight = 48, LogoWidth = 160;
     private static readonly SKTypeface Regular = Load("Mukta-Regular.ttf"), Bold = Load("Mukta-Bold.ttf");
 
     private readonly bool _isWide = report.Columns.Count > 6;
@@ -167,6 +167,14 @@ public sealed class ReportPdf(Report report, IStringLocalizer localizer)
         }
 
         StartPage();
+        using var picture = logo is null ? null : SKImage.FromEncodedData(logo);
+        if (picture is not null)
+        {
+            var scale = Math.Min(LogoHeight / picture.Height, LogoWidth / picture.Width);
+            canvas.DrawImage(picture, SKRect.Create(Margin + CellPadding, y, picture.Width * scale, picture.Height * scale), new SKSamplingOptions(SKCubicResampler.Mitchell));
+            y += picture.Height * scale + 6;
+        }
+
         Line(report.Institution, true, 14, isInTable: false);
         Line(report.Title, true, 12, isInTable: false);
         foreach (var filter in report.Filters) Line($"{filter.Name}: {filter.Value}", false, isInTable: false);

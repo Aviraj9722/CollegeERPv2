@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace CollegeERP.Models;
 
@@ -28,6 +29,22 @@ public class InstitutionProfileInput
 
     [StringLength(500, ErrorMessage = ValidationMessages.MaxLength), Display(Name = "Affiliation details")]
     public string? Affiliation { get; set; }
+}
+
+// What an administrator edits. The files belong to the institution, so the platform admin cannot add them.
+public sealed class OwnInstitutionInput : InstitutionProfileInput
+{
+    [Display(Name = "Logo")]
+    public IFormFile? Logo { get; set; }
+
+    [Display(Name = "Stamp")]
+    public IFormFile? Stamp { get; set; }
+
+    [Display(Name = "Signature")]
+    public IFormFile? Signature { get; set; }
+
+    // Tells the page which pictures there are. Set by the controller, never by the browser.
+    [BindNever] public Institution? Saved { get; set; }
 }
 
 public class InstitutionEditInput : InstitutionProfileInput

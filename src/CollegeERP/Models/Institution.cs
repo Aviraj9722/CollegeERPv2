@@ -25,6 +25,11 @@ public sealed class Institution
     [MaxLength(256)] public string? Email { get; set; }
     [MaxLength(200)] public string? Website { get; set; }
     [MaxLength(500)] public string? Affiliation { get; set; }
+
+    // Pictures for printed documents.
+    public Guid? LogoFileId { get; set; }
+    public Guid? StampFileId { get; set; }
+    public Guid? SignatureFileId { get; set; }
     public bool IsActive { get; set; } = true;
     public DateTime CreatedUtc { get; set; } = DateTime.UtcNow;
 }

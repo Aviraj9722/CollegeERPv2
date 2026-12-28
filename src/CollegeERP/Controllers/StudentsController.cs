@@ -98,7 +98,7 @@ public sealed class StudentsController(
         this.Done(localizer, await documents.VerifyAsync(id, documentId), $"/students/{id}#documents", localizer["The document was marked as verified."]);
 
     [HttpGet("{id:guid}/documents/{documentId:guid}")]
-    public async Task<IActionResult> Document(Guid id, Guid documentId) => Send(await documents.OpenAsync(id, documentId));
+    public async Task<IActionResult> Document(Guid id, Guid documentId) => this.PrivateFile(await documents.OpenAsync(id, documentId));
 
     private async Task<IActionResult> SaveAsync(Guid? id, StudentInput input, bool send)
     {
@@ -142,22 +142,5 @@ public sealed class StudentsController(
         }
     }
 
-    private async Task<IActionResult> SendAsync(Guid? fileId) => Send(fileId is null ? null : await files.OpenAsync(fileId.Value));
-
-    private IActionResult Send(OpenedFile? opened)
-    {
-        if (opened is null)
-        {
-            return NotFound();
-        }
-
-        // The type comes from the content of the file. The browser must not guess another one, or keep a copy.
-        Response.Headers.XContentTypeOptions = "nosniff";
-        Response.Headers.CacheControl = "no-store";
-        Response.Headers.ContentDisposition = new Microsoft.Net.Http.Headers.ContentDispositionHeaderValue("inline")
-        {
-            FileNameStar = opened.File.FileName
-        }.ToString();
-        return File(opened.Content, opened.File.ContentType);
-    }
+    private async Task<IActionResult> SendAsync(Guid? fileId) => this.PrivateFile(fileId is null ? null : await files.OpenAsync(fileId.Value));
 }

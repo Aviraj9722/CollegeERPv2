@@ -216,7 +216,7 @@ public sealed class StudentRecordTests : IAsyncLifetime
         Assert.Equal(
         [
             "AcademicYear", "AdmissionFieldSetting", "CustomField", "Enrolment", "EnrolmentSubject", "InstitutionLabel", "Level", "LookupValue",
-            "NumberCounter", "NumberSeries", "PastEducation", "Programme", "PromotionBatch", "RequiredDocument", "Section", "StoredFile", "Student", "StudentAddress",
+            "NumberCounter", "NumberSeries", "PastEducation", "Programme", "PromotionBatch", "RequiredDocument", "Section", "StaffDocument", "StaffProfile", "StoredFile", "Student", "StudentAddress",
             "StudentCustomValue", "StudentDocument", "StudentGuardian", "StudentReservation", "Subject", "SubjectGroup", "SubjectGroupItem",
             "Term", "TermPattern", "UserModule"
         ], owned);

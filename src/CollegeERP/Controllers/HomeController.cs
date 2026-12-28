@@ -34,6 +34,11 @@ public sealed class HomeController(
             return View("Message", localizer["This page or record was not found."].Value);
         }
 
+        if (status == StatusCodes.Status429TooManyRequests)
+        {
+            return View("Message", localizer["There were too many sign-in attempts from this network. Wait one minute and try again."].Value);
+        }
+
         if (status is not null)
         {
             return View("Message", localizer["The request could not be completed. Go back, reload the page and try again."].Value);

@@ -2,7 +2,7 @@
 
 An office system for schools and colleges. Many institutions share one application, and each sees only its own data.
 
-Built so far: sign-in, institutions, user management, academic setup, student admission, enrolment, moving to the next year and student reports. It uses .NET 8, ASP.NET Core MVC, Entity Framework Core and SQL Server.
+Built so far: sign-in, institutions, user management, academic setup, staff profiles, student admission, enrolment, moving to the next year and student reports. It uses .NET 8, ASP.NET Core MVC, Entity Framework Core and SQL Server.
 
 ## Run it on your computer
 
@@ -72,17 +72,19 @@ For now the application runs on one office computer, and is not open to the inte
 
 Back up the database, the uploaded files and the `IdentityNumbers:Key` setting. Before real schools use it over the internet, choose a server with HTTPS and a SQL Server edition licensed for that use. The Developer edition is only for development and testing.
 
+The application allows 30 sign-in attempts a minute from one network address. Behind a proxy or load balancer, everybody seems to have the address of the proxy. Then configure ASP.NET Core forwarded headers for that proxy, or one person can block sign-in for all.
+
 ## Try the flow
 
 1. Sign in as platform admin and add an institution with its first administrator. Copy the temporary password, which is shown once.
 2. Sign out, open `/login`, and sign in with the institution code, login name and temporary password.
-3. Choose a new password, then add users under **Users**.
+3. Choose a new password, then follow the [administrator guide](docs/administrator-guide.md) to add users, staff and the logo.
 4. To admit students, switch on **Students** on the institution's page as platform admin. Then follow the [admission guide](docs/admission-guide.md), and at the end of the year the [year-end guide](docs/year-end-guide.md).
 
 | Who | Can do |
 | --- | --- |
 | Platform admin | Add, edit, suspend and activate institutions; switch their modules on and off; reset an administrator's password |
-| Administrator | Edit the institution profile; add, edit, deactivate and reactivate users; reset passwords; set up years, programmes, lists and the admission form; open every module of the institution |
+| Administrator | Edit the institution profile with logo, stamp and signature; keep staff profiles and documents; add, edit, deactivate and reactivate users; reset passwords; set up years, programmes, lists and the admission form; open every module of the institution |
 | Staff | Edit their own profile and password; open the modules that are ticked for them |
 | Accountant | Edit their own profile and password; see the student list without caste, religion or income |
 
@@ -132,4 +134,4 @@ GitHub looks for passwords and keys in every push and pull request, and marks it
 
 ## Not built yet
 
-Copying a setup to a new year, holidays, starting setups, institution logos, and staff profiles and documents. Attendance, fees and the other modules are planned in `openspec/changes/`.
+Copying a setup to a new year, holidays and starting setups. Attendance, fees and the other modules are planned in `openspec/changes/`.

@@ -1,7 +1,9 @@
 using System.Globalization;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
+using System.Threading.RateLimiting;
 using CollegeERP;
+using CollegeERP.Controllers;
 using CollegeERP.Data;
 using CollegeERP.Models;
 using CollegeERP.Services;
@@ -108,6 +110,16 @@ builder.Services.ConfigureApplicationCookie(options =>
     };
 });
 
+// Lockout protects one account. This stops one address from trying a common password on many accounts.
+// High enough for a school where everybody shares one address.
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy(AccountController.SignInLimit, context => RateLimitPartition.GetSlidingWindowLimiter(
+        context.Connection.RemoteIpAddress?.ToString() ?? "",
+        _ => new SlidingWindowRateLimiterOptions { PermitLimit = 30, Window = TimeSpan.FromMinutes(1), SegmentsPerWindow = 60 }));
+});
+
 // Every page needs a signed-in user unless it says [AllowAnonymous].
 builder.Services.AddAuthorizationBuilder()
     .SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
@@ -132,6 +144,7 @@ builder.Services.AddScoped<IStudentReportService, StudentReportService>();
 builder.Services.AddScoped<IStudentDocumentService, StudentDocumentService>();
 builder.Services.AddScoped<IInstitutionService, InstitutionService>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IStaffService, StaffService>();
 builder.Services.AddSingleton<IIdentityNumberProtector>(new IdentityNumberProtector(identityNumberKey!));
 builder.Services.AddScoped<SetupCommand>();
 
@@ -155,6 +168,7 @@ if (!app.Environment.IsDevelopment())
 app.UseStatusCodePagesWithReExecute("/error/{0}");
 app.UseStaticFiles();
 app.UseRouting();
+app.UseRateLimiter();
 app.UseAuthentication();
 
 // A temporary password must be changed before anything else can be opened.

@@ -1,14 +1,31 @@
 using System.Globalization;
 using ClosedXML.Excel;
+using CollegeERP.Data;
 using CollegeERP.Models;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 
 namespace CollegeERP.Services;
 
-public sealed class ReportFiles(IStringLocalizer<SharedResource> localizer) : IReportFiles
+public sealed class ReportFiles(
+    AppDbContext db, ICurrentInstitution institution, IFileStorage files, IStringLocalizer<SharedResource> localizer) : IReportFiles
 {
-    public byte[] Create(Report report, ExportFormat format) =>
-        format == ExportFormat.Excel ? CreateExcel(report) : new ReportPdf(report, localizer).Create();
+    public async Task<byte[]> CreateAsync(Report report, ExportFormat format) =>
+        format == ExportFormat.Excel ? CreateExcel(report) : new ReportPdf(report, await ReadLogoAsync(), localizer).Create();
+
+    private async Task<byte[]?> ReadLogoAsync()
+    {
+        var id = await db.Institutions.Where(i => i.Id == institution.Id).Select(i => i.LogoFileId).SingleAsync();
+        if (id is null || await files.OpenAsync(id.Value) is not { } logo)
+        {
+            return null;
+        }
+
+        await using var content = logo.Content;
+        using var memory = new MemoryStream();
+        await content.CopyToAsync(memory);
+        return memory.ToArray();
+    }
 
     private byte[] CreateExcel(Report report)
     {

@@ -43,6 +43,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, ICurrentInstit
     public DbSet<Enrolment> Enrolments => Set<Enrolment>();
     public DbSet<PromotionBatch> PromotionBatches => Set<PromotionBatch>();
     public DbSet<EnrolmentSubject> EnrolmentSubjects => Set<EnrolmentSubject>();
+    public DbSet<StaffProfile> StaffProfiles => Set<StaffProfile>();
+    public DbSet<StaffDocument> StaffDocuments => Set<StaffDocument>();
 
     private Guid? CurrentInstitutionId => institution.IdOrNull;
 
@@ -111,6 +113,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, ICurrentInstit
             // Set by the class. EF would otherwise also make up an InstitutionId for records that have it in a key.
             institution.Property(i => i.Id).ValueGeneratedNever();
             institution.HasIndex(i => i.Code).IsUnique();
+            // Like Refers below: the institution can only show its own files.
+            foreach (var image in new[] { nameof(Institution.LogoFileId), nameof(Institution.StampFileId), nameof(Institution.SignatureFileId) })
+            {
+                institution.HasOne<StoredFile>().WithMany().HasForeignKey(nameof(Institution.Id), image)
+                    .HasPrincipalKey(nameof(StoredFile.InstitutionId), nameof(StoredFile.Id)).OnDelete(DeleteBehavior.Restrict);
+            }
         });
 
         builder.Entity<AppUser>(user =>
@@ -215,6 +223,15 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, ICurrentInstit
         Refers<EnrolmentSubject, Student>(builder, nameof(IStudentOwned.StudentId));
         Refers<EnrolmentSubject, Enrolment>(builder, nameof(EnrolmentSubject.EnrolmentId), null, nameof(Enrolment.Subjects));
         Refers<EnrolmentSubject, Subject>(builder, nameof(EnrolmentSubject.SubjectId), nameof(EnrolmentSubject.Subject));
+
+        builder.Entity<StaffProfile>(staff =>
+        {
+            staff.HasOne<AppUser>().WithMany().HasForeignKey(s => s.UserId).OnDelete(DeleteBehavior.Restrict);
+            staff.HasIndex(s => new { s.InstitutionId, s.UserId }).IsUnique().HasFilter("[UserId] IS NOT NULL");
+            staff.HasIndex(s => new { s.InstitutionId, s.EmployeeNo }).IsUnique().HasFilter("[EmployeeNo] IS NOT NULL");
+        });
+        Refers<StaffDocument, StaffProfile>(builder, nameof(StaffDocument.StaffProfileId));
+        Refers<StaffDocument, StoredFile>(builder, nameof(StaffDocument.FileId), nameof(StaffDocument.File));
 
         foreach (var type in builder.Model.GetEntityTypes().Select(t => t.ClrType).Where(typeof(IInstitutionOwned).IsAssignableFrom).ToList())
         {

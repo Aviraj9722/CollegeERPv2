@@ -1,0 +1,32 @@
+@model StaffInput
+@{
+    var id = ViewData["Id"] as Guid?;
+    ViewData["Title"] = (id is null ? Localizer["Add staff member"] : Localizer["Edit staff member"]).Value;
+}
+<div class="form-page">
+    <h1 class="h3 mb-3">@ViewData["Title"]</h1>
+    <form asp-action="@(id is null ? "Create" : "Edit")" asp-route-id="@id" method="post" class="card card-body">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+        @Html.EditorFor(m => m.Name, "Field")
+        @Html.EditorFor(m => m.EmployeeNo, "Field")
+        @Html.EditorFor(m => m.Designation, "Field", new { help = Localizer["For example Teacher, Librarian or Clerk."].Value })
+        @Html.EditorFor(m => m.Phone, "Field")
+        @Html.EditorFor(m => m.Email, "Field")
+        @Html.EditorFor(m => m.Address, "Field")
+        <div class="mb-3">
+            <label asp-for="UserId" class="form-label"></label>
+            <select asp-for="UserId" class="form-select" aria-describedby="login-help">
+                <option value="">@Localizer["No login"]</option>
+                @foreach (var user in Model.AvailableUsers)
+                {
+                    <option value="@user.Id">@user.FullName (@user.LoginName)</option>
+                }
+            </select>
+            <div id="login-help" class="form-text">@Localizer["Only for people who use this application. Add their login under Users first."]</div>
+        </div>
+        <div>
+            <button class="btn btn-primary" type="submit">@Localizer["Save"]</button>
+            <a class="btn btn-link" href="@Url.Content("~/institution/staff" + (id is null ? "" : "/" + id))">@Localizer["Cancel"]</a>
+        </div>
+    </form>
+</div>

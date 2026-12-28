@@ -1,0 +1,30 @@
+@model IReadOnlyList<StaffListItem>
+@{ ViewData["Title"] = Localizer["Staff"].Value; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">@Localizer["Staff"]</h1>
+    <a class="btn btn-primary" asp-action="Create">@Localizer["Add staff member"]</a>
+</div>
+@if (Model.Count == 0)
+{
+    <p>@Localizer["Nobody has been added yet. Add everyone who works here, also people without a login."]</p>
+}
+else
+{
+    <div class="table-responsive card">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>@Localizer["Name"]</th><th>@Localizer["Employee number"]</th><th>@Localizer["Designation"]</th><th>@Localizer["Contact number"]</th><th>@Localizer["Login name"]</th></tr></thead>
+            <tbody>
+                @foreach (var person in Model)
+                {
+                    <tr>
+                        <td><a asp-action="Details" asp-route-id="@person.Id">@person.Name</a></td>
+                        <td>@person.EmployeeNo</td>
+                        <td>@person.Designation</td>
+                        <td>@person.Phone</td>
+                        <td>@(person.LoginName ?? Localizer["No login"].Value)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

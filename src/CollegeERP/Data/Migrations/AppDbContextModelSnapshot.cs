@@ -399,6 +399,9 @@ namespace CollegeERP.Data.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
+                    b.Property<Guid?>("LogoFileId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -407,6 +410,12 @@ namespace CollegeERP.Data.Migrations
                     b.Property<string>("Phone")
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
+
+                    b.Property<Guid?>("SignatureFileId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("StampFileId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Type")
                         .IsRequired()
@@ -421,6 +430,12 @@ namespace CollegeERP.Data.Migrations
 
                     b.HasIndex("Code")
                         .IsUnique();
+
+                    b.HasIndex("Id", "LogoFileId");
+
+                    b.HasIndex("Id", "SignatureFileId");
+
+                    b.HasIndex("Id", "StampFileId");
 
                     b.ToTable("Institutions");
                 });
@@ -809,6 +824,88 @@ namespace CollegeERP.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("Sections");
+                });
+
+            modelBuilder.Entity("CollegeERP.Models.StaffDocument", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("FileId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("InstitutionId")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("StaffProfileId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InstitutionId", "FileId");
+
+                    b.HasIndex("InstitutionId", "StaffProfileId");
+
+                    b.ToTable("StaffDocuments");
+                });
+
+            modelBuilder.Entity("CollegeERP.Models.StaffProfile", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Address")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("Designation")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("EmployeeNo")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<Guid>("InstitutionId")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("Phone")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("UserId")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("InstitutionId", "EmployeeNo")
+                        .IsUnique()
+                        .HasFilter("[EmployeeNo] IS NOT NULL");
+
+                    b.HasIndex("InstitutionId", "UserId")
+                        .IsUnique()
+                        .HasFilter("[UserId] IS NOT NULL");
+
+                    b.ToTable("StaffProfiles");
                 });
 
             modelBuilder.Entity("CollegeERP.Models.StoredFile", b =>
@@ -1651,6 +1748,27 @@ namespace CollegeERP.Data.Migrations
                     b.Navigation("Subject");
                 });
 
+            modelBuilder.Entity("CollegeERP.Models.Institution", b =>
+                {
+                    b.HasOne("CollegeERP.Models.StoredFile", null)
+                        .WithMany()
+                        .HasForeignKey("Id", "LogoFileId")
+                        .HasPrincipalKey("InstitutionId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("CollegeERP.Models.StoredFile", null)
+                        .WithMany()
+                        .HasForeignKey("Id", "SignatureFileId")
+                        .HasPrincipalKey("InstitutionId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("CollegeERP.Models.StoredFile", null)
+                        .WithMany()
+                        .HasForeignKey("Id", "StampFileId")
+                        .HasPrincipalKey("InstitutionId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
             modelBuilder.Entity("CollegeERP.Models.InstitutionLabel", b =>
                 {
                     b.HasOne("CollegeERP.Models.Institution", null)
@@ -1833,6 +1951,45 @@ namespace CollegeERP.Data.Migrations
                     b.Navigation("AcademicYear");
 
                     b.Navigation("Level");
+                });
+
+            modelBuilder.Entity("CollegeERP.Models.StaffDocument", b =>
+                {
+                    b.HasOne("CollegeERP.Models.Institution", null)
+                        .WithMany()
+                        .HasForeignKey("InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CollegeERP.Models.StoredFile", "File")
+                        .WithMany()
+                        .HasForeignKey("InstitutionId", "FileId")
+                        .HasPrincipalKey("InstitutionId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CollegeERP.Models.StaffProfile", null)
+                        .WithMany()
+                        .HasForeignKey("InstitutionId", "StaffProfileId")
+                        .HasPrincipalKey("InstitutionId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("File");
+                });
+
+            modelBuilder.Entity("CollegeERP.Models.StaffProfile", b =>
+                {
+                    b.HasOne("CollegeERP.Models.Institution", null)
+                        .WithMany()
+                        .HasForeignKey("InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CollegeERP.Models.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("CollegeERP.Models.StoredFile", b =>

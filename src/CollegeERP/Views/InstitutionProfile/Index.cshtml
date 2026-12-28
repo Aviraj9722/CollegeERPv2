@@ -1,9 +1,31 @@
-@model InstitutionProfileInput
-@{ ViewData["Title"] = Localizer["Institution profile"].Value; }
+@model OwnInstitutionInput
+@{
+    ViewData["Title"] = Localizer["Institution profile"].Value;
+    var saved = Model.Saved!;
+    (string Name, string Label, Guid? FileId)[] images =
+    [
+        (nameof(Model.Logo), Localizer["Logo"].Value, saved.LogoFileId),
+        (nameof(Model.Stamp), Localizer["Stamp"].Value, saved.StampFileId),
+        (nameof(Model.Signature), Localizer["Signature"].Value, saved.SignatureFileId)
+    ];
+}
 <div class="form-page">
     <h1 class="h3 mb-3">@Localizer["Institution profile"]</h1>
-    <form asp-action="Index" method="post" class="card card-body">
+    <form asp-action="Index" method="post" enctype="multipart/form-data" class="card card-body">
         <partial name="_InstitutionFields" />
+        <fieldset>
+            <legend class="h5">@Localizer["Pictures for printed documents"]</legend>
+            <p id="image-help" class="form-text mt-0">@Localizer["JPG or PNG, at most {0} MB.", FileStorage.MaxMegabytes] @Localizer["Leave a box empty to keep the saved picture."]</p>
+            @foreach (var (name, label, fileId) in images)
+            {
+                <div class="mb-3">
+                    <label class="form-label" for="@name">@label</label>
+                    @if (fileId is not null) {<div><img class="institution-image mb-2" src="~/institution/profile/images/@name" alt="@label" /></div>}
+                    <input class="form-control" type="file" id="@name" name="@name" accept="image/jpeg,image/png" aria-describedby="image-help" />
+                    @Html.ValidationMessage(name)
+                </div>
+            }
+        </fieldset>
         <div>
             <button class="btn btn-primary" type="submit">@Localizer["Save"]</button>
             <a class="btn btn-outline-secondary" asp-action="History">@Localizer["History"]</a>

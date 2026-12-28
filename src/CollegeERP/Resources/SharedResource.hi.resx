@@ -1728,4 +1728,67 @@
   <data name="Who exported this report" xml:space="preserve">
     <value>यह रिपोर्ट किसने एक्सपोर्ट की</value>
   </data>
+  <data name="Logo" xml:space="preserve">
+    <value>लोगो</value>
+  </data>
+  <data name="Stamp" xml:space="preserve">
+    <value>मुहर</value>
+  </data>
+  <data name="Pictures for printed documents" xml:space="preserve">
+    <value>छपने वाले दस्तावेज़ों के लिए चित्र</value>
+  </data>
+  <data name="Leave a box empty to keep the saved picture." xml:space="preserve">
+    <value>सहेजा हुआ चित्र रखने के लिए बॉक्स खाली छोड़ें।</value>
+  </data>
+  <data name="There were too many sign-in attempts from this network. Wait one minute and try again." xml:space="preserve">
+    <value>इस नेटवर्क से साइन इन की बहुत अधिक कोशिशें हुईं। एक मिनट रुककर फिर से कोशिश करें।</value>
+  </data>
+  <data name="Staff member" xml:space="preserve">
+    <value>कर्मचारी सदस्य</value>
+  </data>
+  <data name="Add staff member" xml:space="preserve">
+    <value>कर्मचारी जोड़ें</value>
+  </data>
+  <data name="Edit staff member" xml:space="preserve">
+    <value>कर्मचारी की जानकारी संपादित करें</value>
+  </data>
+  <data name="Employee number" xml:space="preserve">
+    <value>कर्मचारी संख्या</value>
+  </data>
+  <data name="Designation" xml:space="preserve">
+    <value>पदनाम</value>
+  </data>
+  <data name="For example Teacher, Librarian or Clerk." xml:space="preserve">
+    <value>जैसे शिक्षक, पुस्तकालय प्रभारी या क्लर्क।</value>
+  </data>
+  <data name="Login of this person" xml:space="preserve">
+    <value>इस व्यक्ति का लॉगिन</value>
+  </data>
+  <data name="No login" xml:space="preserve">
+    <value>लॉगिन नहीं है</value>
+  </data>
+  <data name="Only for people who use this application. Add their login under Users first." xml:space="preserve">
+    <value>केवल उन लोगों के लिए जो इस एप्लिकेशन का उपयोग करते हैं। पहले “उपयोगकर्ता” में उनका लॉगिन जोड़ें।</value>
+  </data>
+  <data name="Nobody has been added yet. Add everyone who works here, also people without a login." xml:space="preserve">
+    <value>अभी कोई नहीं जोड़ा गया है। यहाँ काम करने वाले सभी लोगों को जोड़ें, बिना लॉगिन वालों को भी।</value>
+  </data>
+  <data name="Only administrators can open these documents." xml:space="preserve">
+    <value>ये दस्तावेज़ केवल प्रशासक खोल सकते हैं।</value>
+  </data>
+  <data name="The employee number {0} is already in use." xml:space="preserve">
+    <value>कर्मचारी संख्या {0} पहले से उपयोग में है।</value>
+  </data>
+  <data name="Choose a login from the list." xml:space="preserve">
+    <value>सूची से लॉगिन चुनें।</value>
+  </data>
+  <data name="Resume" xml:space="preserve">
+    <value>बायोडाटा</value>
+  </data>
+  <data name="Identity document" xml:space="preserve">
+    <value>पहचान पत्र</value>
+  </data>
+  <data name="Certificate" xml:space="preserve">
+    <value>प्रमाणपत्र</value>
+  </data>
 </root>
