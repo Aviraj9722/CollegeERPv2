@@ -1,0 +1,30 @@
+{
+  "order": 3,
+  "name": "Junior college",
+  "type": "JuniorCollege",
+  "words": { "Programme": "Stream", "Level": "Class", "Section": "Division", "Term": "Term", "EnrolmentNumber": "General register number", "RollNumber": "Roll number", "Guardian": "Parent" },
+  "termPatterns": [{ "name": "Annual", "termCount": 1 }],
+  "programmes": [
+    {
+      "name": "Arts", "code": "ARTS", "termPattern": "Annual",
+      "levels": [{ "name": "Class 11", "code": "11" }, { "name": "Class 12", "code": "12" }]
+    },
+    {
+      "name": "Commerce", "code": "COM", "termPattern": "Annual",
+      "levels": [{ "name": "Class 11", "code": "11" }, { "name": "Class 12", "code": "12" }]
+    },
+    {
+      "name": "Science", "code": "SCI", "termPattern": "Annual",
+      "levels": [{ "name": "Class 11", "code": "11" }, { "name": "Class 12", "code": "12" }]
+    }
+  ],
+  "lists": {
+    "Category": ["General", "EWS", "OBC", "SC", "ST"],
+    "Religion": ["Hindu", "Muslim", "Christian", "Sikh", "Buddhist", "Jain", "Other"],
+    "BloodGroup": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"],
+    "SocialReservation": ["Person with disability", "Ex-serviceman's ward", "Freedom fighter's ward", "Sports"],
+    "Relation": ["Mother", "Father", "Grandparent", "Brother", "Sister", "Husband", "Other"],
+    "DocumentType": ["Birth certificate", "Aadhaar card", "Caste certificate", "Leaving certificate", "Class 10 mark sheet"],
+    "PaymentMode": ["Cash", "UPI", "Card", "Bank transfer", "Cheque", "Demand draft"]
+  }
+}

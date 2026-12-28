@@ -1,6 +1,10 @@
 @using CollegeERP.Data
 @model HistoryPage
+@inject IInstitutionSettings Settings
 @{
+    // The platform admin has no institution, and sees the usual words.
+    var words = await Settings.GetWordsAsync();
+    string Name(string text) => words.Find(text) ?? Localizer[text];
     ViewData["Title"] = Localizer["History"].Value;
     string Label(Enum value) => Localizer.NameOf(value);
     string Words<TEnum>(string value) where TEnum : struct, Enum => string.Join(", ", value.Split(',').Select(v => Label(Enum.Parse<TEnum>(v))));
@@ -8,8 +12,8 @@
     string FieldName(string field)
     {
         var parts = field.Split('.');
-        var name = Localizer[AuditTrail.Labels.GetValueOrDefault(parts[^1], parts[^1])].Value;
-        return parts.Length == 1 ? name : $"{Localizer[AuditTrail.Parts[parts[0]]]} – {name}";
+        var name = Name(AuditTrail.Labels.GetValueOrDefault(parts[^1], parts[^1]));
+        return parts.Length == 1 ? name : $"{Name(AuditTrail.Parts[parts[0]])} – {name}";
     }
     string Show(string path, string? value) => (path.Split('.')[^1], value) switch
     {

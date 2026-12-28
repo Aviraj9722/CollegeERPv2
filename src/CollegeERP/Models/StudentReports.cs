@@ -4,7 +4,7 @@ namespace CollegeERP.Models;
 
 public enum StudentReport
 {
-    [Display(Name = "Class list by roll number")] ClassList,
+    [Display(Name = "Class list")] ClassList,
     [Display(Name = "Students by subject")] Subject,
     [Display(Name = "Students by category, caste and religion")] Category,
     [Display(Name = "Students by social reservation")] Reservation,

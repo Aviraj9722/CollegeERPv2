@@ -16,7 +16,7 @@
             {
                 <a class="list-group-item list-group-item-action" href="~/setup/levels/@level.Id">
                     @level.Order. <strong>@level.Name</strong> @level.Code
-                    @if (level.IsFinal) {<span class="badge bg-info text-dark">@Localizer["Final level"]</span>}
+                    @if (level.IsFinal) {<span class="badge bg-info text-dark">@Localizer["Final {0}", words[Word.Level]]</span>}
                     @if (!level.IsActive) {<span class="badge bg-secondary">@Localizer["Inactive"]</span>}
                 </a>
             }

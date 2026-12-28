@@ -17,6 +17,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, ICurrentInstit
     public DbSet<UserModule> UserModules => Set<UserModule>();
     public DbSet<StoredFile> StoredFiles => Set<StoredFile>();
     public DbSet<AcademicYear> AcademicYears => Set<AcademicYear>();
+    public DbSet<CalendarDay> CalendarDays => Set<CalendarDay>();
     public DbSet<TermPattern> TermPatterns => Set<TermPattern>();
     public DbSet<Term> Terms => Set<Term>();
     public DbSet<Programme> Programmes => Set<Programme>();
@@ -145,6 +146,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, ICurrentInstit
         });
 
         builder.Entity<AcademicYear>().HasIndex(y => new { y.InstitutionId, y.Name }).IsUnique();
+        builder.Entity<CalendarDay>().HasIndex(d => new { d.InstitutionId, d.AcademicYearId, d.Date }).IsUnique();
+        Refers<CalendarDay, AcademicYear>(builder, nameof(CalendarDay.AcademicYearId), nameof(CalendarDay.AcademicYear));
         builder.Entity<TermPattern>().HasIndex(p => new { p.InstitutionId, p.Name }).IsUnique();
         builder.Entity<Term>().HasIndex(t => new { t.InstitutionId, t.AcademicYearId, t.TermPatternId, t.Order }).IsUnique();
         builder.Entity<Programme>().HasIndex(p => new { p.InstitutionId, p.Code }).IsUnique();

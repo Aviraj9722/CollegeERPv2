@@ -1,0 +1,30 @@
+{
+  "order": 4,
+  "name": "Degree college",
+  "type": "College",
+  "words": { "Programme": "Course", "Level": "Year", "Section": "Division", "Term": "Semester", "EnrolmentNumber": "Enrolment number", "RollNumber": "Roll number", "Guardian": "Guardian" },
+  "termPatterns": [{ "name": "Semester", "termCount": 2 }],
+  "programmes": [
+    {
+      "name": "BA", "code": "BA", "termPattern": "Semester",
+      "levels": [{ "name": "First Year", "code": "1" }, { "name": "Second Year", "code": "2" }, { "name": "Third Year", "code": "3" }]
+    },
+    {
+      "name": "BCom", "code": "BCOM", "termPattern": "Semester",
+      "levels": [{ "name": "First Year", "code": "1" }, { "name": "Second Year", "code": "2" }, { "name": "Third Year", "code": "3" }]
+    },
+    {
+      "name": "BSc", "code": "BSC", "termPattern": "Semester",
+      "levels": [{ "name": "First Year", "code": "1" }, { "name": "Second Year", "code": "2" }, { "name": "Third Year", "code": "3" }]
+    }
+  ],
+  "lists": {
+    "Category": ["General", "EWS", "OBC", "SC", "ST"],
+    "Religion": ["Hindu", "Muslim", "Christian", "Sikh", "Buddhist", "Jain", "Other"],
+    "BloodGroup": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"],
+    "SocialReservation": ["Person with disability", "Ex-serviceman's ward", "Freedom fighter's ward", "Sports"],
+    "Relation": ["Mother", "Father", "Grandparent", "Brother", "Sister", "Husband", "Other"],
+    "DocumentType": ["Birth certificate", "Aadhaar card", "Caste certificate", "Leaving certificate", "Migration certificate", "Class 10 mark sheet", "Class 12 mark sheet"],
+    "PaymentMode": ["Cash", "UPI", "Card", "Bank transfer", "Cheque", "Demand draft"]
+  }
+}

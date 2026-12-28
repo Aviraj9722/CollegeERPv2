@@ -137,7 +137,7 @@ public sealed class EnrolmentService(AppDbContext db, INumberSeriesService numbe
         var wanted = enrolments.ToDictionary(e => e, e => numbers.TryGetValue(e.Id, out var number) ? number : e.RollNumber);
         if (wanted.Values.FirstOrDefault(n => n is < 1 or > 99999) is { } wrong)
         {
-            return ServiceResult<object>.Fail("{0} is not a possible roll number. Use 1 to 99999.", wrong);
+            return ServiceResult<object>.Fail("{0} is not a possible number. Use 1 to 99999.", wrong);
         }
 
         return wanted.Values.Where(n => n is not null).GroupBy(n => n).FirstOrDefault(g => g.Count() > 1)?.Key is { } twice

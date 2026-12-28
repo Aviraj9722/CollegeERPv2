@@ -24,7 +24,7 @@
         }
         @if (Model.Patterns.Count == 0)
         {
-            <div class="alert alert-info">@Localizer["First add a term pattern, for example Semester with 2 terms."]</div>
+            <div class="alert alert-info">@Localizer["First add a term pattern, for example Semester with 2 parts."]</div>
         }
         else
         {
@@ -37,14 +37,14 @@
     </div>
     <div class="col-lg-6">
         <h2 class="h5">@Localizer["Term patterns"]</h2>
-        <p class="text-muted">@Localizer["How the academic year is divided, for example Annual with 1 term or Semester with 2."]</p>
+        <p class="text-muted">@Localizer["How the academic year is divided, for example Annual with 1 part or Semester with 2."]</p>
         @if (Model.Patterns.Count > 0)
         {
             <ul class="list-group mb-3">
                 @foreach (var pattern in Model.Patterns)
                 {
                     <li class="list-group-item d-flex justify-content-between align-items-center">
-                        <span>@pattern.Name – @Localizer["Number of terms"]: @pattern.TermCount</span>
+                        <span>@pattern.Name – @words[Word.Term]: @pattern.TermCount</span>
                         <form action="~/setup/term-patterns/@pattern.Id/delete" method="post">
                             @Html.AntiForgeryToken()
                             <button class="btn btn-sm btn-outline-danger" type="submit" aria-label="@Localizer["Delete {0}", pattern.Name]">@Localizer["Delete"]</button>
@@ -56,7 +56,7 @@
         <form action="~/setup/term-patterns" method="post" class="card card-body">
             @Html.AntiForgeryToken()
             @Html.EditorFor(m => m.NewPattern.Name, "Field")
-            @Html.EditorFor(m => m.NewPattern.TermCount, "Field")
+            @Html.EditorFor(m => m.NewPattern.TermCount, "Field", new { label = Localizer["Number of {0}", words[Word.Term]].Value })
             <div><button class="btn btn-primary" type="submit">@Localizer["Add"]</button></div>
         </form>
     </div>

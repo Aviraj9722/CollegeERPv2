@@ -9,7 +9,8 @@ namespace CollegeERP.Controllers;
 [Authorize(Roles = RoleNames.Administrator)]
 [Route("/setup")]
 public sealed class SubjectsController(
-    ISubjectService subjects, IAcademicYearService years, IStructureService structure, IStringLocalizer<SharedResource> localizer) : Controller
+    ISubjectService subjects, IAcademicYearService years, IStructureService structure, IInstitutionSettings settings,
+    IStringLocalizer<SharedResource> localizer) : Controller
 {
     private const string Subjects = "/setup/subjects";
     private const string Groups = "/setup/subject-groups";
@@ -59,14 +60,14 @@ public sealed class SubjectsController(
     public Task<IActionResult> CreateGroup(Guid yearId) => ShowGroupAsync(null, yearId, new SubjectGroupInput());
 
     [HttpPost("years/{yearId:guid}/subject-groups/create"), ValidateAntiForgeryToken]
-    public Task<IActionResult> CreateGroup(Guid yearId, [Bind(Prefix = "Input")] SubjectGroupInput input)
+    public async Task<IActionResult> CreateGroup(Guid yearId, [Bind(Prefix = "Input")] SubjectGroupInput input)
     {
         if (input.LevelId is null)
         {
-            ModelState.AddModelError("Input.LevelId", localizer[ValidationMessages.Required, localizer["Level"]]);
+            ModelState.AddModelError("Input.LevelId", localizer[ValidationMessages.Required, (await settings.GetWordsAsync())[Word.Level]]);
         }
 
-        return SaveGroupAsync(null, yearId, input);
+        return await SaveGroupAsync(null, yearId, input);
     }
 
     [HttpGet("subject-groups/{id:guid}")]

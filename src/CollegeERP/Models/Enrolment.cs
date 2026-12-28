@@ -62,5 +62,5 @@ public enum RollOrder
 {
     [Display(Name = "By name")] Name,
     [Display(Name = "By admission date")] AdmissionDate,
-    [Display(Name = "By enrolment number")] EnrolmentNumber
+    [Display(Name = "Enrolment number")] EnrolmentNumber
 }

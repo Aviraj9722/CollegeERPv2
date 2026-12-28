@@ -906,8 +906,8 @@
   <data name="Admission form" xml:space="preserve">
     <value>प्रवेश फ़ॉर्म</value>
   </data>
-  <data name="Name, date of birth, gender, academic year and level are always asked. Choose what happens with the other fields. Hiding a field keeps the values that are already saved." xml:space="preserve">
-    <value>नाम, जन्म तिथि, लिंग, शैक्षणिक वर्ष और स्तर हमेशा पूछे जाते हैं। बाकी जानकारी के लिए चुनें कि क्या करना है। छिपाने पर पहले से सहेजे गए मान बने रहते हैं।</value>
+  <data name="Name, date of birth, gender, academic year and {0} are always asked. Choose what happens with the other fields. Hiding a field keeps the values that are already saved." xml:space="preserve">
+    <value>नाम, जन्म तिथि, लिंग, शैक्षणिक वर्ष और {0} हमेशा पूछे जाते हैं। बाकी जानकारी के लिए चुनें कि क्या करना है। छिपाने पर पहले से सहेजे गए मान बने रहते हैं।</value>
   </data>
   <data name="Extra fields" xml:space="preserve">
     <value>अतिरिक्त जानकारियाँ</value>
@@ -990,8 +990,8 @@
   <data name="First add the document types." xml:space="preserve">
     <value>पहले दस्तावेज़ों के प्रकार जोड़ें।</value>
   </data>
-  <data name="Write the word your institution uses. It appears on menus and forms, in every language. Leave a field empty to use the usual word." xml:space="preserve">
-    <value>आपकी संस्था जो शब्द उपयोग करती है, वह लिखें। यह हर भाषा में मेनू और फ़ॉर्म पर दिखता है। सामान्य शब्द के लिए खाली छोड़ें।</value>
+  <data name="Write the word your institution uses. It appears on menus, forms and reports, in every language. Leave a field empty to use the usual word." xml:space="preserve">
+    <value>आपकी संस्था जो शब्द उपयोग करती है, वह लिखें। यह हर भाषा में मेनू, फ़ॉर्म और रिपोर्ट पर दिखता है। सामान्य शब्द के लिए खाली छोड़ें।</value>
   </data>
   <data name="Usual words" xml:space="preserve">
     <value>सामान्य शब्द</value>
@@ -1026,14 +1026,14 @@
   <data name="Make active" xml:space="preserve">
     <value>सक्रिय करें</value>
   </data>
-  <data name="First add a term pattern, for example Semester with 2 terms." xml:space="preserve">
-    <value>पहले सत्र पद्धति जोड़ें, जैसे 2 सत्रों वाला सेमेस्टर।</value>
+  <data name="First add a term pattern, for example Semester with 2 parts." xml:space="preserve">
+    <value>पहले सत्र पद्धति जोड़ें, जैसे 2 भागों वाला सेमेस्टर।</value>
   </data>
   <data name="Term patterns" xml:space="preserve">
     <value>सत्र पद्धतियाँ</value>
   </data>
-  <data name="How the academic year is divided, for example Annual with 1 term or Semester with 2." xml:space="preserve">
-    <value>शैक्षणिक वर्ष कैसे बँटा है, जैसे 1 सत्र वाला वार्षिक या 2 सत्रों वाला सेमेस्टर।</value>
+  <data name="How the academic year is divided, for example Annual with 1 part or Semester with 2." xml:space="preserve">
+    <value>शैक्षणिक वर्ष कैसे बँटा है, जैसे 1 भाग वाला वार्षिक या 2 भागों वाला सेमेस्टर।</value>
   </data>
   <data name="First add an academic year." xml:space="preserve">
     <value>पहले शैक्षणिक वर्ष जोड़ें।</value>
@@ -1050,8 +1050,8 @@
   <data name="Close this year" xml:space="preserve">
     <value>यह वर्ष बंद करें</value>
   </data>
-  <data name="Terms appear here after you add a term pattern." xml:space="preserve">
-    <value>सत्र पद्धति जोड़ने के बाद सत्र यहाँ दिखेंगे।</value>
+  <data name="They appear here after you add a term pattern." xml:space="preserve">
+    <value>सत्र पद्धति जोड़ने के बाद वे यहाँ दिखेंगे।</value>
   </data>
   <data name="Add academic year" xml:space="preserve">
     <value>शैक्षणिक वर्ष जोड़ें</value>
@@ -1233,14 +1233,14 @@
   <data name="{0} is full: it has {1} students and a capacity of {2}." xml:space="preserve">
     <value>{0} भर गया है: इसमें {1} विद्यार्थी हैं और क्षमता {2} है।</value>
   </data>
-  <data name="The roll number {0} is already used in this class." xml:space="preserve">
-    <value>रोल नंबर {0} इस कक्षा में पहले से किसी के पास है।</value>
+  <data name="The number {0} is already used in this class." xml:space="preserve">
+    <value>नंबर {0} इस कक्षा में पहले से किसी के पास है।</value>
   </data>
-  <data name="{0} is not a possible roll number. Use 1 to 99999." xml:space="preserve">
-    <value>{0} रोल नंबर नहीं हो सकता। 1 से 99999 तक की संख्या लिखें।</value>
+  <data name="{0} is not a possible number. Use 1 to 99999." xml:space="preserve">
+    <value>{0} नंबर नहीं हो सकता। 1 से 99999 तक की संख्या लिखें।</value>
   </data>
-  <data name="The roll numbers were saved." xml:space="preserve">
-    <value>रोल नंबर सहेजे गए।</value>
+  <data name="The numbers were saved." xml:space="preserve">
+    <value>नंबर सहेजे गए।</value>
   </data>
   <data name="Everyone in this class now has the subjects of {0}." xml:space="preserve">
     <value>इस कक्षा के सभी विद्यार्थियों को अब {0} के विषय मिल गए हैं।</value>
@@ -1305,8 +1305,8 @@
   <data name="By admission date" xml:space="preserve">
     <value>प्रवेश तिथि के अनुसार</value>
   </data>
-  <data name="By enrolment number" xml:space="preserve">
-    <value>नामांकन क्रमांक के अनुसार</value>
+  <data name="By {0}" xml:space="preserve">
+    <value>{0} के अनुसार</value>
   </data>
   <data name="Not in this group" xml:space="preserve">
     <value>इस समूह में नहीं</value>
@@ -1380,8 +1380,8 @@
   <data name="Choose subjects" xml:space="preserve">
     <value>विषय चुनें</value>
   </data>
-  <data name="Save roll numbers" xml:space="preserve">
-    <value>रोल नंबर सहेजें</value>
+  <data name="Save the numbers" xml:space="preserve">
+    <value>नंबर सहेजें</value>
   </data>
   <data name="Number the whole class" xml:space="preserve">
     <value>पूरी कक्षा को नंबर दें</value>
@@ -1395,8 +1395,8 @@
   <data name="Subjects for the whole class" xml:space="preserve">
     <value>पूरी कक्षा के विषय</value>
   </data>
-  <data name="There is no subject group for this level and year. An administrator can add one under Setup." xml:space="preserve">
-    <value>इस स्तर और वर्ष के लिए कोई विषय समूह नहीं है। एडमिन इसे सेटअप में जोड़ सकते हैं।</value>
+  <data name="There is no subject group for this class and year. An administrator can add one under Setup." xml:space="preserve">
+    <value>इस कक्षा और वर्ष के लिए कोई विषय समूह नहीं है। एडमिन इसे सेटअप में जोड़ सकते हैं।</value>
   </data>
   <data name="Gives everyone the compulsory subjects of this group. Subjects that are not in the group are removed." xml:space="preserve">
     <value>सभी को इस समूह के अनिवार्य विषय देता है। जो विषय समूह में नहीं हैं, वे हटा दिए जाते हैं।</value>
@@ -1407,8 +1407,8 @@
   <data name="Classes" xml:space="preserve">
     <value>कक्षाएँ</value>
   </data>
-  <data name="There are no classes yet. An administrator can add years, programmes and levels under Setup." xml:space="preserve">
-    <value>अभी कोई कक्षा नहीं है। एडमिन सेटअप में वर्ष, कार्यक्रम और स्तर जोड़ सकते हैं।</value>
+  <data name="There are no classes yet. An administrator can add them under Setup." xml:space="preserve">
+    <value>अभी कोई कक्षा नहीं है। एडमिन इन्हें सेटअप में जोड़ सकते हैं।</value>
   </data>
   <data name="Full" xml:space="preserve">
     <value>भरा हुआ</value>
@@ -1422,8 +1422,8 @@
   <data name="{0} (no {1})" xml:space="preserve">
     <value>{0} ({1} के बिना)</value>
   </data>
-  <data name="In another class the roll number starts empty. In another level the subjects are removed too." xml:space="preserve">
-    <value>दूसरी कक्षा में रोल नंबर खाली हो जाता है। दूसरे स्तर में विषय भी हटा दिए जाते हैं।</value>
+  <data name="In another class, {0} starts empty. In another {1}, the subjects are removed too." xml:space="preserve">
+    <value>दूसरी कक्षा में {0} खाली हो जाता है। {1} बदलने पर विषय भी हटा दिए जाते हैं।</value>
   </data>
   <data name="Place the student here anyway." xml:space="preserve">
     <value>फिर भी विद्यार्थी को यहीं रखें।</value>
@@ -1497,8 +1497,8 @@
   <data name="A change here does not change students who already have their subjects. Apply the group to the class again for that." xml:space="preserve">
     <value>यहाँ का बदलाव उन विद्यार्थियों पर लागू नहीं होता जिन्हें विषय मिल चुके हैं। उसके लिए समूह को कक्षा पर फिर से लागू करें।</value>
   </data>
-  <data name="A group lists the subjects that students of one level take in one year, and how many optional ones they choose." xml:space="preserve">
-    <value>समूह में एक स्तर के विद्यार्थियों के एक वर्ष के विषय होते हैं, और यह भी कि वे कितने वैकल्पिक विषय चुनते हैं।</value>
+  <data name="A group lists the subjects that students of one {0} take in one academic year, and how many optional ones they choose." xml:space="preserve">
+    <value>समूह में एक {0} के विद्यार्थियों के एक शैक्षणिक वर्ष के विषय होते हैं, और यह भी कि वे कितने वैकल्पिक विषय चुनते हैं।</value>
   </data>
   <data name="Make {0} inactive" xml:space="preserve">
     <value>{0} को निष्क्रिय करें</value>
@@ -1596,8 +1596,8 @@
   <data name="There is no later academic year that is open, so nobody can move up or repeat. An administrator can add one under Setup." xml:space="preserve">
     <value>बाद का कोई खुला शैक्षणिक वर्ष नहीं है, इसलिए कोई आगे नहीं बढ़ सकता और न उसी स्तर में रह सकता है। एडमिन इसे सेटअप में जोड़ सकते हैं।</value>
   </data>
-  <data name="There is no level after {0}, so nobody can move up. An administrator can add it, or mark {0} as the final level, under Setup." xml:space="preserve">
-    <value>{0} के बाद कोई स्तर नहीं है, इसलिए कोई आगे नहीं बढ़ सकता। एडमिन सेटअप में नया स्तर जोड़ सकते हैं या {0} को अंतिम स्तर बना सकते हैं।</value>
+  <data name="Nothing comes after {0}, so nobody can move up. An administrator can add what comes next, or mark {0} as final, under Setup." xml:space="preserve">
+    <value>{0} के बाद कुछ नहीं है, इसलिए कोई आगे नहीं बढ़ सकता। एडमिन सेटअप में अगला जोड़ सकते हैं या {0} को अंतिम बना सकते हैं।</value>
   </data>
   <data name="There is nobody left to move." xml:space="preserve">
     <value>अब ले जाने के लिए कोई विद्यार्थी बाकी नहीं है।</value>
@@ -1608,17 +1608,17 @@
   <data name="Students who move up go to {0}" xml:space="preserve">
     <value>आगे बढ़ने वाले विद्यार्थी यहाँ जाएँगे: {0}</value>
   </data>
-  <data name="It has no sections in the new year yet. The students are placed in the level, and can get a section later." xml:space="preserve">
-    <value>नए वर्ष में इसका अभी कोई अनुभाग नहीं है। विद्यार्थियों को स्तर में रखा जाता है और अनुभाग बाद में दिया जा सकता है।</value>
+  <data name="{0}: there is none in the new year yet. The students can get one later." xml:space="preserve">
+    <value>{0}: नए वर्ष में अभी कोई नहीं है। विद्यार्थियों को बाद में दिया जा सकता है।</value>
   </data>
-  <data name="Students without a section" xml:space="preserve">
-    <value>बिना अनुभाग के विद्यार्थी</value>
+  <data name="Students without {0}" xml:space="preserve">
+    <value>बिना {0} के विद्यार्थी</value>
   </data>
   <data name="From {0} to" xml:space="preserve">
     <value>{0} से यहाँ</value>
   </data>
-  <data name="No section" xml:space="preserve">
-    <value>कोई अनुभाग नहीं</value>
+  <data name="No {0}" xml:space="preserve">
+    <value>{0} नहीं</value>
   </data>
   <data name="Already enrolled in {0}" xml:space="preserve">
     <value>{0} में नामांकन पहले से है</value>
@@ -1632,8 +1632,8 @@
   <data name="For students who leave or complete" xml:space="preserve">
     <value>छोड़ने या पूर्ण करने वाले विद्यार्थियों के लिए</value>
   </data>
-  <data name="Students who repeat go to the section with the same name. Roll numbers and subjects start empty in the new year. Enrolment numbers stay the same." xml:space="preserve">
-    <value>उसी स्तर में रहने वाले विद्यार्थी उसी नाम के अनुभाग में जाते हैं। नए वर्ष में रोल नंबर और विषय खाली होते हैं। नामांकन क्रमांक वही रहता है।</value>
+  <data name="Students who repeat go to the {0} with the same name. {1} and subjects start empty in the new year. {2} stays the same." xml:space="preserve">
+    <value>दोहराने वाले विद्यार्थी उसी नाम के {0} में जाते हैं। नए वर्ष में {1} और विषय खाली होते हैं। {2} वही रहता है।</value>
   </data>
   <data name="Save the outcome" xml:space="preserve">
     <value>निर्णय सहेजें</value>
@@ -1644,8 +1644,8 @@
   <data name="Every student of this year has an outcome." xml:space="preserve">
     <value>इस वर्ष के हर विद्यार्थी का निर्णय हो चुका है।</value>
   </data>
-  <data name="Choose a whole level here. For one section, open it under Classes." xml:space="preserve">
-    <value>यहाँ पूरा स्तर चुनें। एक अनुभाग के लिए उसे कक्षाएँ में खोलें।</value>
+  <data name="Choose a whole {0} here. For one {1}, open it under Classes." xml:space="preserve">
+    <value>यहाँ पूरा {0} चुनें। केवल एक {1} के लिए उसे कक्षाएँ में खोलें।</value>
   </data>
   <data name="Done so far" xml:space="preserve">
     <value>अब तक किया गया</value>
@@ -1656,8 +1656,8 @@
   <data name="Undo" xml:space="preserve">
     <value>वापस लें</value>
   </data>
-  <data name="The new enrolments are removed, with their roll numbers and subjects. The students are in their old class again." xml:space="preserve">
-    <value>नए नामांकन उनके रोल नंबर और विषयों के साथ हटा दिए जाते हैं। विद्यार्थी फिर से अपनी पुरानी कक्षा में होते हैं।</value>
+  <data name="The new enrolments are removed, with their numbers and subjects. The students are in their old class again." xml:space="preserve">
+    <value>नए नामांकन उनके नंबर और विषयों के साथ हटा दिए जाते हैं। विद्यार्थी फिर से अपनी पुरानी कक्षा में होते हैं।</value>
   </data>
   <data name="Undo this promotion" xml:space="preserve">
     <value>यह कक्षोन्नति वापस लें</value>
@@ -1668,8 +1668,8 @@
   <data name="Recorded by mistake?" xml:space="preserve">
     <value>गलती से दर्ज हुआ?</value>
   </data>
-  <data name="The student goes back to the class. If somebody else has the roll number now, it starts empty." xml:space="preserve">
-    <value>विद्यार्थी वापस कक्षा में आ जाता है। यदि रोल नंबर अब किसी और के पास है, तो वह खाली रहता है।</value>
+  <data name="The student goes back to the class. If somebody else has the same {0} now, it starts empty." xml:space="preserve">
+    <value>विद्यार्थी वापस कक्षा में आ जाता है। यदि वही {0} अब किसी और के पास है, तो वह खाली रहता है।</value>
   </data>
   <data name="The student is still here" xml:space="preserve">
     <value>विद्यार्थी अभी भी यहीं है</value>
@@ -1683,8 +1683,8 @@
   <data name="Reports" xml:space="preserve">
     <value>रिपोर्ट</value>
   </data>
-  <data name="Class list by roll number" xml:space="preserve">
-    <value>रोल नंबर के अनुसार कक्षा सूची</value>
+  <data name="Class list" xml:space="preserve">
+    <value>कक्षा सूची</value>
   </data>
   <data name="Students by subject" xml:space="preserve">
     <value>विषय के अनुसार विद्यार्थी</value>
@@ -1790,5 +1790,125 @@
   </data>
   <data name="Certificate" xml:space="preserve">
     <value>प्रमाणपत्र</value>
+  </data>
+  <data name="Final {0}" xml:space="preserve">
+    <value>अंतिम {0}</value>
+  </data>
+  <data name="Working days" xml:space="preserve">
+    <value>कार्य दिवस</value>
+  </data>
+  <data name="Working days and holidays" xml:space="preserve">
+    <value>कार्य दिवस और छुट्टियाँ</value>
+  </data>
+  <data name="Holidays" xml:space="preserve">
+    <value>छुट्टियाँ</value>
+  </data>
+  <data name="Holiday" xml:space="preserve">
+    <value>छुट्टी</value>
+  </data>
+  <data name="Extra working day" xml:space="preserve">
+    <value>अतिरिक्त कार्य दिवस</value>
+  </data>
+  <data name="Last date" xml:space="preserve">
+    <value>अंतिम तिथि</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>विवरण</value>
+  </data>
+  <data name="Only for a holiday of several days." xml:space="preserve">
+    <value>केवल कई दिनों की छुट्टी के लिए।</value>
+  </data>
+  <data name="For example Diwali" xml:space="preserve">
+    <value>उदाहरण: दीवाली</value>
+  </data>
+  <data name="No holidays have been added yet." xml:space="preserve">
+    <value>अभी कोई छुट्टी नहीं जोड़ी गई है।</value>
+  </data>
+  <data name="The working days were saved." xml:space="preserve">
+    <value>कार्य दिवस सहेजे गए।</value>
+  </data>
+  <data name="The date was deleted." xml:space="preserve">
+    <value>तारीख हटाई गई।</value>
+  </data>
+  <data name="Choose at least one working day." xml:space="preserve">
+    <value>कम से कम एक कार्य दिवस चुनें।</value>
+  </data>
+  <data name="The last date cannot be before the first one." xml:space="preserve">
+    <value>अंतिम तिथि पहली तिथि से पहले नहीं हो सकती।</value>
+  </data>
+  <data name="The dates must be inside the academic year {0}." xml:space="preserve">
+    <value>तारीखें शैक्षणिक वर्ष {0} के अंदर होनी चाहिए।</value>
+  </data>
+  <data name="{0} is already in the list: {1}. Delete it first." xml:space="preserve">
+    <value>{0} सूची में पहले से है: {1}। पहले उसे हटाएँ।</value>
+  </data>
+  <data name="Some holidays are outside these dates. Delete them first." xml:space="preserve">
+    <value>कुछ छुट्टियाँ इन तारीखों के बाहर हैं। पहले उन्हें हटाएँ।</value>
+  </data>
+  <data name="Copy from another year" xml:space="preserve">
+    <value>दूसरे वर्ष से कॉपी करें</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>कॉपी करें</value>
+  </data>
+  <data name="Adds the same {0} list and subject groups to this year. What this year already has stays as it is. The other year does not change." xml:space="preserve">
+    <value>इस वर्ष में वही {0} सूची और विषय समूह जोड़ता है। इस वर्ष में जो पहले से है, वह वैसा ही रहता है। दूसरा वर्ष नहीं बदलता।</value>
+  </data>
+  <data name="Copied from {0}. {1}: {2}. Subject groups: {3}." xml:space="preserve">
+    <value>{0} से कॉपी किया गया। {1}: {2}। विषय समूह: {3}।</value>
+  </data>
+  <data name="Before you admit students" xml:space="preserve">
+    <value>विद्यार्थियों को प्रवेश देने से पहले</value>
+  </data>
+  <data name="Everything needed is there. You can admit students." xml:space="preserve">
+    <value>सब कुछ तैयार है। आप विद्यार्थियों को प्रवेश दे सकते हैं।</value>
+  </data>
+  <data name="To do" xml:space="preserve">
+    <value>बाकी है</value>
+  </data>
+  <data name="Add an academic year" xml:space="preserve">
+    <value>एक शैक्षणिक वर्ष जोड़ें</value>
+  </data>
+  <data name="Add at least one {0} with one {1}" xml:space="preserve">
+    <value>कम से कम एक {0} और उसमें एक {1} जोड़ें</value>
+  </data>
+  <data name="Ask your platform admin to switch on the Students module" xml:space="preserve">
+    <value>अपने प्लेटफ़ॉर्म एडमिन से विद्यार्थी मॉड्यूल चालू करने को कहें</value>
+  </data>
+  <data name="Starting setup" xml:space="preserve">
+    <value>शुरुआती सेटअप</value>
+  </data>
+  <data name="Adds the usual classes, terms, words and lists for your kind of institution. What you already have stays as it is, and you can change everything afterwards. This is possible until the first student is added." xml:space="preserve">
+    <value>आपकी तरह की संस्था के लिए सामान्य कक्षाएँ, सत्र, शब्द और सूचियाँ जोड़ता है। जो पहले से है, वह वैसा ही रहता है, और बाद में आप सब कुछ बदल सकते हैं। यह पहला विद्यार्थी जोड़ने तक ही संभव है।</value>
+  </data>
+  <data name="Kind of institution" xml:space="preserve">
+    <value>संस्था का प्रकार</value>
+  </data>
+  <data name="Use this setup" xml:space="preserve">
+    <value>यह सेटअप इस्तेमाल करें</value>
+  </data>
+  <data name="The starting setup was added: {0}. Check it and change what is different at your institution." xml:space="preserve">
+    <value>शुरुआती सेटअप जोड़ा गया: {0}। इसे जाँचें और जो आपकी संस्था में अलग है उसे बदलें।</value>
+  </data>
+  <data name="There are already students, so a starting setup can no longer be used. Change the setup on its own pages." xml:space="preserve">
+    <value>विद्यार्थी पहले से हैं, इसलिए अब शुरुआती सेटअप इस्तेमाल नहीं किया जा सकता। सेटअप को उसके पृष्ठों पर बदलें।</value>
+  </data>
+  <data name="Pre-primary and primary school" xml:space="preserve">
+    <value>पूर्व-प्राथमिक और प्राथमिक विद्यालय</value>
+  </data>
+  <data name="Secondary school" xml:space="preserve">
+    <value>माध्यमिक विद्यालय</value>
+  </data>
+  <data name="Degree college" xml:space="preserve">
+    <value>डिग्री कॉलेज</value>
+  </data>
+  <data name="Training institute" xml:space="preserve">
+    <value>प्रशिक्षण संस्थान</value>
+  </data>
+  <data name="Empty (add everything yourself)" xml:space="preserve">
+    <value>खाली (सब कुछ खुद जोड़ें)</value>
+  </data>
+  <data name="Number of {0}" xml:space="preserve">
+    <value>{0} की संख्या</value>
   </data>
 </root>

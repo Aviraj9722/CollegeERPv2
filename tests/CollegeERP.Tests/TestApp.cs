@@ -104,7 +104,7 @@ public sealed class TestApp : WebApplicationFactory<Program>
         {
             ("Input.FirstName", firstName), ("Input.DateOfBirth", "2020-04-05"), ("Input.Gender", "Female"),
             ("Input.AdmissionYearId", (await db.AcademicYears.SingleAsync(y => y.IsCurrent)).Id.ToString()),
-            ("Input.LevelId", (await db.Levels.SingleAsync()).Id.ToString())
+            ("Input.LevelId", more.Any(m => m.Name == "Input.LevelId") ? "" : (await db.Levels.SingleAsync()).Id.ToString())
         }.Where(f => more.All(m => m.Name != f.Item1)).Concat(more).ToArray());
 
     // Submits a complete admission and returns the ID of the student.

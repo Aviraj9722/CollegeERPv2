@@ -1,5 +1,9 @@
 @model PromotionsPage
-@{ ViewData["Title"] = Localizer["Moving to the next year"].Value; }
+@inject IInstitutionSettings Settings
+@{
+    ViewData["Title"] = Localizer["Moving to the next year"].Value;
+    var words = await Settings.GetWordsAsync();
+}
 <h1 class="h3 mb-3">@Localizer["Moving to the next year"]</h1>
 <partial name="_YearSwitcher" model="Model.Years" />
 @if (Model.Years.Viewed is { } year)
@@ -15,7 +19,7 @@
     }
     else
     {
-        <p>@Localizer["Choose a whole level here. For one section, open it under Classes."]</p>
+        <p>@Localizer["Choose a whole {0} here. For one {1}, open it under Classes.", words[Word.Level], words[Word.Section]]</p>
         <div class="list-group mb-4">
             @foreach (var (level, students) in Model.Levels)
             {
@@ -40,7 +44,7 @@
                         <summary aria-label="@Localizer["Undo {0}", name]">@Localizer["Undo"]</summary>
                         <form action="~/students/promotions/@batch.Id/undo" method="post" class="mt-2">
                             @Html.AntiForgeryToken()
-                            <p>@Localizer["The new enrolments are removed, with their roll numbers and subjects. The students are in their old class again."]</p>
+                            <p>@Localizer["The new enrolments are removed, with their numbers and subjects. The students are in their old class again."]</p>
                             <button class="btn btn-sm btn-outline-danger" type="submit">@Localizer["Undo this promotion"]</button>
                         </form>
                     </details>
@@ -51,6 +55,6 @@
 }
 else
 {
-    <div class="alert alert-info">@Localizer["There are no classes yet. An administrator can add years, programmes and levels under Setup."]</div>
+    <div class="alert alert-info">@Localizer["There are no classes yet. An administrator can add them under Setup."]</div>
 }
 <a class="btn btn-link" href="~/students/classes">@Localizer["Back"]</a>

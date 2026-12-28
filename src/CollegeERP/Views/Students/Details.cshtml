@@ -231,7 +231,7 @@
                 <summary>@Localizer["Recorded by mistake?"]</summary>
                 <form action="@Url.Content(url + "/undo-leaving")" method="post" class="mt-3">
                     @Html.AntiForgeryToken()
-                    <p>@Localizer["The student goes back to the class. If somebody else has the roll number now, it starts empty."]</p>
+                    <p>@Localizer["The student goes back to the class. If somebody else has the same {0} now, it starts empty.", words[Word.RollNumber]]</p>
                     <button class="btn btn-outline-primary" type="submit">@Localizer["The student is still here"]</button>
                 </form>
             </details>

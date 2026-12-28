@@ -18,6 +18,7 @@ public sealed class TwoInstitutionsTests
         ("Input.Name", "Changed"), ("Input.Code", "X1"), ("Input.Order", "5"), ("Input.StartDate", "2026-06-01"), ("Input.EndDate", "2027-05-31"),
         ("Input.FullName", "Changed"), ("Input.Roles", "Staff"), ("Input.FirstName", "Changed"), ("Input.Type", "School"),
         ("Input.AdmissionDate", "2026-07-01"), ("Input.Reason", "Changed"), ("Input.Status", "Left"), ("Input.Date", "2026-07-01"),
+        ("New.Date", "2026-08-16"), ("New.Description", "Changed"), ("days", "Monday"),
         ("NewLevel.Name", "Changed"), ("NewLevel.Order", "5"), ("New.Name", "Changed")
     ];
 
@@ -79,7 +80,7 @@ public sealed class TwoInstitutionsTests
     private static (string, string)[] FormFor(School owner) =>
     [
         .. AnyForm, ("Input.TermPatternId", owner.Ids["pattern"]), ("Input.LevelId", owner.Ids["level"]), ("New.LevelId", owner.Ids["level"]),
-        ("Input.Place", owner.Ids["level"]), ("year", owner.Ids["year"]), ("groupId", owner.Ids["group"])
+        ("Input.Place", owner.Ids["level"]), ("year", owner.Ids["year"]), ("from", owner.Ids["year"]), ("groupId", owner.Ids["group"])
     ];
 
     private static string Fill(string path, IReadOnlyDictionary<string, string> ids)
@@ -97,6 +98,7 @@ public sealed class TwoInstitutionsTests
         {
             "id" => ids[record!],
             "yearId" => ids["year"],
+            "dayId" => ids["day"],
             "place" => ids["level"],
             "userId" => ids["user"],
             "documentId" => ids[record == "staff" ? "staffDocument" : "document"],
@@ -134,6 +136,7 @@ public sealed class TwoInstitutionsTests
             var level = await db.Levels.SingleAsync();
             var staffDocument = await db.StaffDocuments.SingleAsync();
             var section = new Section { Name = secret + " section", AcademicYearId = year.Id, LevelId = level.Id };
+            var day = new CalendarDay { Description = secret + " day", AcademicYearId = year.Id, Date = new DateOnly(2026, 8, 15) };
             var subject = new Subject { Name = secret + " subject", Code = "S1" };
             var group = new SubjectGroup { Name = secret + " group", AcademicYearId = year.Id, LevelId = level.Id };
             var value = new LookupValue { List = LookupList.Category, Value = secret + " value" };
@@ -144,13 +147,13 @@ public sealed class TwoInstitutionsTests
             var enrolled = new Student { FirstName = secret + " pupil", Status = StudentStatus.Submitted, AdmissionYearId = year.Id, LevelId = level.Id };
             var enrolment = new Enrolment { StudentId = enrolled.Id, AcademicYearId = year.Id, ProgrammeId = level.ProgrammeId, LevelId = level.Id };
             var batch = new PromotionBatch { FromYearId = year.Id, LevelId = level.Id };
-            db.AddRange(section, subject, group, value, field, required, document, enrolled, enrolment, batch, new UserModule { UserId = clerkId, Module = Module.Students });
+            db.AddRange(section, day, subject, group, value, field, required, document, enrolled, enrolment, batch, new UserModule { UserId = clerkId, Module = Module.Students });
             await db.SaveChangesAsync();
             return new Dictionary<string, Guid>
             {
                 ["institution"] = year.InstitutionId, ["student"] = student, ["document"] = document.Id, ["enrolment"] = enrolment.Id, ["batch"] = batch.Id,
                 ["value"] = value.Id, ["field"] = field.Id, ["required"] = required.Id, ["year"] = year.Id, ["pattern"] = (await db.TermPatterns.SingleAsync()).Id,
-                ["programme"] = level.ProgrammeId, ["level"] = level.Id, ["section"] = section.Id, ["subject"] = subject.Id, ["group"] = group.Id,
+                ["programme"] = level.ProgrammeId, ["level"] = level.Id, ["section"] = section.Id, ["day"] = day.Id, ["subject"] = subject.Id, ["group"] = group.Id,
                 ["staff"] = staffDocument.StaffProfileId, ["staffDocument"] = staffDocument.Id
             }.ToDictionary(i => i.Key, i => i.Value.ToString());
         });

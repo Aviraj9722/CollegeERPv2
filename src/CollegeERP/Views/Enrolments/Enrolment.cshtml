@@ -41,7 +41,7 @@
                 }
             </select>
             <span asp-validation-for="Input.Place"></span>
-            @if (!isNew) {<div class="form-text">@Localizer["In another class the roll number starts empty. In another level the subjects are removed too."]</div>}
+            @if (!isNew) {<div class="form-text">@Localizer["In another class, {0} starts empty. In another {1}, the subjects are removed too.", words[Word.RollNumber], words[Word.Level]]</div>}
         </div>
         @if (Model.AskFull)
         {
@@ -71,7 +71,7 @@
             <h2 class="h5" id="subjects-title">@Localizer["Subjects"]</h2>
             @if (Model.Groups.Count == 0)
             {
-                <p>@Localizer["There is no subject group for this level and year. An administrator can add one under Setup."]</p>
+                <p>@Localizer["There is no subject group for this class and year. An administrator can add one under Setup."]</p>
             }
             else
             {

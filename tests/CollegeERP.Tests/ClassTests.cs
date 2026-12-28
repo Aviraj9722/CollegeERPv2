@@ -38,8 +38,8 @@ public sealed class ClassTests
         // Refused with a message, and what was typed stays on the page.
         foreach (var (typed, message) in new[]
         {
-            ("1", "The roll number 1 is already used in this class."), ("0", "0 is not a possible roll number."), ("12a", "12a is not a possible roll number."),
-            ("99999999999", "99999999999 is not a possible roll number.")
+            ("1", "The number 1 is already used in this class."), ("0", "0 is not a possible number."), ("12a", "12a is not a possible number."),
+            ("99999999999", "99999999999 is not a possible number.")
         })
         {
             var response = await admin.PostAsync(page, page + "/roll-numbers", (ids["asha"], typed));
@@ -48,7 +48,7 @@ public sealed class ClassTests
         }
 
         var fourth = await app.AdmitAsync(admin, "AAA", "Dev");
-        await (await EnrolAsync(app, admin, "AAA", fourth, place, more: [("Input.RollNumber", "3")])).ShouldShowAsync("The roll number 3 is already used in this class.");
+        await (await EnrolAsync(app, admin, "AAA", fourth, place, more: [("Input.RollNumber", "3")])).ShouldShowAsync("The number 3 is already used in this class.");
         Assert.Equal("asha 3 Bharat 2 Chitra 1", await RollsAsync(app));
 
         // The same number in another section is fine, and a cancelled admission frees its number.

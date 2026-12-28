@@ -1,8 +1,12 @@
 @model SubjectGroupsPage
-@{ ViewData["Title"] = Localizer["Subject groups"].Value; }
+@inject IInstitutionSettings Settings
+@{
+    ViewData["Title"] = Localizer["Subject groups"].Value;
+    var words = await Settings.GetWordsAsync();
+}
 <div class="form-page">
     <h1 class="h3">@Localizer["Subject groups"]</h1>
-    <p>@Localizer["A group lists the subjects that students of one level take in one year, and how many optional ones they choose."]</p>
+    <p>@Localizer["A group lists the subjects that students of one {0} take in one academic year, and how many optional ones they choose.", words[Word.Level]]</p>
     <partial name="_YearSwitcher" model="Model.Years" />
     @if (Model.Years.Viewed is not { } year)
     {

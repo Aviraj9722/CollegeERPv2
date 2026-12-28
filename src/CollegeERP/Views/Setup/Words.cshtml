@@ -2,7 +2,7 @@
 @{ ViewData["Title"] = Localizer["Own words"].Value; }
 <div class="form-page">
     <h1 class="h3">@Localizer["Own words"]</h1>
-    <p>@Localizer["Write the word your institution uses. It appears on menus and forms, in every language. Leave a field empty to use the usual word."]</p>
+    <p>@Localizer["Write the word your institution uses. It appears on menus, forms and reports, in every language. Leave a field empty to use the usual word."]</p>
     <form action="~/setup/words" method="post" class="card card-body mb-4">
         @Html.AntiForgeryToken()
         @foreach (var word in Enum.GetValues<Word>())
@@ -21,11 +21,11 @@
     <form action="~/setup/words/usual" method="post" class="card card-body">
         @Html.AntiForgeryToken()
         <label class="form-label" for="usual-type">@Localizer["Replace all the words above with the usual ones for"]</label>
-        <div class="d-flex gap-2">
-            <select class="form-select w-auto" id="usual-type" name="type">
-                @foreach (var type in UsualWords.For.Keys)
+        <div class="d-flex flex-wrap gap-2">
+            <select class="form-select w-auto mw-100" id="usual-type" name="setup">
+                @foreach (var setup in StartingSetup.All.Where(s => s.Words.Count > 0))
                 {
-                    <option value="@type">@Localizer.NameOf(type)</option>
+                    <option value="@setup.Key">@Localizer[setup.Name]</option>
                 }
             </select>
             <button class="btn btn-outline-primary" type="submit">@Localizer["Replace"]</button>

@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.Extensions.Localization;
 
 namespace CollegeERP.Models;
 
@@ -12,6 +13,30 @@ public sealed class YearInput
 
     [Required(ErrorMessage = ValidationMessages.Required), Display(Name = "End date")]
     public DateOnly? EndDate { get; set; }
+}
+
+public sealed class CalendarDayInput : IValidatableObject
+{
+    [Required(ErrorMessage = ValidationMessages.Required), Display(Name = "Date")]
+    public DateOnly? Date { get; set; }
+
+    [Display(Name = "Last date")]
+    public DateOnly? LastDate { get; set; }
+
+    [Display(Name = "Kind"), EnumDataType(typeof(CalendarDayKind), ErrorMessage = ValidationMessages.ChooseFromList)]
+    public CalendarDayKind DayKind { get; set; }
+
+    [Required(ErrorMessage = ValidationMessages.Required), StringLength(100, ErrorMessage = ValidationMessages.MaxLength), Display(Name = "Description")]
+    public string Description { get; set; } = "";
+
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        if (LastDate < Date)
+        {
+            var localizer = validationContext.GetRequiredService<IStringLocalizer<SharedResource>>();
+            yield return new ValidationResult(localizer["The last date cannot be before the first one."], [nameof(LastDate)]);
+        }
+    }
 }
 
 public sealed class ReopenInput
@@ -119,7 +144,15 @@ public sealed class RequiredDocumentInput
 
 public sealed record YearsPage(IReadOnlyList<AcademicYear> Years, YearInput New);
 
-public sealed record YearPage(AcademicYear Year, YearInput Input, IReadOnlyList<Term> Terms);
+// Others are the years to copy from.
+public sealed record YearPage(AcademicYear Year, YearInput Input, IReadOnlyList<Term> Terms, IReadOnlyList<AcademicYear> Others);
+
+public sealed record CalendarPage(AcademicYear Year, IReadOnlyList<CalendarDay> Days, CalendarDayInput New);
+
+// Why a date is different, for example the name of a holiday. Empty for a usual day.
+public sealed record DayStatus(bool IsWorkingDay, string? Description);
+
+public sealed record YearCopy(AcademicYear From, int Sections, int SubjectGroups);
 
 public sealed record YearSwitcher(IReadOnlyList<AcademicYear> Years, AcademicYear? Viewed);
 

@@ -77,7 +77,8 @@ The institution is the tenant.
 - Do not allow data from one institution to appear in another institution's views, reports, exports, or APIs.
 - Design new tables and indexes with institution boundaries in mind. Prefer composite indexes such as `(InstitutionId, LoginName)` where appropriate.
 - Give numbers such as the enrolment number only through `INumberSeriesService.SaveWithNumberAsync`, which saves the record and its number together, so that no number is given twice. Add a new kind of number to `NumberPurpose`.
-- `InstitutionType` is a label only. No feature may behave differently because of it.
+- `InstitutionType` is a label only. No feature may behave differently because of it, except that it suggests a starting setup.
+- To know whether a date is a working day, ask `IAcademicYearService.GetDayAsync`.
 
 ## Database and migrations
 
@@ -98,6 +99,7 @@ The institution is the tenant.
 ## MVC and UI conventions
 
 - Keep shared navigation and application chrome in `Views/Shared/_Layout.cshtml`.
+- Show the institution's own words for programme, level, section, term, enrolment number, roll number and guardian: take them from `IInstitutionSettings.GetWordsAsync`, and do not write these words in a text. `OwnWordsTests` checks this, so add new pages to it.
 - Use view models instead of passing complex data through `ViewBag` or `ViewData`.
 - The UI should work for both schools and colleges, and for office staff who are not technical.
 - Preserve the responsive top navigation bar when adding features, and show each menu item only to the roles that can use it.
@@ -137,6 +139,7 @@ In `src/CollegeERP/`:
 - `Services/`: service contracts and implementations, sign-in, and the `setup` command.
 - `Services/Interfaces/`: contracts for new services.
 - `Views/`: Razor views and shared layout.
+- `StartingSetups/`: the ready-made setups for new institutions, as data files.
 - `Resources/`: the English, Hindi and Marathi texts.
 - `wwwroot/`: CSS, JavaScript, and static assets.
 

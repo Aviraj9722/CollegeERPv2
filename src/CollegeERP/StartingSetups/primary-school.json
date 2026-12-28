@@ -1,0 +1,22 @@
+{
+  "order": 1,
+  "name": "Pre-primary and primary school",
+  "type": "School",
+  "words": { "Programme": "Stage", "Level": "Class", "Section": "Division", "Term": "Term", "EnrolmentNumber": "General register number", "RollNumber": "Roll number", "Guardian": "Parent" },
+  "termPatterns": [{ "name": "Annual", "termCount": 1 }],
+  "programmes": [
+    {
+      "name": "Primary", "code": "PRI", "termPattern": "Annual",
+      "levels": [{ "name": "Nursery", "code": "N" }, { "name": "Junior KG", "code": "JK" }, { "name": "Senior KG", "code": "SK" }, { "name": "Class 1", "code": "1" }, { "name": "Class 2", "code": "2" }, { "name": "Class 3", "code": "3" }, { "name": "Class 4", "code": "4" }, { "name": "Class 5", "code": "5" }]
+    }
+  ],
+  "lists": {
+    "Category": ["General", "EWS", "OBC", "SC", "ST"],
+    "Religion": ["Hindu", "Muslim", "Christian", "Sikh", "Buddhist", "Jain", "Other"],
+    "BloodGroup": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"],
+    "SocialReservation": ["Person with disability", "Ex-serviceman's ward", "Freedom fighter's ward", "Sports"],
+    "Relation": ["Mother", "Father", "Grandparent", "Brother", "Sister", "Husband", "Other"],
+    "DocumentType": ["Birth certificate", "Aadhaar card", "Caste certificate", "Transfer certificate", "Vaccination card"],
+    "PaymentMode": ["Cash", "UPI", "Card", "Bank transfer", "Cheque", "Demand draft"]
+  }
+}

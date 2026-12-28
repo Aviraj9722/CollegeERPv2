@@ -1,0 +1,73 @@
+@model CalendarPage
+@{
+    ViewData["Title"] = Localizer["Working days and holidays"].Value;
+    var url = $"~/setup/years/{Model.Year.Id}/calendar";
+    var language = CultureInfo.CurrentUICulture;
+    // Monday first.
+    var week = Enum.GetValues<DayOfWeek>().OrderBy(d => ((int)d + 6) % 7);
+}
+<div class="form-page">
+    <h1 class="h3">@ViewData["Title"]</h1>
+    <p class="text-muted">@Localizer["Academic year"]: @Model.Year.Name</p>
+    @if (Model.Year.IsClosed)
+    {
+        <p>@Localizer["This year is closed, so its records cannot be changed."]</p>
+    }
+    <form action="~/setup/years/@Model.Year.Id/working-days" method="post" class="card card-body mb-4">
+        @Html.AntiForgeryToken()
+        <fieldset disabled="@Model.Year.IsClosed">
+            <legend class="h5">@Localizer["Working days"]</legend>
+            <div class="d-flex flex-wrap gap-3 mb-3">
+                @foreach (var day in week)
+                {
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="day-@day" name="days" value="@day" checked="@Model.Year.WorksOn(day)" />
+                        <label class="form-check-label" for="day-@day">@language.DateTimeFormat.GetDayName(day)</label>
+                    </div>
+                }
+            </div>
+            <button class="btn btn-primary" type="submit">@Localizer["Save"]</button>
+        </fieldset>
+    </form>
+
+    <h2 class="h5">@Localizer["Holidays"]</h2>
+    @if (Model.Days.Count == 0)
+    {
+        <p>@Localizer["No holidays have been added yet."]</p>
+    }
+    else
+    {
+        <ul class="list-group mb-3">
+            @foreach (var day in Model.Days)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+                    <span>@day.Date.ToString("dd MMM yyyy"), @language.DateTimeFormat.GetDayName(day.Date.DayOfWeek) – <strong>@day.Description</strong> @if (day.DayKind == CalendarDayKind.WorkingDay) {<span class="badge bg-info text-dark">@Localizer.NameOf(day.DayKind)</span>}</span>
+                    @if (!Model.Year.IsClosed)
+                    {
+                        <form action="@Url.Content($"{url}/{day.Id}/delete")" method="post">
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn-sm btn-outline-danger" type="submit" aria-label="@Localizer["Delete {0}", day.Date.ToString("dd MMM yyyy")]">@Localizer["Delete"]</button>
+                        </form>
+                    }
+                </li>
+            }
+        </ul>
+    }
+    @if (!Model.Year.IsClosed)
+    {
+        <form action="@Url.Content(url)" method="post" class="card card-body mb-3" novalidate>
+            @Html.AntiForgeryToken()
+            <div class="row">
+                <div class="col-sm-6">@Html.EditorFor(m => m.New.Date, "Field", new { required = true })</div>
+                <div class="col-sm-6">@Html.EditorFor(m => m.New.LastDate, "Field", new { help = Localizer["Only for a holiday of several days."].Value })</div>
+            </div>
+            @Html.EditorFor(m => m.New.Description, "Field", new { required = true, help = Localizer["For example Diwali"].Value })
+            <div class="mb-3">
+                <label asp-for="New.DayKind" class="form-label"></label>
+                <select asp-for="New.DayKind" class="form-select" asp-items="Html.GetEnumSelectList<CalendarDayKind>()"></select>
+            </div>
+            <div><button class="btn btn-primary" type="submit">@Localizer["Add"]</button></div>
+        </form>
+    }
+    <a class="btn btn-link" href="~/setup/years/@Model.Year.Id">@Localizer["Back"]</a>
+</div>

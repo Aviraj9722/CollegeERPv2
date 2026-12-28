@@ -1,5 +1,6 @@
 @model LevelInput
+@inject IInstitutionSettings Settings
 @Html.EditorFor(m => m.Name, "Field")
 @Html.EditorFor(m => m.Code, "Field")
 @Html.EditorFor(m => m.Order, "Field")
-<div class="form-check mb-3"><input asp-for="IsFinal" class="form-check-input" /><label asp-for="IsFinal" class="form-check-label"></label></div>
+<div class="form-check mb-3"><input asp-for="IsFinal" class="form-check-input" /><label asp-for="IsFinal" class="form-check-label">@Localizer["Final {0}", (await Settings.GetWordsAsync())[Word.Level]]</label></div>

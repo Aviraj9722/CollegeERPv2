@@ -21,6 +21,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Fonts/*.ttf" />
+    <EmbeddedResource Include="StartingSetups/*.json" LogicalName="CollegeERP.StartingSetups.%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>

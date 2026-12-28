@@ -6,14 +6,23 @@ using Microsoft.Extensions.Localization;
 
 namespace CollegeERP.Controllers;
 
-// Words, lists, the admission form and the required documents.
+// The starting setup, words, lists, the admission form and the required documents.
 [Authorize(Roles = RoleNames.Administrator)]
 [Route("/setup")]
 public sealed class SetupController(
-    IInstitutionSettings settings, IStructureService structure, INumberSeriesService numbers, IStringLocalizer<SharedResource> localizer) : Controller
+    IInstitutionSettings settings, IStructureService structure, INumberSeriesService numbers, IStartingSetupService start,
+    IStringLocalizer<SharedResource> localizer) : Controller
 {
     [HttpGet("")]
-    public IActionResult Index() => View();
+    public async Task<IActionResult> Index() => View(await start.GetPageAsync());
+
+    [HttpPost("start"), ValidateAntiForgeryToken]
+    public async Task<IActionResult> UseStartingSetup(string setup)
+    {
+        var result = await start.ApplyAsync(setup);
+        return this.Done(localizer, result, "/setup", result.Value is { } used
+            ? localizer["The starting setup was added: {0}. Check it and change what is different at your institution.", localizer[used.Name]] : "");
+    }
 
     [HttpGet("words")]
     public async Task<IActionResult> Words() => View(await settings.GetOwnWordsAsync());
@@ -37,14 +46,14 @@ public sealed class SetupController(
     }
 
     [HttpPost("words/usual"), ValidateAntiForgeryToken]
-    public async Task<IActionResult> UseUsualWords(InstitutionType type)
+    public async Task<IActionResult> UseUsualWords(string setup)
     {
-        if (!UsualWords.For.TryGetValue(type, out var words))
+        if (StartingSetup.All.FirstOrDefault(s => s.Key == setup) is not { Words.Count: > 0 } start)
         {
             return NotFound();
         }
 
-        await settings.SetWordsAsync(words.ToDictionary(w => w.Key, w => (string?)localizer[w.Value].Value));
+        await settings.SetWordsAsync(start.In(localizer));
         TempData["Status"] = localizer["The words were saved."].Value;
         return LocalRedirect("/setup/words");
     }

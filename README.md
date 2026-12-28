@@ -78,7 +78,7 @@ The application allows 30 sign-in attempts a minute from one network address. Be
 
 1. Sign in as platform admin and add an institution with its first administrator. Copy the temporary password, which is shown once.
 2. Sign out, open `/login`, and sign in with the institution code, login name and temporary password.
-3. Choose a new password, then follow the [administrator guide](docs/administrator-guide.md) to add users, staff and the logo.
+3. Choose a new password, then follow the [setup guide](docs/setup-guide.md) to choose a starting setup and add the academic year, and the [administrator guide](docs/administrator-guide.md) to add users, staff and the logo.
 4. To admit students, switch on **Students** on the institution's page as platform admin. Then follow the [admission guide](docs/admission-guide.md), and at the end of the year the [year-end guide](docs/year-end-guide.md).
 
 | Who | Can do |
@@ -99,6 +99,10 @@ To correct a translation, edit the `<value>` in `SharedResource.hi.resx` (Hindi)
 ```
 dotnet test --filter "FullyQualifiedName~TranslationFileTests"
 ```
+
+## Starting setups
+
+The ready-made setups for each kind of institution are the files in `src/CollegeERP/StartingSetups`. To change one, edit its file and run the tests. Institutions that already used it do not change. A new word or a new name for a setup also needs its translations.
 
 ## Tests
 
@@ -134,4 +138,4 @@ GitHub looks for passwords and keys in every push and pull request, and marks it
 
 ## Not built yet
 
-Copying a setup to a new year, holidays and starting setups. Attendance, fees and the other modules are planned in `openspec/changes/`.
+Attendance, fees and the other modules are planned in `openspec/changes/`.

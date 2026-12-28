@@ -31,7 +31,7 @@
 }
 else if (plan.Next is null && !plan.Level.IsFinal)
 {
-    <div class="alert alert-info">@Localizer["There is no level after {0}, so nobody can move up. An administrator can add it, or mark {0} as the final level, under Setup.", plan.Level.Name]</div>
+    <div class="alert alert-info">@Localizer["Nothing comes after {0}, so nobody can move up. An administrator can add what comes next, or mark {0} as final, under Setup.", plan.Level.Name]</div>
 }
 <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 @if (open.Count == 0)
@@ -56,7 +56,7 @@ else
                 <h2 class="h5" id="sections">@Localizer["Students who move up go to {0}", $"{plan.Next.Name}, {plan.To.Name}"]</h2>
                 @if (plan.NewSections.Count == 0)
                 {
-                    <p class="mb-0">@Localizer["It has no sections in the new year yet. The students are placed in the level, and can get a section later."]</p>
+                    <p class="mb-0">@Localizer["{0}: there is none in the new year yet. The students can get one later.", words[Word.Section]]</p>
                 }
                 else
                 {
@@ -65,9 +65,9 @@ else
                         {
                             var key = old?.Id.ToString() ?? PromotionInput.NoSection;
                             <div class="col-sm-6 col-lg-3">
-                                <label class="form-label" for="section-@key">@(old is null ? Localizer["Students without a section"] : Localizer["From {0} to", old.Name])</label>
+                                <label class="form-label" for="section-@key">@(old is null ? Localizer["Students without {0}", words[Word.Section]] : Localizer["From {0} to", old.Name])</label>
                                 <select class="form-select" id="section-@key" name="Input.Sections[@key]">
-                                    <option value="">@Localizer["No section"]</option>
+                                    <option value="">@Localizer["No {0}", words[Word.Section]]</option>
                                     @foreach (var part in plan.NewSections)
                                     {
                                         <option value="@part.Id" selected="@(Model.Input.Sections.GetValueOrDefault(key) == part.Id)">@part.Name</option>
@@ -118,7 +118,7 @@ else
                 <div class="col-sm-6">@Html.EditorFor(m => m.Input.LeavingReason, "Field")</div>
             </div>
         </section>
-        <p>@Localizer["Students who repeat go to the section with the same name. Roll numbers and subjects start empty in the new year. Enrolment numbers stay the same."]</p>
+        <p>@Localizer["Students who repeat go to the {0} with the same name. {1} and subjects start empty in the new year. {2} stays the same.", words[Word.Section], words[Word.RollNumber], words[Word.EnrolmentNumber]]</p>
         <button class="btn btn-primary" type="submit">@Localizer["Save the outcome"]</button>
         <a class="btn btn-link" href="~/students/promotions">@Localizer["Back"]</a>
     </form>

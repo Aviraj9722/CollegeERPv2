@@ -6,7 +6,7 @@
 }
 <div class="form-page">
     <h1 class="h3">@Localizer["Admission form"]</h1>
-    <p>@Localizer["Name, date of birth, gender, academic year and level are always asked. Choose what happens with the other fields. Hiding a field keeps the values that are already saved."]</p>
+    <p>@Localizer["Name, date of birth, gender, academic year and {0} are always asked. Choose what happens with the other fields. Hiding a field keeps the values that are already saved.", words[Word.Level]]</p>
     <form action="~/setup/admission-form" method="post" class="card card-body mb-4">
         @Html.AntiForgeryToken()
         @foreach (var (field, rule) in Model.Form.Rules)

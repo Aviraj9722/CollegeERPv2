@@ -53,7 +53,7 @@ else
         </div>
         @if (canChange)
         {
-            <button class="btn btn-primary mb-4" type="submit">@Localizer["Save roll numbers"]</button>
+            <button class="btn btn-primary mb-4" type="submit">@Localizer["Save the numbers"]</button>
         }
     </form>
 }
@@ -66,7 +66,12 @@ else
                 <h2 class="h5">@Localizer["Number the whole class"]</h2>
                 <p>@Localizer["Gives numbers from 1 to everyone and replaces the ones above."]</p>
                 <label class="form-label" for="order">@Localizer["Order"]</label>
-                <select class="form-select mb-2" id="order" name="order" asp-items="Html.GetEnumSelectList<RollOrder>()"></select>
+                <select class="form-select mb-2" id="order" name="order">
+                    @foreach (var order in Enum.GetValues<RollOrder>())
+                    {
+                        <option value="@order">@(order == RollOrder.EnrolmentNumber ? Localizer["By {0}", words[Word.EnrolmentNumber]] : Localizer.NameOf(order))</option>
+                    }
+                </select>
                 <div><button class="btn btn-outline-primary" type="submit">@Localizer["Assign numbers"]</button></div>
             </form>
         </div>
@@ -76,7 +81,7 @@ else
                 <h2 class="h5">@Localizer["Subjects for the whole class"]</h2>
                 @if (Model.Groups.Count == 0)
                 {
-                    <p class="mb-0">@Localizer["There is no subject group for this level and year. An administrator can add one under Setup."]</p>
+                    <p class="mb-0">@Localizer["There is no subject group for this class and year. An administrator can add one under Setup."]</p>
                 }
                 else
                 {

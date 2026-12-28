@@ -6,11 +6,11 @@ using Microsoft.Extensions.Localization;
 
 namespace CollegeERP.Controllers;
 
-// Academic years, terms, programmes, levels and sections.
+// Academic years with their terms and holidays, and programmes, levels and sections.
 [Authorize(Roles = RoleNames.Administrator)]
 [Route("/setup")]
 public sealed class StructureController(
-    IAcademicYearService years, IStructureService structure, IStringLocalizer<SharedResource> localizer) : Controller
+    IAcademicYearService years, IStructureService structure, IInstitutionSettings settings, IStringLocalizer<SharedResource> localizer) : Controller
 {
     private const string Years = "/setup/years";
     private const string Programmes = "/setup/programmes";
@@ -38,8 +38,49 @@ public sealed class StructureController(
 
     [HttpGet("years/{id:guid}")]
     public async Task<IActionResult> Year(Guid id) => await years.GetAsync(id) is { } year
-        ? View(new YearPage(year, new YearInput { Name = year.Name, StartDate = year.StartDate, EndDate = year.EndDate }, await years.GetTermsAsync(id)))
+        ? View(new YearPage(year, new YearInput { Name = year.Name, StartDate = year.StartDate, EndDate = year.EndDate }, await years.GetTermsAsync(id),
+            (await years.GetAllAsync()).Where(y => y.Id != id).ToList()))
         : NotFound();
+
+    [HttpPost("years/{id:guid}/copy"), ValidateAntiForgeryToken]
+    public async Task<IActionResult> CopyYear(Guid id, Guid from)
+    {
+        var result = await years.CopyFromAsync(id, from);
+        var words = await settings.GetWordsAsync();
+        return this.Done(localizer, result, $"{Years}/{id}", result.Value is { } copy
+            ? localizer["Copied from {0}. {1}: {2}. Subject groups: {3}.", copy.From.Name, words[Word.Section], copy.Sections, copy.SubjectGroups] : "");
+    }
+
+    [HttpGet("years/{id:guid}/calendar")]
+    public async Task<IActionResult> Calendar(Guid id) => await years.GetAsync(id) is { } year
+        ? View(new CalendarPage(year, await years.GetCalendarAsync(id), new CalendarDayInput()))
+        : NotFound();
+
+    [HttpPost("years/{id:guid}/calendar"), ValidateAntiForgeryToken]
+    public async Task<IActionResult> AddCalendarDays(Guid id, [Bind(Prefix = "New")] CalendarDayInput input)
+    {
+        if (ModelState.IsValid)
+        {
+            var result = await years.AddCalendarDaysAsync(id, input);
+            // A closed year has no form to show the message in.
+            if (result.Succeeded || result.IsNotFound || result.Error == ValidationMessages.YearClosed)
+            {
+                return this.Done(localizer, result, $"{Years}/{id}/calendar", localizer["{0} was saved.", input.Description]);
+            }
+
+            ModelState.AddModelError("New.Date", localizer[result.Error!, result.ErrorValues]);
+        }
+
+        return await years.GetAsync(id) is { } year ? View("Calendar", new CalendarPage(year, await years.GetCalendarAsync(id), input)) : NotFound();
+    }
+
+    [HttpPost("years/{id:guid}/working-days"), ValidateAntiForgeryToken]
+    public Task<IActionResult> SetWorkingDays(Guid id, List<DayOfWeek> days) =>
+        SaveAsync($"{Years}/{id}/calendar", () => years.SetWorkingDaysAsync(id, days), _ => localizer["The working days were saved."]);
+
+    [HttpPost("years/{id:guid}/calendar/{dayId:guid}/delete"), ValidateAntiForgeryToken]
+    public Task<IActionResult> DeleteCalendarDay(Guid id, Guid dayId) =>
+        SaveAsync($"{Years}/{id}/calendar", () => years.DeleteCalendarDayAsync(id, dayId), _ => localizer["The date was deleted."]);
 
     [HttpPost("years/{id:guid}"), ValidateAntiForgeryToken]
     public Task<IActionResult> UpdateYear(Guid id, [Bind(Prefix = "Input")] YearInput input) =>

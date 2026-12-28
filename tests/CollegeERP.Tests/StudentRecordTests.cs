@@ -70,6 +70,10 @@ public sealed class StudentRecordTests : IAsyncLifetime
         VerifyPartAsync(id => new StudentCustomValue { StudentId = id, CustomFieldId = _field.Id, Value = "Route 1" }, v => v.Value = "Route 2");
 
     [Fact]
+    public Task Calendar_days_are_limited_to_their_institution() =>
+        VerifyAsync(() => new CalendarDay { AcademicYearId = _year.Id, Date = new DateOnly(2026, 8, 15), Description = "Independence Day" }, d => d.Description = "Holiday");
+
+    [Fact]
     public Task Files_are_limited_to_their_institution() => VerifyAsync(NewFile, f => f.FileName = "other.pdf", _file);
 
     [Fact]
@@ -215,7 +219,7 @@ public sealed class StudentRecordTests : IAsyncLifetime
         var owned = db.Model.GetEntityTypes().Select(t => t.ClrType).Where(typeof(IInstitutionOwned).IsAssignableFrom).Select(t => t.Name).Order();
         Assert.Equal(
         [
-            "AcademicYear", "AdmissionFieldSetting", "CustomField", "Enrolment", "EnrolmentSubject", "InstitutionLabel", "Level", "LookupValue",
+            "AcademicYear", "AdmissionFieldSetting", "CalendarDay", "CustomField", "Enrolment", "EnrolmentSubject", "InstitutionLabel", "Level", "LookupValue",
             "NumberCounter", "NumberSeries", "PastEducation", "Programme", "PromotionBatch", "RequiredDocument", "Section", "StaffDocument", "StaffProfile", "StoredFile", "Student", "StudentAddress",
             "StudentCustomValue", "StudentDocument", "StudentGuardian", "StudentReservation", "Subject", "SubjectGroup", "SubjectGroupItem",
             "Term", "TermPattern", "UserModule"

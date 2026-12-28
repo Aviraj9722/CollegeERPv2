@@ -1,0 +1,22 @@
+{
+  "order": 5,
+  "name": "Training institute",
+  "type": "Institute",
+  "words": { "Programme": "Course", "Level": "Level", "Section": "Batch", "Term": "Term", "EnrolmentNumber": "Registration number", "RollNumber": "Roll number", "Guardian": "Guardian" },
+  "termPatterns": [{ "name": "Annual", "termCount": 1 }],
+  "programmes": [
+    {
+      "name": "Certificate course", "code": "CERT", "termPattern": "Annual",
+      "levels": [{ "name": "Level 1", "code": "1" }]
+    }
+  ],
+  "lists": {
+    "Category": ["General", "EWS", "OBC", "SC", "ST"],
+    "Religion": ["Hindu", "Muslim", "Christian", "Sikh", "Buddhist", "Jain", "Other"],
+    "BloodGroup": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"],
+    "SocialReservation": ["Person with disability", "Ex-serviceman's ward", "Freedom fighter's ward", "Sports"],
+    "Relation": ["Mother", "Father", "Grandparent", "Brother", "Sister", "Husband", "Other"],
+    "DocumentType": ["Birth certificate", "Aadhaar card", "Caste certificate", "Last mark sheet"],
+    "PaymentMode": ["Cash", "UPI", "Card", "Bank transfer", "Cheque", "Demand draft"]
+  }
+}

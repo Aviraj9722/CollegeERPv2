@@ -7,13 +7,13 @@ You need to know who moves up, who repeats and who leaves. You can work class by
 ## 1. Prepare the new year (administrator)
 
 1. Choose **Setup**, then **Academic years**, and add the new year with its start and end date.
-2. Under **Setup**, open the sections, choose the new year, and add the sections of each level. Sections belong to one year, so last year's are not copied.
-3. Under **Subject groups**, add the groups of the new year.
-4. Under **Programme and Level**, open the last level of each programme and check that **Final level** is ticked. Its students complete instead of moving up.
+2. On the page of the new year, go to **Copy from another year**, choose the old year, and choose **Copy**. The new year gets the same sections and subject groups. Change them for the new year if you need to; the old year does not change.
+3. Choose **Working days and holidays**, check the working days, and add the holidays of the new year.
+4. Under **Programme and Level**, open the last level of each programme and check that **Final Level** is ticked. Its students complete instead of moving up.
 
 ## 2. Keep a list of the old year
 
-1. Choose **Students**, then **Reports**, then **Class list by roll number**.
+1. Choose **Students**, then **Reports**, then **Class list**.
 2. Choose the old year and choose **Show**.
 3. Choose **PDF file** to print it, or **Excel file** to work with it. Compare the **Grand total** with your own records.
 
@@ -35,7 +35,7 @@ The class is saved as a whole, or not at all. Enrolment numbers stay the same. L
 ## 4. Check the result
 
 1. Open **Moving to the next year** again. When you see **Every student of this year has an outcome.**, nobody was forgotten.
-2. Open **Class list by roll number** for the new year. Its **Grand total** is everybody who moved up or repeats. Students who left or completed are not in it.
+2. Open **Class list** for the new year. Its **Grand total** is everybody who moved up or repeats. Students who left or completed are not in it.
 
 ## 5. Get the new classes ready
 

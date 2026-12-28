@@ -42,11 +42,15 @@ if (!FileStorageFolder.IsValid(fileFolder, Path.Combine(builder.Environment.Cont
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 builder.Services.AddControllersWithViews()
     .AddDataAnnotationsLocalization(options =>
-        options.DataAnnotationLocalizerProvider = (_, factory) => factory.Create(typeof(SharedResource)));
+        options.DataAnnotationLocalizerProvider = (_, factory) => new OwnWordsLocalizer(factory.Create(typeof(SharedResource)), new HttpContextAccessor()));
 builder.Services.AddSingleton<IConfigureOptions<MvcOptions>, LocalizedModelBindingMessages>();
 // Class pages have one field for each student. The usual limit of about 1,000 is too low for a large college.
 builder.Services.Configure<FormOptions>(options => options.ValueCountLimit = 10000);
-builder.Services.Configure<MvcOptions>(options => options.MaxModelBindingCollectionSize = 10000);
+builder.Services.Configure<MvcOptions>(options =>
+{
+    options.MaxModelBindingCollectionSize = 10000;
+    options.Filters.Add<OwnWordsFilter>();
+});
 builder.Services.Configure<RequestLocalizationOptions>(options =>
 {
     options.DefaultRequestCulture = new RequestCulture(SupportedLanguages.FormattingCulture, SupportedLanguages.Default);
@@ -132,6 +136,7 @@ builder.Services.AddScoped<IFileStorage, FileStorage>();
 builder.Services.AddScoped<IModuleService, ModuleService>();
 builder.Services.AddScoped<IAcademicYearService, AcademicYearService>();
 builder.Services.AddScoped<IStructureService, StructureService>();
+builder.Services.AddScoped<IStartingSetupService, StartingSetupService>();
 builder.Services.AddScoped<IInstitutionSettings, InstitutionSettings>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<INumberSeriesService, NumberSeriesService>();

@@ -64,6 +64,11 @@ public sealed class AcademicYearService(AppDbContext db, IHttpContextAccessor ac
             return ServiceResult<AcademicYear>.Fail("Some terms are outside these dates. Change the dates of the terms first.");
         }
 
+        if (await db.CalendarDays.AnyAsync(d => d.AcademicYearId == id && (d.Date < changed.StartDate || d.Date > changed.EndDate)))
+        {
+            return ServiceResult<AcademicYear>.Fail("Some holidays are outside these dates. Delete them first.");
+        }
+
         (year.Name, year.StartDate, year.EndDate) = (changed.Name, changed.StartDate, changed.EndDate);
         return null;
     });
@@ -117,6 +122,112 @@ public sealed class AcademicYearService(AppDbContext db, IHttpContextAccessor ac
         year.ReopenReason = reason.Trim();
         await db.SaveChangesAsync();
         return ServiceResult<AcademicYear>.Ok(year);
+    }
+
+    public async Task<ServiceResult<YearCopy>> CopyFromAsync(Guid id, Guid fromId)
+    {
+        if (await GetAsync(id) is not { } year || id == fromId || await GetAsync(fromId) is not { } from)
+        {
+            return ServiceResult<YearCopy>.NotFound();
+        }
+
+        if (year.IsClosed)
+        {
+            return ServiceResult<YearCopy>.Fail(ClosedMessage, year.Name);
+        }
+
+        // Case does not matter, as when somebody types the name.
+        static (Guid, string) Key(Guid levelId, string name) => (levelId, name.ToUpperInvariant());
+        var hasSections = (await db.Sections.Where(s => s.AcademicYearId == id).ToListAsync()).Select(s => Key(s.LevelId, s.Name)).ToHashSet();
+        var sections = (await db.Sections.Where(s => s.AcademicYearId == fromId && s.Level!.IsActive && s.Level.Programme!.IsActive).ToListAsync())
+            .Where(s => !hasSections.Contains(Key(s.LevelId, s.Name)))
+            .Select(s => new Section { AcademicYearId = id, LevelId = s.LevelId, Name = s.Name, Capacity = s.Capacity }).ToList();
+
+        var hasGroups = (await db.SubjectGroups.Where(g => g.AcademicYearId == id).ToListAsync()).Select(g => Key(g.LevelId, g.Name)).ToHashSet();
+        var groups = new List<SubjectGroup>();
+        foreach (var old in (await db.SubjectGroups.Include(g => g.Items).ThenInclude(i => i.Subject)
+            .Where(g => g.AcademicYearId == fromId && g.Level!.IsActive && g.Level.Programme!.IsActive).ToListAsync())
+            .Where(g => !hasGroups.Contains(Key(g.LevelId, g.Name))))
+        {
+            // Subjects that are no longer taught stay behind, so fewer optional ones may be left to choose from.
+            var items = old.Items.Where(i => i.Subject!.IsActive).ToList();
+            if (items.Count == 0)
+            {
+                continue;
+            }
+
+            var optional = items.Count(i => !i.IsCompulsory);
+            var group = new SubjectGroup
+            {
+                AcademicYearId = id, LevelId = old.LevelId, Name = old.Name,
+                ChooseMin = Math.Min(old.ChooseMin, optional), ChooseMax = Math.Min(old.ChooseMax, optional)
+            };
+            group.Items.AddRange(items.Select(i => new SubjectGroupItem { SubjectId = i.SubjectId, IsCompulsory = i.IsCompulsory }));
+            groups.Add(group);
+        }
+
+        db.AddRange(sections);
+        db.AddRange(groups);
+        await db.SaveChangesAsync();
+        return ServiceResult<YearCopy>.Ok(new YearCopy(from, sections.Count, groups.Count));
+    }
+
+    public async Task<IReadOnlyList<CalendarDay>> GetCalendarAsync(Guid yearId) =>
+        await db.CalendarDays.Where(d => d.AcademicYearId == yearId).OrderBy(d => d.Date).ToListAsync();
+
+    public Task<ServiceResult<AcademicYear>> SetWorkingDaysAsync(Guid yearId, IReadOnlyCollection<DayOfWeek> days) => ChangeOpenAsync(yearId, year =>
+    {
+        if (days.Count == 0 || !days.All(Enum.IsDefined))
+        {
+            return Task.FromResult<ServiceResult<AcademicYear>?>(ServiceResult<AcademicYear>.Fail("Choose at least one working day."));
+        }
+
+        year.WorkingDays = string.Concat(days.Distinct().Order().Select(d => (int)d));
+        return Task.FromResult<ServiceResult<AcademicYear>?>(null);
+    });
+
+    public Task<ServiceResult<AcademicYear>> AddCalendarDaysAsync(Guid yearId, CalendarDayInput input) => ChangeOpenAsync(yearId, async year =>
+    {
+        var (first, last) = (input.Date!.Value, input.LastDate ?? input.Date.Value);
+        if (first < year.StartDate || last > year.EndDate)
+        {
+            return ServiceResult<AcademicYear>.Fail("The dates must be inside the academic year {0}.", year.Name);
+        }
+
+        if (await db.CalendarDays.Where(d => d.AcademicYearId == yearId && d.Date >= first && d.Date <= last).OrderBy(d => d.Date).FirstOrDefaultAsync() is { } same)
+        {
+            return ServiceResult<AcademicYear>.Fail("{0} is already in the list: {1}. Delete it first.", same.Date.ToString("dd MMM yyyy"), same.Description);
+        }
+
+        for (var date = first; date <= last; date = date.AddDays(1))
+        {
+            db.CalendarDays.Add(new CalendarDay { AcademicYearId = yearId, Date = date, DayKind = input.DayKind, Description = input.Description.Trim() });
+        }
+
+        return null;
+    });
+
+    public Task<ServiceResult<AcademicYear>> DeleteCalendarDayAsync(Guid yearId, Guid dayId) => ChangeOpenAsync(yearId, async _ =>
+    {
+        if (await db.CalendarDays.FirstOrDefaultAsync(d => d.Id == dayId && d.AcademicYearId == yearId) is not { } day)
+        {
+            return ServiceResult<AcademicYear>.NotFound();
+        }
+
+        db.Remove(day);
+        return null;
+    });
+
+    public async Task<DayStatus?> GetDayAsync(DateOnly date)
+    {
+        if (await db.AcademicYears.FirstOrDefaultAsync(y => y.StartDate <= date && y.EndDate >= date) is not { } year)
+        {
+            return null;
+        }
+
+        return await db.CalendarDays.FirstOrDefaultAsync(d => d.AcademicYearId == year.Id && d.Date == date) is { } day
+            ? new DayStatus(day.DayKind == CalendarDayKind.WorkingDay, day.Description)
+            : new DayStatus(year.WorksOn(date.DayOfWeek), null);
     }
 
     // Divides the year into equal parts. The dates can be changed afterwards.

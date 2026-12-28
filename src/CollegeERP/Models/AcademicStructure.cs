@@ -13,6 +13,29 @@ public sealed class AcademicYear : IInstitutionOwned
     public bool IsCurrent { get; set; }
     public bool IsClosed { get; set; }
     [MaxLength(500)] public string? ReopenReason { get; set; }
+
+    // The numbers of the days of the week, where 0 is Sunday. Monday to Saturday unless the institution changes it.
+    [MaxLength(7)] public string WorkingDays { get; set; } = "123456";
+
+    public bool WorksOn(DayOfWeek day) => WorkingDays.Contains((char)('0' + (int)day));
+}
+
+public enum CalendarDayKind
+{
+    [Display(Name = "Holiday")] Holiday,
+    [Display(Name = "Extra working day")] WorkingDay
+}
+
+// A date that differs from the usual week.
+public sealed class CalendarDay : IInstitutionOwned
+{
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public Guid InstitutionId { get; set; }
+    public Guid AcademicYearId { get; init; }
+    public AcademicYear? AcademicYear { get; init; }
+    public DateOnly Date { get; init; }
+    public CalendarDayKind DayKind { get; init; }
+    [MaxLength(100)] public required string Description { get; set; }
 }
 
 // How a programme divides its year, for example Semester with 2 terms.

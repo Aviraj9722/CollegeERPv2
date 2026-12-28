@@ -1,0 +1,22 @@
+{
+  "order": 2,
+  "name": "Secondary school",
+  "type": "School",
+  "words": { "Programme": "Stage", "Level": "Class", "Section": "Division", "Term": "Term", "EnrolmentNumber": "General register number", "RollNumber": "Roll number", "Guardian": "Parent" },
+  "termPatterns": [{ "name": "Annual", "termCount": 1 }],
+  "programmes": [
+    {
+      "name": "Secondary", "code": "SEC", "termPattern": "Annual",
+      "levels": [{ "name": "Class 6", "code": "6" }, { "name": "Class 7", "code": "7" }, { "name": "Class 8", "code": "8" }, { "name": "Class 9", "code": "9" }, { "name": "Class 10", "code": "10" }]
+    }
+  ],
+  "lists": {
+    "Category": ["General", "EWS", "OBC", "SC", "ST"],
+    "Religion": ["Hindu", "Muslim", "Christian", "Sikh", "Buddhist", "Jain", "Other"],
+    "BloodGroup": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"],
+    "SocialReservation": ["Person with disability", "Ex-serviceman's ward", "Freedom fighter's ward", "Sports"],
+    "Relation": ["Mother", "Father", "Grandparent", "Brother", "Sister", "Husband", "Other"],
+    "DocumentType": ["Birth certificate", "Aadhaar card", "Caste certificate", "Transfer certificate", "Earlier report card"],
+    "PaymentMode": ["Cash", "UPI", "Card", "Bank transfer", "Cheque", "Demand draft"]
+  }
+}

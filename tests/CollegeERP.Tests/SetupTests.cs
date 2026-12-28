@@ -177,7 +177,7 @@ public sealed class SetupTests
         var response = await admin.PostAsync("/students/create", "/students/create", ("Input.FirstName", "Asha"), ("send", "true"));
         Assert.Contains("The Standard field is required.", await admin.ReadAsync(response.Headers.Location!.OriginalString));
 
-        await admin.PostAsync("/setup/words", "/setup/words/usual", ("type", "College"));
+        await admin.PostAsync("/setup/words", "/setup/words/usual", ("setup", "degree-college"));
         Assert.Contains("Course and Year", await admin.ReadAsync("/setup"));
         await admin.PostAsync("/setup/words", "/setup/words", ("words[Level]", ""), ("words[Programme]", ""));
         Assert.Contains("Programme and Level", await admin.ReadAsync("/setup"));

@@ -37,7 +37,7 @@ public sealed class EnrolmentsController(
         {
             if (!string.IsNullOrWhiteSpace(text) && !int.TryParse(text, NumberStyles.AllowLeadingWhite | NumberStyles.AllowTrailingWhite, CultureInfo.InvariantCulture, out _))
             {
-                ModelState.AddModelError("", localizer["{0} is not a possible roll number. Use 1 to 99999.", text]);
+                ModelState.AddModelError("", localizer["{0} is not a possible number. Use 1 to 99999.", text]);
                 return await ShowClassAsync(yearId, at, rolls);
             }
 
@@ -51,12 +51,12 @@ public sealed class EnrolmentsController(
             return await ShowClassAsync(yearId, at, rolls);
         }
 
-        return this.Done(localizer, result, $"/students/classes/{yearId}/{at}", localizer["The roll numbers were saved."]);
+        return this.Done(localizer, result, $"/students/classes/{yearId}/{at}", localizer["The numbers were saved."]);
     }
 
     [HttpPost("classes/{yearId:guid}/{place}/assign-roll-numbers"), ValidateAntiForgeryToken]
     public async Task<IActionResult> AssignRollNumbers(Guid yearId, string place, RollOrder order) => ClassPlace.Read(place) is { } at
-        ? this.Done(localizer, await enrolments.AssignRollNumbersAsync(yearId, at, order), $"/students/classes/{yearId}/{at}", localizer["The roll numbers were saved."])
+        ? this.Done(localizer, await enrolments.AssignRollNumbersAsync(yearId, at, order), $"/students/classes/{yearId}/{at}", localizer["The numbers were saved."])
         : NotFound();
 
     [HttpPost("classes/{yearId:guid}/{place}/subjects"), ValidateAntiForgeryToken]

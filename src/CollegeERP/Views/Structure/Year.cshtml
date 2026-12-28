@@ -37,10 +37,31 @@
         </div>
     }
 
+    <p><a class="btn btn-outline-primary" href="~/setup/years/@Model.Year.Id/calendar">@Localizer["Working days and holidays"]</a></p>
+
+    @if (!Model.Year.IsClosed && Model.Others.Count > 0)
+    {
+        <h2 class="h5">@Localizer["Copy from another year"]</h2>
+        <form action="~/setup/years/@Model.Year.Id/copy" method="post" class="card card-body mb-4">
+            @Html.AntiForgeryToken()
+            <p>@Localizer["Adds the same {0} list and subject groups to this year. What this year already has stays as it is. The other year does not change.", words[Word.Section]]</p>
+            <label class="form-label" for="from">@Localizer["From year"]</label>
+            <div class="d-flex gap-2">
+                <select class="form-select w-auto" id="from" name="from">
+                    @foreach (var other in Model.Others)
+                    {
+                        <option value="@other.Id">@other.Name</option>
+                    }
+                </select>
+                <button class="btn btn-primary" type="submit">@Localizer["Copy"]</button>
+            </div>
+        </form>
+    }
+
     <h2 class="h5">@words[Word.Term]</h2>
     @if (Model.Terms.Count == 0)
     {
-        <p>@Localizer["Terms appear here after you add a term pattern."] <a href="~/setup/programmes">@Localizer["Term patterns"]</a></p>
+        <p>@Localizer["They appear here after you add a term pattern."] <a href="~/setup/programmes">@Localizer["Term patterns"]</a></p>
     }
     else
     {

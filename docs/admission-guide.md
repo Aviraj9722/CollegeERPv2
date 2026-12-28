@@ -49,7 +49,7 @@ With the first enrolment the student gets an **Enrolment number**. It stays the 
 
 Choose **Students**, then **Classes**, then the class.
 
-- **Roll numbers**: choose the order under **Number the whole class** and choose **Assign numbers**. To change single numbers, type them in the list and choose **Save roll numbers**.
+- **Roll numbers**: choose the order under **Number the whole class** and choose **Assign numbers**. To change single numbers, type them in the list and choose **Save the numbers**.
 - **Subjects for everyone**: choose the **Subject group** and choose **Give to everyone**. All students get the compulsory subjects.
 - **Optional subjects**: students who still have to choose are marked **Optional subjects missing**. Choose **Choose subjects** next to the name, tick the subjects, and choose **Save subjects**.
 
@@ -100,7 +100,7 @@ After saving, only the last four digits of an Aadhaar number are shown. An admin
 
 ## For the administrator: prepare the forms first
 
-Do this once, under **Setup**:
+For a new institution, the [setup guide](setup-guide.md) does steps 1 to 3 and 6 with a ready-made setup. Do this once, under **Setup**:
 
 1. **Academic years**: add the year, for example 2026-27.
 2. **Programme and Level**: add a term pattern, then your programmes, then the levels of each programme.
@@ -112,6 +112,6 @@ Do this once, under **Setup**:
 8. **Subjects**, then **Subject groups**: add your subjects. Then make a group for each level, and choose which subjects are compulsory, which are optional, and how many optional ones a student takes.
 9. **Number formats**: decide what enrolment numbers look like, and choose **Show a sample** before you save. Do this before you enrol the first student, because numbers that were given do not change.
 
-Sections and subject groups belong to one academic year. Add them again for a new year.
+Sections and subject groups belong to one academic year. For a new year, copy them: see the [year-end guide](year-end-guide.md).
 
 Then open **Users**, open each person who admits students, and tick **Students**.

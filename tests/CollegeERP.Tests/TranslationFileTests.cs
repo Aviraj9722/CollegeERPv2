@@ -11,7 +11,7 @@ namespace CollegeERP.Tests;
 // Reads the source code, so a text without a translation fails here and not in front of a user.
 public sealed partial class TranslationFileTests
 {
-    private static readonly string Project = FindProject();
+    internal static readonly string Project = FindProject();
 
     [Fact]
     public void Every_text_in_the_code_is_in_the_English_file_and_nothing_else_is()
@@ -23,7 +23,7 @@ public sealed partial class TranslationFileTests
             .Concat(RoleNames.Institution)
             .Concat(AuditTrail.Labels.Values)
             .Concat(AuditTrail.Parts.Values)
-            .Concat(UsualWords.For.Values.SelectMany(words => words.Values))
+            .Concat(StartingSetup.All.SelectMany(s => s.Words.Values.Append(s.Name)))
             .Concat(typeof(ValidationMessages).GetFields().Select(f => (string)f.GetValue(null)!))
             .Concat(ModelTexts())
             .ToHashSet();
